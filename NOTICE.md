@@ -6,6 +6,7 @@
 | --- | --- | --- |
 | Python API, CLI, build helpers and original worker additions | InkSkim files with SPDX headers | GPL-2.0-or-later where marked |
 | PDF worker and Poppler subset | [Ubuntu Poppler 24.02.0-1ubuntu9.11](https://launchpad.net/ubuntu/+source/poppler/24.02.0-1ubuntu9.11) | [GPL v2](LICENSE) or [GPL v3](native/poppler/COPYING3) for the combined work |
+| CID-to-Unicode tables | [poppler-data 0.4.12](https://poppler.freedesktop.org/poppler-data-0.4.12.tar.gz), Glyph & Cog, LLC | [Upstream notice](native/poppler-data/COPYING), GPL v2 or v3 |
 | Xpdf material in Poppler | Glyph & Cog, LLC and contributors | [Versions 2 or 3](native/poppler/README-XPDF) |
 | UTF-8 decoder in `UTF.cc` | [Bjoern Hoehrmann](https://bjoern.hoehrmann.de/utf-8/decoder/dfa/) | [MIT notice](licenses/UTF8-MIT.txt) |
 | [libdeflate 1.27](https://github.com/ebiggers/libdeflate/tree/v1.27) subset | Eric Biggers and Google LLC | [MIT](native/deflate/COPYING) and [file notices](licenses/libdeflate-files.txt) |
@@ -29,7 +30,7 @@ excluded from this package.
 
 ## Changes to third-party code
 
-- **Poppler** — December 12–13, 2026. The [source list](native/poppler/sources.txt)
+- **Poppler** — December 12–14, 2026. The [source list](native/poppler/sources.txt)
   is selected by the [build configuration](native/CMakeLists.txt). The engine
   uses single-threaded lifetimes, mapped reads, buffered token parsing,
   lazy object decoding, font reuse and text-only drawing shortcuts.
@@ -40,6 +41,10 @@ excluded from this package.
   color management, form font embedding and zlib output compression.
   Changed files carry individual notices. See the
   [engine guide](docs/engine.md) and [Ubuntu copyright record](licenses/Poppler-ubuntu.txt).
+- **poppler-data** — December 14, 2026. The four original `cidToUnicode`
+  files are included unchanged. CMake converts them to lookup tables.
+  The bundled engine consults them when a collection has no installed
+  mapping. Other files from poppler-data are excluded except its notice.
 - **libdeflate** — December 12–13, 2026. The [decoder](native/deflate/README.md)
   adds incremental DEFLATE decoding. The private header lists only the
   interfaces included in this build.

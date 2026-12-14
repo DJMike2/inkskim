@@ -19,7 +19,9 @@ Wheels include the Poppler 24.02.0 subset and libdeflate 1.27.
 The portable configuration uses Poppler’s JPEG and JPEG 2000 decoders.
 It omits color management, system font discovery through fontconfig,
 embedding new form fonts and zlib output compression. Extraction still
-reads embedded fonts. Some PDFs need [external character maps](api.md).
+reads embedded fonts. CMake compiles four CID-to-Unicode tables from
+`native/poppler-data` into the executable. Some PDFs still need
+[external character maps](api.md).
 
 A source build requires a C and C++ compiler. The Python build frontend
 provides CMake 3.21+ and a build tool when needed. For a standalone C++

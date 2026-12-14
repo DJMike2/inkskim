@@ -10,7 +10,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from fixtures_pdf import compressed_page
+from fixtures_pdf import CATALOG, compressed_page, page, serialize, stream
 
 from inkskim import MAX_BYTES, Reader, native_path, read, read_batch
 
@@ -39,6 +39,31 @@ class WheelTests(unittest.TestCase):
                 results[2].preview.text, "First page: April\n\nSecond page: May\n\nThird page: June\n\n"
             )
             self.assertEqual(results[3], results[0])
+
+    def test_cid_fonts_without_a_to_unicode_stream(self):
+        # Synthetic Type 0 fonts use character IDs, not Unicode code points.
+        for ordering, cid, text in (
+            ("CNS1", 661, "中"),
+            ("GB1", 4559, "中"),
+            ("Japan1", 3284, "日"),
+            ("Korea1", 3296, "한"),
+        ):
+            with self.subTest(collection=ordering):
+                pdf = serialize(
+                    [
+                        CATALOG,
+                        b"<< /Type /Pages /Count 1 /Kids [3 0 R] >>",
+                        page(4, b"/Font << /F1 5 0 R >>"),
+                        stream(b"BT /F1 14 Tf 20 250 Td <%04x> Tj ET" % cid),
+                        b"<< /Type /Font /Subtype /Type0 /BaseFont /Test /Encoding /Identity-H "
+                        b"/DescendantFonts [6 0 R] >>",
+                        b"<< /Type /Font /Subtype /CIDFontType2 /BaseFont /Test /CIDSystemInfo "
+                        b"<< /Registry (Adobe) /Ordering (%s) /Supplement 0 >> >>" % ordering.encode(),
+                    ]
+                )
+                path = self.root / "cid.pdf"
+                path.write_bytes(pdf)
+                self.assertEqual(read(path, fallback=False).strip(), text)
 
     def test_protocol_bytes(self):
         request = b"relative.pdf\0" + os.fsencode(UNICODE) + b"\0"

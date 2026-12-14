@@ -74,7 +74,9 @@ record per input, including failures. Other languages can use the
 The **Linux x64 wheel** matched all **97 PDFs** in a private test
 collection, up to the 36,000-byte cap. The reference was
 `pdftotext -f 1 -l 3 -nopgbrk`. Each row shows the median of 16 batches
-on an Intel Core i7-14700HX running Ubuntu 24.04.
+on an Intel Core i7-14700HX running Ubuntu 24.04. These timings predate
+the built-in character tables. The updated worker matched all 97 previews
+with and without system maps.
 
 | Workers | 97 PDFs | Sampled peak memory |
 | ---: | ---: | ---: |
@@ -99,9 +101,9 @@ includes the previous package, CPU costs and instructions for testing your own f
 - The client can retry rejected PDFs with the system `pdftotext`.
   Set `fallback=False` to require the bundled worker. A preview with
   `has_warnings=True` may be incomplete.
-- Some East Asian fonts need external character maps. Set
-  `INKSKIM_POPPLER_DATA` to the directory containing Poppler’s `cMap` and
-  `cidToUnicode` folders if these are missing.
+- The worker includes four common Chinese, Japanese and Korean character
+  tables. Some fonts need additional CMaps. For those, point
+  `INKSKIM_POPPLER_DATA` at a Poppler data directory.
 - Use completed files. On Linux and macOS, a file that shrinks while
   mapped can terminate the worker. Set `INKSKIM_DISABLE_MMAP=1` to use
   positioned reads. Windows already uses them.

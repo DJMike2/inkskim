@@ -1,5 +1,6 @@
 //========================================================================
 //
+// Modified by InkSkim on 2026-12-14 to read bundled CID tables when system data is absent.
 // CharCodeToUnicode.cc
 //
 // Copyright 2001-2003 Glyph & Cog, LLC
@@ -49,6 +50,7 @@
 #include "GlobalParams.h"
 #include "PSTokenizer.h"
 #include "CharCodeToUnicode.h"
+#include "cid_maps.h"
 #include "UTF.h"
 
 //------------------------------------------------------------------------
@@ -126,6 +128,17 @@ CharCodeToUnicode *CharCodeToUnicode::makeIdentityMapping()
 
 CharCodeToUnicode *CharCodeToUnicode::parseCIDToUnicode(const char *fileName, const GooString *collection)
 {
+    if (!fileName) {
+        const auto table = inkskim::builtinCIDMap(collection->toStr());
+        if (!table.values) {
+            return nullptr;
+        }
+        // Poppler owns and may modify the cached map. Keep the static data immutable.
+        auto *codes = static_cast<Unicode *>(gmallocn(table.size, sizeof(Unicode)));
+        memcpy(codes, table.values, table.size * sizeof(Unicode));
+        return new CharCodeToUnicode(collection->toStr(), codes, table.size, false, {});
+    }
+
     FILE *f;
     Unicode *mapA;
     CharCode size, mapLenA;

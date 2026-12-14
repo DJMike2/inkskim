@@ -13,7 +13,7 @@ jobs:
         include:
           - os: windows-2022
           - os: windows-11-arm
-          - os: macos-15
+          - os: macos-26
           - os: macos-15-intel
           - os: ubuntu-24.04
             arch: x86_64
@@ -47,6 +47,9 @@ jobs:
               auditwheel repair --plat manylinux_2_28_${{ matrix.arch }} -w dist /tmp/raw/*.whl
             '
       - name: Check contents and test the installed wheel
+        env:
+          # Exercise the built-in maps even on runners with poppler-data.
+          INKSKIM_POPPLER_DATA: ${{ runner.temp }}/without-poppler-data
         run: |
           python tools/check_dist.py
           python -m pip install --no-deps dist/*.whl

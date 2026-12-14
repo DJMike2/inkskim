@@ -1,5 +1,6 @@
 //========================================================================
 // Modified by InkSkim on 2026-12-12 for single-threaded PDF previews.
+// Modified by InkSkim on 2026-12-14 to fall back to built-in CID mappings.
 // GlobalParams.cc
 //
 // Copyright 2001-2003 Glyph & Cog, LLC
@@ -1483,10 +1484,10 @@ CharCodeToUnicode *GlobalParams::getCIDToUnicode(const GooString *collection)
     globalParamsLocker();
     if (!(ctu = cidToUnicodeCache->getCharCodeToUnicode(collection))) {
         const auto cidToUnicode = cidToUnicodes.find(collection->toStr());
-        if (cidToUnicode != cidToUnicodes.end()) {
-            if ((ctu = CharCodeToUnicode::parseCIDToUnicode(cidToUnicode->second.c_str(), collection))) {
-                cidToUnicodeCache->add(ctu);
-            }
+        const char *path = cidToUnicode == cidToUnicodes.end() ? nullptr : cidToUnicode->second.c_str();
+        ctu = CharCodeToUnicode::parseCIDToUnicode(path, collection);
+        if (ctu) {
+            cidToUnicodeCache->add(ctu);
         }
     }
 

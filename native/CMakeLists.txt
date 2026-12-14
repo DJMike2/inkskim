@@ -31,7 +31,17 @@ if(INKSKIM_BUNDLED_POPPLER)
         list(APPEND POPPLER_SOURCES poppler/poppler/JPXStream.cc)
     endif()
 
+    # Convert the original hex tables at build time. A packaged reader can
+    # then resolve common CJK fonts even without a system poppler-data tree.
+    foreach(collection IN ITEMS CNS1 GB1 Japan1 Korea1)
+        set(table "${CMAKE_CURRENT_SOURCE_DIR}/poppler-data/cidToUnicode/Adobe-${collection}")
+        set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${table}")
+        file(READ "${table}" codes)
+        string(REGEX REPLACE "([0-9a-fA-F]+)" "0x\\1," ${collection}_CODES "${codes}")
+    endforeach()
+    configure_file(cid_maps.h.in cid_maps.h @ONLY)
     add_library(inkskim-poppler STATIC ${POPPLER_SOURCES})
+    target_include_directories(inkskim-poppler PRIVATE "${CMAKE_CURRENT_BINARY_DIR}")
     # This subset omits the PostScript writer. UBSan's vptr check alone
     # would pull in its missing RTTI through the unused printing branch.
     if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")

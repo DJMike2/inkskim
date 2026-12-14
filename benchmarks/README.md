@@ -139,6 +139,10 @@ sources and Python package. The [portable wheel run](data/portable-20261213.json
 records the hosted Linux x64 wheel, its native executable and Python
 sources. It also compares that wheel with the previous Linux package.
 
+The [standalone check](data/standalone-20261214.json) covers the later
+addition of four built-in character tables. It records the local worker
+and compares all four batch sizes with and without system data.
+
 The earlier [package check](data/package-20261213.json)
 covers the GitHub links added to `pyproject.toml` after profiling. Its
 worker and Python files matched the measured build byte for byte.

@@ -124,10 +124,11 @@ page while retaining other text. A warning can also accompany a correct
 preview. Some omissions produce no diagnostic.
 
 Native previews use UTF-8 and LF line endings on every platform.
-For PDFs with external character maps, set `INKSKIM_POPPLER_DATA`
-to a Poppler data directory before starting a worker. It should contain
-`cMap` and `cidToUnicode`. Without the matching maps, some East Asian
-text may be missing or misdecoded.
+The bundled worker includes CID-to-Unicode tables for Adobe-CNS1,
+Adobe-GB1, Adobe-Japan1 and Adobe-Korea1. Installed tables take precedence.
+For other encodings, set `INKSKIM_POPPLER_DATA` to a Poppler data directory
+containing `cMap` and `cidToUnicode` before starting a worker. Missing
+CMaps can leave text incomplete.
 
 The client preserves text formatting. The limit covers the first
 `MAX_PAGES` (3) pages together. Text after page three is always omitted.

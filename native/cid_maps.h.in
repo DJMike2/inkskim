@@ -1,0 +1,34 @@
+// SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only
+// Generated from poppler-data 0.4.12, Copyright Glyph & Cog, LLC.
+#pragma once
+
+#include <iterator>
+#include <string_view>
+#include "CharTypes.h"
+
+namespace inkskim {
+struct CIDMap {
+    const Unicode *values;
+    unsigned int size;
+};
+
+inline CIDMap builtinCIDMap(std::string_view name) {
+    if (name == "Adobe-CNS1") {
+        static constexpr Unicode codes[] = { @CNS1_CODES@ };
+        return {codes, std::size(codes)};
+    }
+    if (name == "Adobe-GB1") {
+        static constexpr Unicode codes[] = { @GB1_CODES@ };
+        return {codes, std::size(codes)};
+    }
+    if (name == "Adobe-Japan1") {
+        static constexpr Unicode codes[] = { @Japan1_CODES@ };
+        return {codes, std::size(codes)};
+    }
+    if (name == "Adobe-Korea1") {
+        static constexpr Unicode codes[] = { @Korea1_CODES@ };
+        return {codes, std::size(codes)};
+    }
+    return {};
+}
+} // namespace inkskim

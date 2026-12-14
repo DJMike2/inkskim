@@ -24,8 +24,9 @@ them by source and executable fingerprints.
 - Read Windows paths as Unicode and keep line endings and byte counts
   consistent across platforms.
 - Use built-in image decoders by default. The portable worker needs no
-  separate Poppler installation. External character maps can be supplied
-  with `INKSKIM_POPPLER_DATA`.
+  separate Poppler installation. It includes the standard Chinese,
+  Japanese and Korean CID tables from poppler-data 0.4.12. Supply
+  additional character maps with `INKSKIM_POPPLER_DATA`.
 
 ### Native engine
 

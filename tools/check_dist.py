@@ -13,6 +13,7 @@ NOTICES = (
     "LICENSE",
     "NOTICE.md",
     "native/deflate/COPYING",
+    "native/poppler-data/COPYING",
     "native/poppler/COPYING",
     "native/poppler/COPYING3",
     "native/poppler/AUTHORS",

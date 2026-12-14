@@ -34,6 +34,16 @@ Only Linux x64 ran this private corpus.
 
 [Wheel measurements and fingerprints](data/portable-20261213.json)
 
+### Standalone verification on December 14
+
+Hiding system character data reduced agreement to 96/97 on the timed
+wheel. One document needed the Adobe-Korea1 CID table. With all four
+standard tables built in, the [updated worker](data/standalone-20261214.json)
+matched 97/97 at 1, 2, 4 and 8 workers both with and without system data.
+Every batch retained the same eight drawing-only results and one warning.
+This was a correctness check with link-time optimization disabled. The
+timings above remain attached to the earlier wheel.
+
 ## Previous Linux package
 
 The Python client processed the same 97 completed files with 1, 2, 4

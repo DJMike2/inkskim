@@ -11,7 +11,7 @@ readme = "README.md"
 license = "(GPL-2.0-only OR GPL-3.0-only) AND MIT"
 license-files = [
   "LICENSE", "NOTICE.md", "licenses/*.txt", "native/deflate/COPYING",
-  "native/poppler/COPYING", "native/poppler/COPYING3",
+  "native/poppler-data/COPYING", "native/poppler/COPYING", "native/poppler/COPYING3",
   "native/poppler/AUTHORS", "native/poppler/README-XPDF",
 ]
 keywords = ["pdf", "text-extraction", "poppler", "preview", "batch"]

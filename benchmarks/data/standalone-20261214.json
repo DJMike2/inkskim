@@ -1,0 +1,71 @@
+{
+  "manifest_sha256": "1cba91a8994d31ded654d320c75685bb271e70c992db6b2a14c0b45368978d33",
+  "worker_sha256": "9e5b7f0d1a94bd9049c5c7b6eeadb1cce01960828e1ac47a293d32eda81bc3d8",
+  "client_sha256": {
+    "__init__.py": "0642db725142663688363482166c36d049f379ff81ac59812a42a7bcf73da6ba",
+    "__main__.py": "5c064f47c38375270806c184baaea31b7824907172f702c47642c474cc1f4741",
+    "_reader.py": "fb9f0c7658896cb208de8bc029682ff1051ee2019751c9da64e1a6764922acb4"
+  },
+  "system": "Ubuntu 24.04 x86-64",
+  "build": "GCC 13.3, Release, INKSKIM_LTO=OFF",
+  "files": 97,
+  "bytes": 119839954,
+  "runs": [
+    {
+      "system_data": true,
+      "workers": 1,
+      "matched": 97,
+      "warnings": 1,
+      "drawings_only": 8
+    },
+    {
+      "system_data": true,
+      "workers": 2,
+      "matched": 97,
+      "warnings": 1,
+      "drawings_only": 8
+    },
+    {
+      "system_data": true,
+      "workers": 4,
+      "matched": 97,
+      "warnings": 1,
+      "drawings_only": 8
+    },
+    {
+      "system_data": true,
+      "workers": 8,
+      "matched": 97,
+      "warnings": 1,
+      "drawings_only": 8
+    },
+    {
+      "system_data": false,
+      "workers": 1,
+      "matched": 97,
+      "warnings": 1,
+      "drawings_only": 8
+    },
+    {
+      "system_data": false,
+      "workers": 2,
+      "matched": 97,
+      "warnings": 1,
+      "drawings_only": 8
+    },
+    {
+      "system_data": false,
+      "workers": 4,
+      "matched": 97,
+      "warnings": 1,
+      "drawings_only": 8
+    },
+    {
+      "system_data": false,
+      "workers": 8,
+      "matched": 97,
+      "warnings": 1,
+      "drawings_only": 8
+    }
+  ]
+}

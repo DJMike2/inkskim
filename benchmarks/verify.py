@@ -267,11 +267,23 @@ def verify_checkout(current, check_current):
     check(paired["previous_client_sha256"], package["client_sha256"], "previous Linux client")
     check(paired["matched_per_run"], 97, "portable preview parity")
     verify_order(paired, ["1-previous", "1-portable", "8-previous", "8-portable"], 2, "portable")
+    standalone = json.loads((DATA / "standalone-20261214.json").read_text())
+    check(standalone["client_sha256"], portable["client_sha256"], "standalone client")
+    check((standalone["files"], standalone["bytes"]), (97, 119_839_954), "standalone corpus")
+    check(
+        standalone["runs"],
+        [
+            dict(system_data=data, workers=w, matched=97, warnings=1, drawings_only=8)
+            for data in (True, False)
+            for w in (1, 2, 4, 8)
+        ],
+        "standalone parity",
+    )
     client_hashes = {
         p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in (ROOT / "src/inkskim").glob("*.py")
     }
     matches = (
-        hashlib.sha256(native_manifest()).hexdigest() == portable["manifest_sha256"]
+        hashlib.sha256(native_manifest()).hexdigest() == standalone["manifest_sha256"]
         and client_hashes == portable["client_sha256"]
     )
     if check_current:
