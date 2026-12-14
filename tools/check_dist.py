@@ -95,6 +95,14 @@ def check_wheel(wheel, originals):
         check_paths(names)
         if len(set(names)) != len(names):
             raise ValueError("Duplicate wheel entries")
+        # auditwheel adds explicit ZIP directory entries. Accept just the
+        # parents of real files and reject extra or nonempty directories.
+        parents = {parent.as_posix() + "/" for name in names if not name.endswith("/")
+                   for parent in Path(name).parents if parent != Path(".")}
+        for entry in archive.infolist():
+            if entry.is_dir() and (entry.filename not in parents or entry.file_size):
+                raise ValueError(f"Unexpected wheel directory: {entry.filename}")
+        names = [p for p in names if not p.endswith("/")]
         (metadata,) = [p for p in names if p.endswith(".dist-info/METADATA")]
         if BytesParser().parsebytes(archive.read(metadata))["License-Expression"] != EXPRESSION:
             raise ValueError("Wheel license expression does not match the bundled software")

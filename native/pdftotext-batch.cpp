@@ -195,6 +195,7 @@ bool extract(const std::string &path, FlateBuffers &buffers, std::string &text, 
     omit_output_profile(doc.getXRef());
     PageStreams streams{*file, buffers};
     TextOutputDev output(append_text, &text, false, 0, false);
+    output.setTextEOL(eolUnix);
     output.setTextPageBreaks(false);
     for (int i = 1; i <= last_page && text.size() < text_limit; ++i) {
 #ifndef INKSKIM_BUNDLED_POPPLER

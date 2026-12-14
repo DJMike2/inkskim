@@ -41,10 +41,10 @@ jobs:
         run: |
           python -m build --sdist
           docker run --rm -v "$PWD:/io" -w /io -e CMAKE_BUILD_PARALLEL_LEVEL \
-            quay.io/pypa/manylinux_2_34_${{ matrix.arch }} bash -ec '
+            quay.io/pypa/manylinux_2_28_${{ matrix.arch }} bash -ec '
               export PATH=/opt/python/cp312-cp312/bin:$PATH
               python -m pip wheel --no-deps --wheel-dir /tmp/raw dist/*.tar.gz
-              auditwheel repair --plat manylinux_2_34_${{ matrix.arch }} -w dist /tmp/raw/*.whl
+              auditwheel repair --plat manylinux_2_28_${{ matrix.arch }} -w dist /tmp/raw/*.whl
             '
       - name: Check contents and test the installed wheel
         run: |

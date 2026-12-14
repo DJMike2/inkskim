@@ -139,7 +139,7 @@ def _exchange(proc: subprocess.Popen[bytes], path: Path, deadline: float) -> Pre
 
 
 def _fallback(path: Path, deadline: float) -> Preview:
-    command = ["pdftotext", "-f", "1", "-l", str(MAX_PAGES), "-nopgbrk", str(path), "-"]
+    command = ["pdftotext", "-f", "1", "-l", str(MAX_PAGES), "-nopgbrk", "-eol", "unix", str(path), "-"]
     # TimeoutError is also an OSError. Keep an exhausted budget distinct from a launch failure.
     remaining = _remaining(deadline)
     try:
