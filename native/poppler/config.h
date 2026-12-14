@@ -1,3 +1,4 @@
+// Modified by InkSkim on 2026-12-13 to select platform and decoder features.
 /* Configuration for the InkSkim build of Poppler, 2026-12-12. */
 /* config.h.  Generated from config.h.cmake by cmake.  */
 
@@ -5,10 +6,14 @@
 /* #undef ENABLE_LIBCURL */
 
 /* Use libjpeg instead of builtin jpeg decoder. */
+#ifndef INKSKIM_PORTABLE
 #define ENABLE_LIBJPEG 1
+#endif
 
 /* Use libopenjpeg instead of builtin jpeg2000 decoder. */
+#ifndef INKSKIM_PORTABLE
 #define ENABLE_LIBOPENJPEG 1
+#endif
 
 /* Build against libtiff. */
 /* #undef ENABLE_LIBTIFF */
@@ -45,10 +50,14 @@
 
 /* Define to 1 if you have the <dirent.h> header file, and it defines `DIR'.
    */
+#if !defined(_WIN32)
 #define HAVE_DIRENT_H 1
+#endif
 
 /* Define to 1 if you have the <dlfcn.h> header file. */
+#if !defined(_WIN32)
 #define HAVE_DLFCN_H 1
+#endif
 
 /* Define to 1 if you have the <fcntl.h> header file. */
 #define HAVE_FCNTL_H 1
@@ -57,19 +66,27 @@
 /* #undef HAVE_FSEEK64 */
 
 /* Define to 1 if fseeko (and presumably ftello) exists and is declared. */
+#if !defined(_WIN32)
 #define HAVE_FSEEKO 1
+#endif
 
 /* Define to 1 if you have the `ftell64' function. */
 /* #undef HAVE_FTELL64 */
 
 /* Define to 1 if you have the `pread64' function. */
+#if defined(__linux__) && defined(__GLIBC__)
 #define HAVE_PREAD64 1
+#endif
 
 /* Define to 1 if you have the `lseek64' function. */
+#if defined(__linux__) && defined(__GLIBC__)
 #define HAVE_LSEEK64 1
+#endif
 
 /* Defines if gettimeofday is available on your system */
+#if !defined(_WIN32)
 #define HAVE_GETTIMEOFDAY 1
+#endif
 
 /* Defines if gmtime_r is available on your system */
 #define HAVE_GMTIME_R 1
@@ -84,7 +101,9 @@
 #define HAVE_LOCALTIME_R 1
 
 /* Define to 1 if you have the `mkstemp' function. */
+#if !defined(_WIN32)
 #define HAVE_MKSTEMP 1
+#endif
 
 /* Defines if strtok_r is available on your system */
 #define HAVE_STRTOK_R 1
@@ -97,10 +116,14 @@
 
 /* Define to 1 if you have the <sys/dir.h> header file, and it defines `DIR'.
    */
+#if !defined(_WIN32)
 #define HAVE_SYS_DIR_H 1
+#endif
 
 /* Define to 1 if you have the <sys/mman.h> header file. */
+#if !defined(_WIN32)
 #define HAVE_SYS_MMAN_H 1
+#endif
 
 /* Define to 1 if you have the <sys/ndir.h> header file, and it defines `DIR'.
    */
@@ -110,7 +133,9 @@
 #define HAVE_SYS_STAT_H 1
 
 /* Define to 1 if you have the <unistd.h> header file. */
+#if !defined(_WIN32)
 #define HAVE_UNISTD_H 1
+#endif
 
 /* Define to 1 if you have a big endian machine */
 /* #undef WORDS_BIGENDIAN */
@@ -152,7 +177,9 @@
 #define TEXTOUT_WORD_LIST 1
 
 /* Defines if use cms */
+#ifndef INKSKIM_PORTABLE
 #define USE_CMS 1
+#endif
 
 /* Use single precision arithmetic in the Splash backend */
 /* #undef USE_FLOAT */
@@ -161,7 +188,9 @@
 #define VERSION "24.02.0"
 
 /* Use fontconfig font configuration backend */
+#ifndef INKSKIM_PORTABLE
 #define WITH_FONTCONFIGURATION_FONTCONFIG 1
+#endif
 
 /* Use win32 font configuration backend */
 /* #undef WITH_FONTCONFIGURATION_WIN32 */

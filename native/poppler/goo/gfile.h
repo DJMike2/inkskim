@@ -1,5 +1,6 @@
 //========================================================================
 // Modified by InkSkim on 2026-12-12 for single-threaded PDF previews.
+// Modified by InkSkim on 2026-12-13 to expose the same file interface on Windows.
 // gfile.h
 //
 // Miscellaneous file and directory name manipulation.
@@ -124,9 +125,7 @@ public:
     int read(char *buf, int n, Goffset offset) const;
     Goffset size() const;
 
-    // InkSkim: a regular file is mapped read-only when it is opened, so
-    // streams can address its bytes without a read call or a copy.
-    // data() is null when the file could not be mapped.
+    // A null mapping selects positioned reads, including on Windows.
     const char *data() const { return mapped; }
     Goffset dataSize() const { return mappedSize; }
 
@@ -140,7 +139,6 @@ public:
 
     ~GooFile() { CloseHandle(handle); }
 
-    // Asuming than on windows you can't change files that are already open
     bool modificationTimeChangedSinceOpen() const;
 
 private:
@@ -155,10 +153,10 @@ private:
 private:
     explicit GooFile(int fdA);
     int fd;
-    const char *mapped = nullptr;
-    Goffset mappedSize = 0;
     struct timespec modifiedTimeOnOpen;
 #endif // _WIN32
+    const char *mapped = nullptr;
+    Goffset mappedSize = 0;
 };
 
 #endif

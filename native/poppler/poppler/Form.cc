@@ -1,3 +1,4 @@
+// Modified by InkSkim on 2026-12-13 to omit form font embedding in portable readers.
 //========================================================================
 //
 // Form.cc
@@ -48,7 +49,9 @@
 #include <cstdlib>
 #include <cstring>
 #include <cctype>
+#ifndef INKSKIM_PORTABLE
 #include "goo/ft_utils.h"
+#endif
 #include "goo/gmem.h"
 #include "goo/gfile.h"
 #include "goo/GooString.h"
@@ -78,8 +81,10 @@
 #include "fofi/FoFiTrueType.h"
 #include "fofi/FoFiIdentifier.h"
 
+#ifndef INKSKIM_PORTABLE
 #include <ft2build.h>
 #include FT_FREETYPE_H
+#endif
 #include <unordered_set>
 
 // helper for using std::visit to get a dependent false for static_asserts
@@ -2767,6 +2772,10 @@ Form::AddFontResult Form::addFontToDefaultResources(const std::string &fontFamil
 
 Form::AddFontResult Form::addFontToDefaultResources(const std::string &filepath, int faceIndex, const std::string &fontFamily, const std::string &fontStyle, bool forceName)
 {
+#ifdef INKSKIM_PORTABLE
+    // Embedding a new font requires FreeType. Existing PDF fonts are still read.
+    return {};
+#else
     if (!GooString::endsWith(filepath, ".ttf") && !GooString::endsWith(filepath, ".ttc") && !GooString::endsWith(filepath, ".otf")) {
         error(errIO, -1, "We only support embedding ttf/ttc/otf fonts for now. The font file for {0:s} {1:s} was {2:s}", fontFamily.c_str(), fontStyle.c_str(), filepath.c_str());
         return {};
@@ -3001,6 +3010,7 @@ Form::AddFontResult Form::addFontToDefaultResources(const std::string &filepath,
     }
 
     return { dictFontName, fontDictRef };
+#endif
 }
 
 std::string Form::getFallbackFontForChar(Unicode uChar, const GfxFont &fontToEmulate) const

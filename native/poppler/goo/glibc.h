@@ -1,3 +1,4 @@
+// Modified by InkSkim on 2026-12-13 to use Windows CRT date and token functions.
 //========================================================================
 //
 // glibc.h
@@ -18,6 +19,13 @@
 #include "poppler_private_export.h"
 
 #include <ctime>
+
+#ifdef _MSC_VER
+inline tm *localtime_r(const time_t *value, tm *out) { return localtime_s(out, value) == 0 ? out : nullptr; }
+inline tm *gmtime_r(const time_t *value, tm *out) { return gmtime_s(out, value) == 0 ? out : nullptr; }
+#define timegm _mkgmtime
+#define strtok_r strtok_s
+#endif
 
 #ifndef HAVE_GMTIME_R
 struct tm POPPLER_PRIVATE_EXPORT *gmtime_r(const time_t *timep, struct tm *result);

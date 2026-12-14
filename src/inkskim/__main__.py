@@ -19,8 +19,12 @@ from ._reader import DEFAULT_TIMEOUT, DEFAULT_WORKERS
 
 
 def batch() -> None:
-    """Replace the launcher with the native PDF1 process."""
+    """Run the native PDF1 process and preserve its exit status."""
     executable = native_path()
+    if os.name == "nt":
+        import subprocess
+
+        raise SystemExit(subprocess.call([executable, *sys.argv[1:]]))
     os.execv(executable, [str(executable), *sys.argv[1:]])
 
 

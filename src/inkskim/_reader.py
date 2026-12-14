@@ -17,7 +17,10 @@ from time import monotonic
 from typing import TYPE_CHECKING, Literal, TypeVar
 
 if TYPE_CHECKING:
-    from concurrent.futures import Future
+    from concurrent.futures import Future, ThreadPoolExecutor
+
+_WINDOWS = os.name == "nt"
+_CREATE_FLAGS = subprocess.CREATE_NO_WINDOW if _WINDOWS else 0
 
 PathLike = str | os.PathLike[str]
 _T = TypeVar("_T")
@@ -70,7 +73,8 @@ def _check_paths(paths: Iterable[PathLike]) -> None:
 
 def native_path() -> Path:
     """Return the installed batch executable, for clients using raw PDF1."""
-    return Path(__file__).with_name("bin") / "pdftotext-batch"
+    name = "pdftotext-batch.exe" if _WINDOWS else "pdftotext-batch"
+    return Path(__file__).with_name("bin") / name
 
 
 def _remaining(deadline: float) -> float:
@@ -80,8 +84,8 @@ def _remaining(deadline: float) -> float:
     return remaining
 
 
-def _read_chunk(fd: int, poller: select.poll, deadline: float) -> bytes:
-    while not poller.poll(ceil(min(_remaining(deadline), 60) * 1000)):
+def _read_chunk(fd: int, poller: select.poll | None, deadline: float) -> bytes:
+    while poller is not None and not poller.poll(ceil(min(_remaining(deadline), 60) * 1000)):
         # The poll timeout is capped, so long deadlines may require another poll.
         continue
     block = os.read(fd, MAX_BYTES + _MAX_HEADER_BYTES)
@@ -92,8 +96,10 @@ def _read_chunk(fd: int, poller: select.poll, deadline: float) -> bytes:
 
 def _response(fd: int, deadline: float) -> Preview | None:
     """Read one bounded reply. There is exactly one request in flight."""
-    poller = select.poll()
-    poller.register(fd, select.POLLIN)
+    poller = None
+    if not _WINDOWS:
+        poller = select.poll()
+        poller.register(fd, select.POLLIN)
     data = bytearray()
     # The first read can include part or all of the text, even for large previews.
     while b"\n" not in data and len(data) < _MAX_HEADER_BYTES:
@@ -123,12 +129,23 @@ def _response(fd: int, deadline: float) -> Preview | None:
     return Preview(bytes(data), False, "inkskim", warned)
 
 
+def _exchange(proc: subprocess.Popen[bytes], path: Path, deadline: float) -> Preview | None:
+    if proc.stdin is None or proc.stdout is None:
+        raise ReaderError("The native reader is missing a pipe")
+    request = (str(path).encode("utf-8") if _WINDOWS else os.fsencode(path)) + b"\0"
+    if proc.stdin.write(request) != len(request):
+        raise ReaderError("Short write to the native reader")
+    return _response(proc.stdout.fileno(), deadline)
+
+
 def _fallback(path: Path, deadline: float) -> Preview:
     command = ["pdftotext", "-f", "1", "-l", str(MAX_PAGES), "-nopgbrk", str(path), "-"]
     # TimeoutError is also an OSError. Keep an exhausted budget distinct from a launch failure.
     remaining = _remaining(deadline)
     try:
-        result = subprocess.run(command, capture_output=True, timeout=remaining, check=False)
+        result = subprocess.run(
+            command, capture_output=True, timeout=remaining, check=False, creationflags=_CREATE_FLAGS
+        )
     except subprocess.TimeoutExpired as exc:
         raise TimeoutError("pdftotext exceeded the time limit") from exc
     except OSError as exc:
@@ -228,6 +245,7 @@ class Reader:
         self.fallback = fallback
         self._pool = _ReaderPool(self, workers) if workers > 1 else None
         self._process: subprocess.Popen[bytes] | None = None
+        self._pipe_io: ThreadPoolExecutor | None = None
         self._failures = 0
         self._disable_mmap = False
         self._closed = False
@@ -247,12 +265,16 @@ class Reader:
         with proc:
             if abort:
                 proc.kill()
+            # Killing the child first releases a blocked Windows pipe operation.
+            if self._pipe_io is not None:
+                self._pipe_io.shutdown(wait=True, cancel_futures=True)
+                self._pipe_io = None
             _finish_input(proc)
             try:
                 proc.wait(timeout=0.5)
             except subprocess.TimeoutExpired:
                 proc.kill()
-        if proc.returncode == -signal.SIGBUS:
+        if not _WINDOWS and proc.returncode == -signal.SIGBUS:
             # A mapped input may have shrunk. Change only this reader's next workers.
             self._disable_mmap = True
 
@@ -272,15 +294,24 @@ class Reader:
                 stdout=subprocess.PIPE,
                 stderr=subprocess.DEVNULL,
                 bufsize=0,
+                creationflags=_CREATE_FLAGS,
                 env={**os.environ, "INKSKIM_DISABLE_MMAP": "1"} if self._disable_mmap else None,
             )
-        proc = self._process
-        if proc.stdin is None or proc.stdout is None:
-            raise ReaderError("The native reader is missing a pipe")
-        request = os.fsencode(path) + b"\0"
-        if proc.stdin.write(request) != len(request):
-            raise ReaderError("Short write to the native reader")
-        return _response(proc.stdout.fileno(), deadline)
+        if not _WINDOWS:
+            return _exchange(self._process, path, deadline)
+
+        # Windows cannot poll anonymous pipes. Reuse one blocking I/O thread
+        # per child, keeping the calling thread free to enforce the deadline.
+        from concurrent.futures import ThreadPoolExecutor
+        from concurrent.futures import TimeoutError as FutureTimeout
+
+        if self._pipe_io is None:
+            self._pipe_io = ThreadPoolExecutor(max_workers=1, thread_name_prefix="inkskim-pipe")
+        reply = self._pipe_io.submit(_exchange, self._process, path, deadline)
+        try:
+            return reply.result(timeout=_remaining(deadline))
+        except FutureTimeout as exc:
+            raise TimeoutError("PDF preview exceeded the time limit") from exc
 
     def extract(self, path: PathLike) -> Preview:
         """Read a regular file and retain the backend, raw bytes and drawing status."""

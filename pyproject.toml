@@ -17,6 +17,8 @@ license-files = [
 keywords = ["pdf", "text-extraction", "poppler", "preview", "batch"]
 classifiers = [
   "Development Status :: 3 - Alpha",
+  "Operating System :: MacOS :: MacOS X",
+  "Operating System :: Microsoft :: Windows",
   "Operating System :: POSIX :: Linux",
   "Programming Language :: C++",
   "Programming Language :: Python :: 3",

@@ -54,6 +54,12 @@
 
 #include <algorithm>
 #include <cstdio>
+#include <cstdlib>
+#ifdef _WIN32
+#include <fcntl.h>
+#include <filesystem>
+#include <io.h>
+#endif
 #include <iostream>
 #include <memory>
 #include <string>
@@ -157,7 +163,23 @@ void display_expanded(Page &page, TextOutputDev &output, std::string_view comman
 }
 
 bool extract(const std::string &path, FlateBuffers &buffers, std::string &text, bool &paths_only) {
+#ifdef _WIN32
+    // PDF1 uses UTF-8 on Windows. Avoid the active ANSI code page.
+    const int length = MultiByteToWideChar(CP_UTF8, MB_ERR_INVALID_CHARS, path.c_str(), -1, nullptr, 0);
+    if (length <= 1)
+        return false;
+    std::wstring wide(length, L'\0');
+    if (!MultiByteToWideChar(CP_UTF8, MB_ERR_INVALID_CHARS, path.c_str(), -1, wide.data(), length))
+        return false;
+    wide.pop_back();
+    if (!std::filesystem::path(wide).is_absolute())
+        return false;
+    auto file = GooFile::open(wide.c_str());
+#else
+    if (path.empty() || path.front() != '/')
+        return false;
     auto file = GooFile::open(path);
+#endif
     if (!file)
         return false;
     PDFDoc doc(open_document(*file, buffers));
@@ -213,8 +235,13 @@ bool extract(const std::string &path, FlateBuffers &buffers, std::string &text, 
 } // namespace
 
 int main(int argc, char **argv) {
+#ifdef _WIN32
+    // Keep byte counts and NUL-framed requests independent of CRT text translation.
+    if (_setmode(_fileno(stdin), _O_BINARY) < 0 || _setmode(_fileno(stdout), _O_BINARY) < 0)
+        return 1;
+#endif
     const bool diagnostics = argc == 2 && std::string_view(argv[1]) == "--diagnostics";
-    globalParams = std::make_unique<GlobalParams>();
+    globalParams = std::make_unique<GlobalParams>(std::getenv("INKSKIM_POPPLER_DATA"));
     globalParams->setErrQuiet(true);
 #ifdef INKSKIM_BUNDLED_POPPLER
     XRef::setObjectStreamMemberFilter(compact_ink_member);
@@ -228,7 +255,7 @@ int main(int argc, char **argv) {
         }
         std::string text;
         bool paths_only = true;
-        if (path.empty() || path.front() != '/' || !extract(path, *buffers, text, paths_only))
+        if (!extract(path, *buffers, text, paths_only))
             std::puts("PDF1 error");
         else if (paths_only)
             std::puts(warned ? "PDF1 warn paths" : "PDF1 paths");

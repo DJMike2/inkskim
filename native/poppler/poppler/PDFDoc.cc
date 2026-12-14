@@ -1,3 +1,4 @@
+// Modified by InkSkim on 2026-12-13 to omit the zlib writer in portable readers.
 //========================================================================
 // Modified by InkSkim on 2026-12-12 for single-threaded PDF previews.
 // PDFDoc.cc
@@ -99,7 +100,9 @@
 #include "PDFDoc.h"
 #include "Hints.h"
 #include "UTF.h"
+#ifndef INKSKIM_PORTABLE
 #include "FlateEncoder.h"
+#endif
 #include "JSInfo.h"
 #include "ImageEmbeddingUtils.h"
 
@@ -1445,6 +1448,7 @@ void PDFDoc::writeObject(Object *obj, OutStream *outStr, XRef *xRef, unsigned in
             }
 
             std::unique_ptr<EncryptStream> encStream;
+#ifndef INKSKIM_PORTABLE
             std::unique_ptr<Stream> compressStream;
             Object filter = stream->getDict()->lookup("Filter");
             if (filter.isName("FlateDecode")) {
@@ -1452,6 +1456,7 @@ void PDFDoc::writeObject(Object *obj, OutStream *outStr, XRef *xRef, unsigned in
                 stream = compressStream.get();
                 removeFilter = false;
             }
+#endif
             if (addEncryptstream) {
                 encStream = std::make_unique<EncryptStream>(stream, fileKey, encAlgorithm, keyLength, ref);
                 encStream->setAutoDelete(false);

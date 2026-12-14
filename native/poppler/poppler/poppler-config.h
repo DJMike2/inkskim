@@ -1,3 +1,4 @@
+// Modified by InkSkim on 2026-12-13 to select platform and decoder features.
 /* Configuration for the InkSkim build of Poppler, 2026-12-12. */
 //================================================= -*- mode: c++ -*- ====
 //
@@ -61,7 +62,7 @@
 #endif
 
 /* Use libjpeg instead of builtin jpeg decoder. */
-#ifndef ENABLE_LIBJPEG
+#if !defined(INKSKIM_PORTABLE) && !defined(ENABLE_LIBJPEG)
 #define ENABLE_LIBJPEG 1
 #endif
 
@@ -77,12 +78,12 @@
 
 /* Define to 1 if you have the <dirent.h> header file, and it defines `DIR'.
    */
-#ifndef HAVE_DIRENT_H
+#if !defined(_WIN32) && !defined(HAVE_DIRENT_H)
 #define HAVE_DIRENT_H 1
 #endif
 
 /* Defines if gettimeofday is available on your system */
-#ifndef HAVE_GETTIMEOFDAY
+#if !defined(_WIN32) && !defined(HAVE_GETTIMEOFDAY)
 #define HAVE_GETTIMEOFDAY 1
 #endif
 
@@ -93,7 +94,7 @@
 
 /* Define to 1 if you have the <sys/dir.h> header file, and it defines `DIR'.
    */
-#ifndef HAVE_SYS_DIR_H
+#if !defined(_WIN32) && !defined(HAVE_SYS_DIR_H)
 #define HAVE_SYS_DIR_H 1
 #endif
 
@@ -104,7 +105,7 @@
 #endif
 
 /* Defines if use cms */
-#ifndef USE_CMS
+#if !defined(INKSKIM_PORTABLE) && !defined(USE_CMS)
 #define USE_CMS 1
 #endif
 

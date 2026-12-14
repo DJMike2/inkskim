@@ -1,5 +1,9 @@
 name: Linux build and tests
-on: [push, pull_request]
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 env:
@@ -12,6 +16,7 @@ jobs:
         args:
           - ""
           - "-DINKSKIM_ALLOCATOR=OFF"
+          - "-DINKSKIM_PORTABLE=OFF"
           - "-DINKSKIM_BUNDLED_POPPLER=OFF"
           - "-DINKSKIM_BUNDLED_POPPLER=OFF -DUSE_LIBDEFLATE=OFF"
     steps:

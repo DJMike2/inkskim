@@ -73,7 +73,8 @@ def check_source(source):
         extras = (
             members.keys()
             - required
-            - {"PKG-INFO", ".gitattributes", ".gitignore", ".github/workflows/ci.yml"}
+            - {"PKG-INFO", ".gitattributes", ".gitignore", ".github/workflows/ci.yml",
+               ".github/workflows/wheels.yml"}
         )
         if extras:
             raise ValueError(f"Unexpected source files: {sorted(extras)}")
@@ -98,10 +99,12 @@ def check_wheel(wheel, originals):
         if BytesParser().parsebytes(archive.read(metadata))["License-Expression"] != EXPRESSION:
             raise ValueError("Wheel license expression does not match the bundled software")
         package = {p for p in names if ".dist-info/" not in p}
+        windows = wheel.name.rsplit("-", 1)[-1].startswith("win")
+        binary = "inkskim/bin/pdftotext-batch" + (".exe" if windows else "")
         expected = {
             "inkskim/" + p
-            for p in ("__init__.py", "__main__.py", "_reader.py", "py.typed", "bin/pdftotext-batch")
-        }
+            for p in ("__init__.py", "__main__.py", "_reader.py", "py.typed")
+        } | {binary}
         if package != expected:
             raise ValueError(f"Unexpected wheel contents: {package ^ expected}")
         info = metadata.rsplit("/", 1)[0]
@@ -112,8 +115,8 @@ def check_wheel(wheel, originals):
         for path in package:
             if path.endswith(".py") and archive.read(path) != (ROOT / "src" / path).read_bytes():
                 raise ValueError(f"Wheel differs from checkout: {path}")
-        worker = archive.getinfo("inkskim/bin/pdftotext-batch")
-        if not ((worker.external_attr >> 16) & 0o111):
+        worker = archive.getinfo(binary)
+        if not windows and not ((worker.external_attr >> 16) & 0o111):
             raise ValueError("Wheel worker lacks execute permissions")
         for name, original in originals.items():
             entry = f"{info}/licenses/{name}"
@@ -123,9 +126,13 @@ def check_wheel(wheel, originals):
 
 def main(dist):
     (source,) = dist.glob("*.tar.gz")
-    (wheel,) = dist.glob("*.whl")
-    check_wheel(wheel, check_source(source))
-    for path in (source, wheel):
+    wheels = sorted(dist.glob("*.whl"))
+    if not wheels:
+        raise ValueError("No wheels found")
+    originals = check_source(source)
+    for wheel in wheels:
+        check_wheel(wheel, originals)
+    for path in (source, *wheels):
         print(hashlib.sha256(path.read_bytes()).hexdigest(), path.name, sep="  ")
 
 
