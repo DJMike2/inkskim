@@ -1,0 +1,192 @@
+{
+  "files": 97,
+  "bytes": 119839954,
+  "matched_per_run": 97,
+  "paths": 8,
+  "order": [
+    [
+      "release",
+      "indexed",
+      "before",
+      "fixed"
+    ],
+    [
+      "fixed",
+      "before",
+      "indexed",
+      "release"
+    ],
+    [
+      "indexed",
+      "before",
+      "fixed",
+      "release"
+    ],
+    [
+      "release",
+      "fixed",
+      "before",
+      "indexed"
+    ],
+    [
+      "before",
+      "fixed",
+      "release",
+      "indexed"
+    ],
+    [
+      "indexed",
+      "release",
+      "fixed",
+      "before"
+    ],
+    [
+      "fixed",
+      "release",
+      "indexed",
+      "before"
+    ],
+    [
+      "before",
+      "indexed",
+      "release",
+      "fixed"
+    ]
+  ],
+  "elapsed_ns": {
+    "release": [
+      904394798,
+      876742526,
+      950524715,
+      902913778,
+      1010312791,
+      842592007,
+      827546425,
+      1738898840
+    ],
+    "indexed": [
+      653488152,
+      656765215,
+      615301058,
+      611797647,
+      635000815,
+      638798956,
+      681627227,
+      939283730
+    ],
+    "before": [
+      378564387,
+      366850328,
+      366311219,
+      365575693,
+      398148062,
+      391009262,
+      444009840,
+      433257229
+    ],
+    "fixed": [
+      392874945,
+      387510820,
+      488535020,
+      378783747,
+      466801054,
+      397191723,
+      384840225,
+      453979464
+    ]
+  },
+  "median_ns": {
+    "release": 903654288.0,
+    "indexed": 646143554.0,
+    "before": 384786824.5,
+    "fixed": 395033334.0
+  },
+  "build": {
+    "compiler": "13.3.0",
+    "platform": "Ubuntu 24.04 Linux x86-64",
+    "cpu": "Intel Core i7-14700HX",
+    "core": 8,
+    "type": "Release",
+    "INKSKIM_BUNDLED_POPPLER": true,
+    "INKSKIM_LTO": true,
+    "INKSKIM_ALLOCATOR": true,
+    "poppler": "24.02.0-1ubuntu9.11 (subset)",
+    "libdeflate": "1.27 (decoder)",
+    "manifest_sha256": "9ac4f8585bfdf64f1b3ee0235625f3520703d3860b25087fe195e526c5ccfc75",
+    "executable_sha256": "4ec4f546f250c70d8b01a3aeffc4d090251b128158a8058571a94840733ddeb3"
+  },
+  "callgrind": {
+    "instructions": 2327055943,
+    "calls": 34432167
+  },
+  "strace": {
+    "total": 1374,
+    "pread64": 2,
+    "mmap": 172,
+    "madvise": 485
+  },
+  "packed_max_rss_kib": {
+    "0": {
+      "bytes": 1500,
+      "before": [
+        8652,
+        8516,
+        8404
+      ],
+      "fixed": [
+        8596,
+        8284,
+        8444
+      ]
+    },
+    "4": {
+      "bytes": 5631,
+      "before": [
+        17688,
+        17640,
+        17460
+      ],
+      "fixed": [
+        13504,
+        13612,
+        13564
+      ]
+    },
+    "16": {
+      "bytes": 17851,
+      "before": [
+        29912,
+        29924,
+        29904
+      ],
+      "fixed": [
+        13680,
+        13704,
+        13652
+      ]
+    },
+    "64": {
+      "bytes": 66773,
+      "before": [
+        144084,
+        144188,
+        144084
+      ],
+      "fixed": [
+        13760,
+        13616,
+        13560
+      ]
+    }
+  },
+  "post_batch_kib": {
+    "before": {
+      "private": 9152,
+      "rss": 14012
+    },
+    "final": {
+      "private": 7124,
+      "rss": 11984
+    }
+  }
+}

@@ -1,0 +1,50 @@
+--- a/native/flate.h
++++ b/native/flate.h
+@@ -2,6 +2,7 @@
+ #pragma once
+ 
+ #include <Object.h>
++#include <XRef.h>
+ #include "ink.h"
+ #include <Stream.h>
+ #include <goo/gfile.h>
+@@ -23,7 +24,8 @@
+     static constexpr size_t object_capacity = 8 * 1024 * 1024;
+     std::array<char, 512 * 1024> input;
+     std::unique_ptr<char[]> objects;
+-    size_t used = object_capacity;
++    bool opening = true;
++    size_t used = 0;
+ 
+     // Fonts and character maps can be requested multiple times. Cache
+     // bytes only. A Poppler Stream has a mutable read position.
+@@ -65,9 +67,11 @@
+     bool reading_resources = false;
+     std::array<char, max_stream> page;
+ 
+-    // Disable object decoding during PDFDoc setup and encryption checks.
++    // Reset the arena before each PDF. Setup may already have populated it.
+     void enable_objects(bool enable) {
+-        used = enable ? 0 : object_capacity;
++        opening = !enable;
++        if (opening)
++            used = 0;
+         reading_resources = false;
+         cached = 0;
+     }
+@@ -105,6 +109,15 @@
+         const Object &type = dict.dictLookupNF("Type");
+         const Object &subtype = dict.dictLookupNF("Subtype");
+         const bool object_stream = type.isName("ObjStm");
++        if (opening) {
++            XRef *xref = dict.getDict()->getXRef();
++            if (!object_stream || !xref || !xref->isOk() || xref->isEncrypted())
++                return nullptr;
++            Object *trailer = xref->getTrailerDict();
++            if (!trailer || !trailer->isDict() || !trailer->dictLookupNF("Root").isRef()
++                || trailer->getDict()->hasKey("Encrypt"))
++                return nullptr;
++        }
+         const bool font = dict.getDict()->hasKey("Length1") || subtype.isName("Type1C")
+                           || subtype.isName("CIDFontType0C") || subtype.isName("OpenType");
+         // Small ToUnicode maps typically have neither Type nor Subtype.

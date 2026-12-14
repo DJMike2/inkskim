@@ -1,0 +1,61 @@
+--- a/poppler/XRef.cc
++++ b/poppler/XRef.cc
+@@ -57,6 +57,7 @@
+ #include "Object.h"
+ #include "Stream.h"
+ #include "Lexer.h"
++#include <algorithm>
+ #include "Parser.h"
+ #include "Dict.h"
+ #include "Error.h"
+@@ -104,6 +105,11 @@
+     Object getObject(int objIdx, int objNum);
+ 
+ private:
++    // Keep validated in-memory streams alive for the same lifetime as
++    // Poppler's existing object-stream cache. Ranges are absolute.
++    Object backing;
++    XRef *owner = nullptr;
++    std::vector<Goffset> starts;
+     int objStrNum; // object number of the object stream
+     int nObjects; // number of objects in the stream
+     Object *objs; // the objects (length = nObjects)
+@@ -193,6 +199,25 @@
+     }
+     delete parser;
+ 
++    // The ordinary path below is sequential. For a bounded memory stream
++    // we can parse only the requested members, without consuming their
++    // neighbors. Require a valid, nonempty range for every member.
++    auto *mem = dynamic_cast<MemStream *>(objStr.getStream());
++    if (mem && mem->getStart() == 0 && first < mem->getLength() && offsets[0] == 0 &&
++        offsets[nObjects - 1] < mem->getLength() - first &&
++        std::adjacent_find(offsets, offsets + nObjects) == offsets + nObjects) {
++        starts.reserve(nObjects + 1);
++        for (i = 0; i < nObjects; ++i) {
++            starts.push_back(first + offsets[i]);
++        }
++        starts.push_back(mem->getLength());
++        backing = std::move(objStr);
++        owner = xref;
++        gfree(offsets);
++        ok = true;
++        return;
++    }
++
+     // skip to the first object - this shouldn't be necessary because
+     // the First key is supposed to be equal to offsets[0], but just in
+     // case...
+@@ -230,6 +255,12 @@
+     if (objIdx < 0 || objIdx >= nObjects || objNum != objNums[objIdx]) {
+         return Object(objNull);
+     }
++    if (owner && objs[objIdx].isNone()) {
++        const Goffset start = starts[objIdx];
++        auto *mem = static_cast<MemStream *>(backing.getStream());
++        Parser parser(owner, mem->makeSubStream(start, true, starts[objIdx + 1] - start, Object(objNull)), false);
++        objs[objIdx] = parser.getObj();
++    }
+     return objs[objIdx].copy();
+ }
+ 

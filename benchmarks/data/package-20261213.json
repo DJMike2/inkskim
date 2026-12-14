@@ -1,0 +1,15 @@
+{
+  "manifest_sha256": "fd530eefb4db7d8e3ca8b4e63b7c9be44c8cab345b82514647c492059d441fad",
+  "worker_sha256": "a9a7f38d7cb828228efb9ca6db3a60c33fddc7e352c904ce87988fbe5082aae7",
+  "client_sha256": {
+    "__init__.py": "0642db725142663688363482166c36d049f379ff81ac59812a42a7bcf73da6ba",
+    "__main__.py": "e9b5fa1d7b1dd4fd6ece70bcb7b3f5e8eb3200e24c793523eb2b18b7b069b54e",
+    "_reader.py": "d7ff0172e4a205bbafc34a8a64d9deb870a7e1fa0639fa778677e576c3c22647"
+  },
+  "files": 97,
+  "matched_per_run": 97,
+  "workers": [
+    1,
+    4
+  ]
+}

@@ -1,0 +1,43 @@
+name: Linux build and tests
+on: [push, pull_request]
+permissions:
+  contents: read
+env:
+  CMAKE_BUILD_PARALLEL_LEVEL: "2"
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        args:
+          - ""
+          - "-DINKSKIM_ALLOCATOR=OFF"
+          - "-DINKSKIM_BUNDLED_POPPLER=OFF"
+          - "-DINKSKIM_BUNDLED_POPPLER=OFF -DUSE_LIBDEFLATE=OFF"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake poppler-utils libjpeg-dev libopenjp2-7-dev liblcms2-dev \
+            libfontconfig-dev libfreetype-dev zlib1g-dev libpoppler-private-dev libdeflate-dev
+          python -m pip install build twine
+      - run: python -m build
+        env:
+          CMAKE_ARGS: ${{ matrix.args }}
+      - run: |
+          python -m twine check --strict dist/*
+          python tools/check_dist.py
+          python -m pip install --no-deps dist/*.whl
+          python -m unittest discover -s tests -v
+          worker=$(python -c 'import inkskim; print(inkskim.native_path())')
+          python benchmarks/packed_cases.py "$worker"
+          python benchmarks/recovery_cases.py --seeds 4 "$worker"
+          python benchmarks/recovery_cases.py --diagnostics --seeds 4 "$worker"
+          python benchmarks/verify.py
+          inkskim --version
+      - name: Instrument bundled C and C++ sources
+        if: matrix.args == ''
+        run: ./tools/test_sanitized.sh

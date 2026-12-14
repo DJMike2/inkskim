@@ -1,0 +1,14 @@
+--- a/poppler/GfxState.cc
++++ b/poppler/GfxState.cc
+@@ -1769,6 +1769,11 @@
+     }
+ 
+ #ifdef USE_CMS
++    // InkSkim's plain-text worker never emits color values. Preserve
++    // the number of components, ranges and alternate space.
++    if (out && !out->needNonText()) {
++        return cs;
++    }
+     obj1 = arr->get(1);
+     if (!obj1.isStream()) {
+         error(errSyntaxWarning, -1, "Bad ICCBased color space (stream)");

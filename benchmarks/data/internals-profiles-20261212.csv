@@ -1,0 +1,46 @@
+variant,function,calls,inclusive_instructions
+release,TOTAL,122682913,5734319393
+release,Lexer::getObj(int),2086239,1438673141
+release,Lexer::lookChar(),7264034,616224194
+release,Lexer::getChar(bool),17825805,896959950
+release,Parser::shift(int),1786442,1483478110
+release,"XRef::fetch(int, int, int, long long*)",24925,2384306731
+release,"Gfx::opXObject(Object*, int)",4883,557523214
+release,"GfxFont::readToUnicodeCMap(Dict*, int, CharCodeToUnicode*)",2257,338287152
+release,libdeflate_zlib_decompress_ex,1532,944708078
+stock,TOTAL,111967936,4543940660
+stock,Lexer::getObj(int),1923651,1312379684
+stock,Lexer::lookChar(),6551516,561789206
+stock,Lexer::getChar(bool),16238181,818833218
+stock,Parser::shift(int),1638200,1346901719
+stock,"XRef::fetch(int, int, int, long long*)",20143,1748172156
+stock,"Gfx::opXObject(Object*, int)",4883,114766551
+stock,"GfxFont::readToUnicodeCMap(Dict*, int, CharCodeToUnicode*)",2257,130265039
+stock,libdeflate_zlib_decompress_ex,2508,975096801
+tuned,TOTAL,122038843,4118774874
+tuned,Lexer::getObj(int),1923651,866529618
+tuned,Lexer::lookChar(),924,54510
+tuned,Lexer::getChar(bool),3172792,192744270
+tuned,Parser::shift(int),1638200,961646913
+tuned,"XRef::fetch(int, int, int, long long*)",20143,1487647372
+tuned,"Gfx::opXObject(Object*, int)",4883,105541323
+tuned,"GfxFont::readToUnicodeCMap(Dict*, int, CharCodeToUnicode*)",2257,130796645
+tuned,libdeflate_zlib_decompress_ex,2508,992239244
+pstock,TOTAL,160874859,5069469282
+pstock,Lexer::getObj(int),1918566,1260213951
+pstock,Lexer::lookChar(),6533067,519140548
+pstock,Lexer::getChar(bool),16196298,756569756
+pstock,Parser::shift(int),1633465,1302993022
+pstock,"XRef::fetch(int, int, int, long long*)",20143,1966473134
+pstock,"Gfx::opXObject(Object*, int)",4883,114287616
+pstock,"GfxFont::readToUnicodeCMap(Dict*, int, CharCodeToUnicode*)",2257,129805155
+pstock,libdeflate_zlib_decompress_ex,2508,975096801
+ppeek,TOTAL,121749769,4674087827
+ppeek,Lexer::getObj(int),1918566,864832415
+ppeek,Lexer::lookChar(),924,54510
+ppeek,Lexer::getChar(bool),3167632,192506988
+ppeek,Parser::shift(int),1633465,959368182
+ppeek,"XRef::fetch(int, int, int, long long*)",20143,1714441413
+ppeek,"Gfx::opXObject(Object*, int)",4883,105613079
+ppeek,"GfxFont::readToUnicodeCMap(Dict*, int, CharCodeToUnicode*)",2257,124687518
+ppeek,libdeflate_zlib_decompress_ex,2508,975096801

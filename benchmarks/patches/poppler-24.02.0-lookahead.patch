@@ -1,0 +1,193 @@
+--- a/poppler/Lexer.cc
++++ b/poppler/Lexer.cc
+@@ -169,10 +169,28 @@
+     double xf = 0, scale;
+     int n, m;
+ 
++    // The common peek/consume pair need not call two out-of-line
++    // functions. A peek never advances to the next content stream.
++    auto peek = [this]() {
++        if (lookCharLastValueCached != LOOK_VALUE_NOT_CACHED)
++            return lookCharLastValueCached;
++        const int ch = curStr.isStream() ? curStr.streamGetChar() : EOF;
++        if (ch != EOF)
++            lookCharLastValueCached = ch;
++        return ch;
++    };
++    auto take = [this]() {
++        if (lookCharLastValueCached == LOOK_VALUE_NOT_CACHED)
++            return getChar();
++        const int ch = lookCharLastValueCached;
++        lookCharLastValueCached = LOOK_VALUE_NOT_CACHED;
++        return ch;
++    };
++
+     // skip whitespace and comments
+     comment = false;
+     while (true) {
+-        if ((c = getChar()) == EOF) {
++        if ((c = take()) == EOF) {
+             return Object(objEOF);
+         }
+         if (comment) {
+@@ -215,9 +233,9 @@
+             xi = c - '0';
+         }
+         while (true) {
+-            c = lookChar();
++            c = peek();
+             if (isdigit(c)) {
+-                getChar();
++                take();
+                 if (unlikely(overflownLongLong)) {
+                     xf = xf * 10.0 + (c - '0');
+                 } else if (unlikely(overflownInteger)) {
+@@ -236,7 +254,7 @@
+                     }
+                 }
+             } else if (c == '.') {
+-                getChar();
++                take();
+                 goto doReal;
+             } else {
+                 break;
+@@ -269,18 +287,18 @@
+         }
+         scale = 0.1;
+         while (true) {
+-            c = lookChar();
++            c = peek();
+             if (c == '-') {
+                 // ignore minus signs in the middle of numbers to match
+                 // Adobe's behavior
+                 error(errSyntaxWarning, getPos(), "Badly formatted number");
+-                getChar();
++                take();
+                 continue;
+             }
+             if (!isdigit(c)) {
+                 break;
+             }
+-            getChar();
++            take();
+             xf = xf + scale * (c - '0');
+             scale *= 0.1;
+         }
+@@ -299,7 +317,7 @@
+         std::string s;
+         do {
+             c2 = EOF;
+-            switch (c = getChar()) {
++            switch (c = take()) {
+ 
+             case EOF:
+ #if 0
+@@ -325,7 +343,7 @@
+                 break;
+ 
+             case '\\':
+-                switch (c = getChar()) {
++                switch (c = take()) {
+                 case 'n':
+                     c2 = '\n';
+                     break;
+@@ -355,21 +373,21 @@
+                 case '6':
+                 case '7':
+                     c2 = c - '0';
+-                    c = lookChar();
++                    c = peek();
+                     if (c >= '0' && c <= '7') {
+-                        getChar();
++                        take();
+                         c2 = (c2 << 3) + (c - '0');
+-                        c = lookChar();
++                        c = peek();
+                         if (c >= '0' && c <= '7') {
+-                            getChar();
++                            take();
+                             c2 = (c2 << 3) + (c - '0');
+                         }
+                     }
+                     break;
+                 case '\r':
+-                    c = lookChar();
++                    c = peek();
+                     if (c == '\n') {
+-                        getChar();
++                        take();
+                     }
+                     break;
+                 case '\n':
+@@ -427,10 +445,10 @@
+         p = tokBuf;
+         n = 0;
+         std::string s;
+-        while ((c = lookChar()) != EOF && !specialChars[c]) {
+-            getChar();
++        while ((c = peek()) != EOF && !specialChars[c]) {
++            take();
+             if (c == '#') {
+-                c2 = lookChar();
++                c2 = peek();
+                 if (c2 >= '0' && c2 <= '9') {
+                     c = c2 - '0';
+                 } else if (c2 >= 'A' && c2 <= 'F') {
+@@ -440,9 +458,9 @@
+                 } else {
+                     goto notEscChar;
+                 }
+-                getChar();
++                take();
+                 c <<= 4;
+-                c2 = getChar();
++                c2 = take();
+                 if (c2 >= '0' && c2 <= '9') {
+                     c += c2 - '0';
+                 } else if (c2 >= 'A' && c2 <= 'F') {
+@@ -493,11 +511,11 @@
+ 
+     // hex string or dict punctuation
+     case '<':
+-        c = lookChar();
++        c = peek();
+ 
+         // dict punctuation
+         if (c == '<') {
+-            getChar();
++            take();
+             tokBuf[0] = tokBuf[1] = '<';
+             tokBuf[2] = '\0';
+             return Object(objCmd, tokBuf);
+@@ -509,7 +527,7 @@
+             c2 = 0;
+             std::string s;
+             while (true) {
+-                c = getChar();
++                c = take();
+                 if (c == '>') {
+                     break;
+                 } else if (c == EOF) {
+@@ -552,9 +570,9 @@
+ 
+     // dict punctuation
+     case '>':
+-        c = lookChar();
++        c = peek();
+         if (c == '>') {
+-            getChar();
++            take();
+             tokBuf[0] = tokBuf[1] = '>';
+             tokBuf[2] = '\0';
+             return Object(objCmd, tokBuf);
+@@ -577,8 +595,8 @@
+         p = tokBuf;
+         *p++ = c;
+         n = 1;
+-        while ((c = lookChar()) != EOF && !specialChars[c]) {
+-            getChar();
++        while ((c = peek()) != EOF && !specialChars[c]) {
++            take();
+             if (++n == tokBufSize) {
+                 error(errSyntaxError, getPos(), "Command token too long");
+                 break;

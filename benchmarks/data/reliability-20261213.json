@@ -1,0 +1,252 @@
+{
+  "files": 97,
+  "bytes": 119839954,
+  "matched_per_run": 97,
+  "paths": 8,
+  "order": [
+    [
+      "before",
+      "reliable"
+    ],
+    [
+      "reliable",
+      "before"
+    ],
+    [
+      "reliable",
+      "before"
+    ],
+    [
+      "before",
+      "reliable"
+    ],
+    [
+      "before",
+      "reliable"
+    ],
+    [
+      "reliable",
+      "before"
+    ],
+    [
+      "reliable",
+      "before"
+    ],
+    [
+      "before",
+      "reliable"
+    ],
+    [
+      "before",
+      "reliable"
+    ],
+    [
+      "reliable",
+      "before"
+    ],
+    [
+      "reliable",
+      "before"
+    ],
+    [
+      "before",
+      "reliable"
+    ],
+    [
+      "before",
+      "reliable"
+    ],
+    [
+      "reliable",
+      "before"
+    ],
+    [
+      "reliable",
+      "before"
+    ],
+    [
+      "before",
+      "reliable"
+    ]
+  ],
+  "elapsed_ns": {
+    "before": [
+      815083252,
+      896277798,
+      870885690,
+      804668195,
+      558035631,
+      443693480,
+      420229123,
+      412720734,
+      401944191,
+      409081366,
+      491210571,
+      324833129,
+      220889091,
+      214476236,
+      216116798,
+      216246874
+    ],
+    "reliable": [
+      601358716,
+      613615946,
+      920167400,
+      716943679,
+      547617257,
+      471956641,
+      439093728,
+      416941868,
+      412618513,
+      412689382,
+      424358287,
+      221294710,
+      218464280,
+      218275947,
+      218040087,
+      217075764
+    ]
+  },
+  "median_ns": {
+    "before": 416474928.5,
+    "reliable": 420650077.5
+  },
+  "warnings": {
+    "reliable": 1
+  },
+  "before_sha256": "4acfd486008c78cea972618ab443aa6a0dcac272a1f0971ef95ccbd9229ee2c0",
+  "client": {
+    "reader_sha256": {
+      "before": "9183c4d94916d249786b1bef3c16b137c4856df044ac1d115b0ca0b81c70bdae",
+      "reliable": "73d05d7d132ccc2c3ccc8a7716ff227981e3e74fdf2d08e3476588460fbd0bf1"
+    },
+    "normal": {
+      "order": [
+        [
+          "before",
+          "reliable"
+        ],
+        [
+          "reliable",
+          "before"
+        ],
+        [
+          "before",
+          "reliable"
+        ],
+        [
+          "reliable",
+          "before"
+        ],
+        [
+          "before",
+          "reliable"
+        ],
+        [
+          "reliable",
+          "before"
+        ],
+        [
+          "before",
+          "reliable"
+        ],
+        [
+          "reliable",
+          "before"
+        ]
+      ],
+      "elapsed_ns": {
+        "before": [
+          225041726,
+          225849489,
+          223391568,
+          224348086,
+          223293802,
+          222862289,
+          224506332,
+          224718439
+        ],
+        "reliable": [
+          224971629,
+          227044764,
+          224056870,
+          223433365,
+          223399827,
+          224786532,
+          223611983,
+          223804401
+        ]
+      },
+      "median_ns": {
+        "before": 224427209.0,
+        "reliable": 223930635.5
+      },
+      "fallbacks_per_run": {
+        "before": 0,
+        "reliable": 0
+      }
+    },
+    "after_exit": {
+      "order": [
+        [
+          "before",
+          "reliable"
+        ],
+        [
+          "reliable",
+          "before"
+        ],
+        [
+          "before",
+          "reliable"
+        ],
+        [
+          "reliable",
+          "before"
+        ]
+      ],
+      "elapsed_ns": {
+        "before": [
+          2656108488,
+          2659574696,
+          2671591788,
+          2663680436
+        ],
+        "reliable": [
+          232584529,
+          230352883,
+          233170856,
+          234537962
+        ]
+      },
+      "median_ns": {
+        "before": 2661627566.0,
+        "reliable": 232877692.5
+      },
+      "fallbacks_per_run": {
+        "before": 97,
+        "reliable": 1
+      }
+    }
+  },
+  "build": {
+    "executable_sha256": "8f6094183694de36e82572456df7dec866840f2a8f5d59a145101dd5702d468a",
+    "manifest_sha256": "a1f911fb7292a607f9af6e122bf9bd3747fb878309e9e8cd7b23a25ca9c92028",
+    "compiler": "GNU 13.3.0",
+    "type": "Release",
+    "core": 8,
+    "INKSKIM_ALLOCATOR": true,
+    "INKSKIM_LTO": true,
+    "INKSKIM_BUNDLED_POPPLER": true
+  },
+  "callgrind": {
+    "instructions": 2325846949,
+    "calls": 34404390
+  },
+  "strace": {
+    "total": 1374,
+    "pread64": 2,
+    "mmap": 172,
+    "madvise": 485
+  }
+}

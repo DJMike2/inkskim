@@ -1,0 +1,387 @@
+{
+  "files": 97,
+  "bytes": 119839954,
+  "python": "3.12.3",
+  "cores": [
+    8
+  ],
+  "order": [
+    [
+      "pdftotext",
+      "inkskim",
+      "pymupdf",
+      "pypdfium2",
+      "pdf_oxide",
+      "pypdf",
+      "pdfminer.six",
+      "pdfplumber"
+    ],
+    [
+      "inkskim",
+      "pdftotext",
+      "pdfplumber",
+      "pdfminer.six",
+      "pypdf",
+      "pdf_oxide",
+      "pypdfium2",
+      "pymupdf"
+    ],
+    [
+      "pypdf",
+      "pdfminer.six",
+      "pdfplumber",
+      "pdftotext",
+      "inkskim",
+      "pymupdf",
+      "pypdfium2",
+      "pdf_oxide"
+    ]
+  ],
+  "readers": {
+    "pdftotext": {
+      "version": "24.02.0",
+      "wall_s": [
+        2.683886915999665,
+        12.377191915000367,
+        10.759000129000015
+      ],
+      "cpu_s": [
+        2.577535809,
+        12.210372632999999,
+        10.566238063
+      ],
+      "counts": [
+        {
+          "errors": 0,
+          "nonempty": 87,
+          "exact": 97,
+          "compact": 97,
+          "compact_chars": 219465,
+          "different_from_first": 0
+        },
+        {
+          "errors": 0,
+          "nonempty": 87,
+          "exact": 97,
+          "compact": 97,
+          "compact_chars": 219465,
+          "different_from_first": 0
+        },
+        {
+          "errors": 0,
+          "nonempty": 87,
+          "exact": 97,
+          "compact": 97,
+          "compact_chars": 219465,
+          "different_from_first": 0
+        }
+      ],
+      "unstable_files": 0,
+      "median_wall_s": 10.759000129000015,
+      "median_cpu_s": 10.566238063
+    },
+    "inkskim": {
+      "version": "0.1.0",
+      "wall_s": [
+        0.22137544999986858,
+        0.9557553890003874,
+        0.9327302500000769
+      ],
+      "cpu_s": [
+        0.22085012199999998,
+        0.95324604,
+        0.9304233089999998
+      ],
+      "counts": [
+        {
+          "errors": 0,
+          "nonempty": 87,
+          "exact": 97,
+          "compact": 97,
+          "compact_chars": 219465,
+          "different_from_first": 0
+        },
+        {
+          "errors": 0,
+          "nonempty": 87,
+          "exact": 97,
+          "compact": 97,
+          "compact_chars": 219465,
+          "different_from_first": 0
+        },
+        {
+          "errors": 0,
+          "nonempty": 87,
+          "exact": 97,
+          "compact": 97,
+          "compact_chars": 219465,
+          "different_from_first": 0
+        }
+      ],
+      "unstable_files": 0,
+      "median_wall_s": 0.9327302500000769,
+      "median_cpu_s": 0.9304233089999998
+    },
+    "pymupdf": {
+      "version": "2.2",
+      "wall_s": [
+        1.36106020599982,
+        2.887518861999979,
+        5.668884418000289
+      ],
+      "cpu_s": [
+        1.360973882,
+        2.886988037,
+        5.667500131
+      ],
+      "counts": [
+        {
+          "errors": 0,
+          "nonempty": 87,
+          "exact": 10,
+          "compact": 20,
+          "compact_chars": 219657,
+          "different_from_first": 0
+        },
+        {
+          "errors": 0,
+          "nonempty": 87,
+          "exact": 10,
+          "compact": 20,
+          "compact_chars": 219657,
+          "different_from_first": 0
+        },
+        {
+          "errors": 0,
+          "nonempty": 87,
+          "exact": 10,
+          "compact": 20,
+          "compact_chars": 219657,
+          "different_from_first": 0
+        }
+      ],
+      "unstable_files": 0,
+      "median_wall_s": 2.887518861999979,
+      "median_cpu_s": 2.886988037
+    },
+    "pypdfium2": {
+      "version": "5.15.2",
+      "wall_s": [
+        0.7102270810000846,
+        2.9878764170002796,
+        2.9954652940000415
+      ],
+      "cpu_s": [
+        0.71019443,
+        2.986996971,
+        2.9945686929999997
+      ],
+      "counts": [
+        {
+          "errors": 0,
+          "nonempty": 87,
+          "exact": 10,
+          "compact": 20,
+          "compact_chars": 219525,
+          "different_from_first": 0
+        },
+        {
+          "errors": 0,
+          "nonempty": 87,
+          "exact": 10,
+          "compact": 20,
+          "compact_chars": 219525,
+          "different_from_first": 0
+        },
+        {
+          "errors": 0,
+          "nonempty": 87,
+          "exact": 10,
+          "compact": 20,
+          "compact_chars": 219525,
+          "different_from_first": 0
+        }
+      ],
+      "unstable_files": 0,
+      "median_wall_s": 2.9878764170002796,
+      "median_cpu_s": 2.986996971
+    },
+    "pdf_oxide": {
+      "version": "0.3.78",
+      "wall_s": [
+        2.98919077499977,
+        12.521342683000057,
+        12.522237588999815
+      ],
+      "cpu_s": [
+        2.988963257,
+        12.517603705,
+        12.518871200000001
+      ],
+      "counts": [
+        {
+          "errors": 0,
+          "nonempty": 87,
+          "exact": 10,
+          "compact": 19,
+          "compact_chars": 222140,
+          "different_from_first": 0
+        },
+        {
+          "errors": 0,
+          "nonempty": 87,
+          "exact": 10,
+          "compact": 19,
+          "compact_chars": 222140,
+          "different_from_first": 0
+        },
+        {
+          "errors": 0,
+          "nonempty": 87,
+          "exact": 10,
+          "compact": 19,
+          "compact_chars": 222140,
+          "different_from_first": 0
+        }
+      ],
+      "unstable_files": 0,
+      "median_wall_s": 12.521342683000057,
+      "median_cpu_s": 12.517603705
+    },
+    "pypdf": {
+      "version": "7.3.1",
+      "wall_s": [
+        6.712521799000115,
+        28.00449669999989,
+        6.7808983249997254
+      ],
+      "cpu_s": [
+        6.711939601999999,
+        27.998018870000003,
+        6.780360976
+      ],
+      "counts": [
+        {
+          "errors": 0,
+          "nonempty": 87,
+          "exact": 10,
+          "compact": 20,
+          "compact_chars": 218973,
+          "different_from_first": 0
+        },
+        {
+          "errors": 0,
+          "nonempty": 87,
+          "exact": 10,
+          "compact": 20,
+          "compact_chars": 218973,
+          "different_from_first": 0
+        },
+        {
+          "errors": 0,
+          "nonempty": 87,
+          "exact": 10,
+          "compact": 20,
+          "compact_chars": 218973,
+          "different_from_first": 0
+        }
+      ],
+      "unstable_files": 0,
+      "median_wall_s": 6.7808983249997254,
+      "median_cpu_s": 6.780360976
+    },
+    "pdfminer.six": {
+      "version": "20260107",
+      "wall_s": [
+        36.79993475500032,
+        106.83652182300011,
+        24.89504250400023
+      ],
+      "cpu_s": [
+        36.793977581,
+        106.814178969,
+        24.893259074000003
+      ],
+      "counts": [
+        {
+          "errors": 0,
+          "nonempty": 87,
+          "exact": 0,
+          "compact": 23,
+          "compact_chars": 222499,
+          "different_from_first": 0
+        },
+        {
+          "errors": 0,
+          "nonempty": 87,
+          "exact": 0,
+          "compact": 23,
+          "compact_chars": 222499,
+          "different_from_first": 0
+        },
+        {
+          "errors": 0,
+          "nonempty": 87,
+          "exact": 0,
+          "compact": 23,
+          "compact_chars": 222499,
+          "different_from_first": 0
+        }
+      ],
+      "unstable_files": 0,
+      "median_wall_s": 36.79993475500032,
+      "median_cpu_s": 36.793977581
+    },
+    "pdfplumber": {
+      "version": "0.11.11",
+      "wall_s": [
+        149.0933534830001,
+        151.31459960799975,
+        127.057250028
+      ],
+      "cpu_s": [
+        149.046131925,
+        151.271010979,
+        127.019769072
+      ],
+      "counts": [
+        {
+          "errors": 0,
+          "nonempty": 87,
+          "exact": 10,
+          "compact": 19,
+          "compact_chars": 222499,
+          "different_from_first": 0
+        },
+        {
+          "errors": 0,
+          "nonempty": 87,
+          "exact": 10,
+          "compact": 19,
+          "compact_chars": 222499,
+          "different_from_first": 0
+        },
+        {
+          "errors": 0,
+          "nonempty": 87,
+          "exact": 10,
+          "compact": 19,
+          "compact_chars": 222499,
+          "different_from_first": 0
+        }
+      ],
+      "unstable_files": 0,
+      "median_wall_s": 149.0933534830001,
+      "median_cpu_s": 149.046131925
+    }
+  },
+  "worker_sha256": "8f6094183694de36e82572456df7dec866840f2a8f5d59a145101dd5702d468a",
+  "reader_sha256": "73d05d7d132ccc2c3ccc8a7716ff227981e3e74fdf2d08e3476588460fbd0bf1",
+  "machine": "Intel Core i7-14700HX",
+  "os": "Ubuntu 24.04 x86-64",
+  "date": "2026-12-13",
+  "pythonhashseed": 0,
+  "build": "reliability-20261213",
+  "pages": 3,
+  "byte_limit": 36000
+}

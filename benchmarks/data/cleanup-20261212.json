@@ -1,0 +1,87 @@
+{
+  "files": 97,
+  "bytes": 119839954,
+  "matched_per_run": 97,
+  "paths": 8,
+  "order": [
+    [
+      "before",
+      "cleaned"
+    ],
+    [
+      "cleaned",
+      "before"
+    ],
+    [
+      "cleaned",
+      "before"
+    ],
+    [
+      "before",
+      "cleaned"
+    ],
+    [
+      "before",
+      "cleaned"
+    ],
+    [
+      "cleaned",
+      "before"
+    ],
+    [
+      "cleaned",
+      "before"
+    ],
+    [
+      "before",
+      "cleaned"
+    ]
+  ],
+  "elapsed_ns": {
+    "before": [
+      475919850,
+      437701565,
+      524064270,
+      547221050,
+      451782094,
+      463645549,
+      436212965,
+      491038106
+    ],
+    "cleaned": [
+      455003857,
+      454881180,
+      475654931,
+      479592062,
+      508742949,
+      492347158,
+      437564322,
+      596428098
+    ]
+  },
+  "median_ns": {
+    "before": 469782699.5,
+    "cleaned": 477623496.5
+  },
+  "before_sha256": "4ec4f546f250c70d8b01a3aeffc4d090251b128158a8058571a94840733ddeb3",
+  "build": {
+    "executable_sha256": "4acfd486008c78cea972618ab443aa6a0dcac272a1f0971ef95ccbd9229ee2c0",
+    "manifest_sha256": "36a9c9b0414b1893e1dd79e4f3157e388ec4616b3a29aa7979340a0fec74c0e2",
+    "compiler": "GNU 13.3.0",
+    "type": "Release",
+    "core": 8,
+    "INKSKIM_ALLOCATOR": true,
+    "INKSKIM_LTO": true,
+    "INKSKIM_BUNDLED_POPPLER": true
+  },
+  "callgrind": {
+    "instructions": 2325759096,
+    "calls": 34404343
+  },
+  "strace": {
+    "total": 1374,
+    "pread64": 2,
+    "mmap": 172,
+    "madvise": 485
+  }
+}

@@ -1,0 +1,1386 @@
+Library,Function,94 PDFs previous self instructions,94 PDFs previous calls,94 PDFs updated self instructions,94 PDFs updated calls,3 ink PDFs previous self instructions,3 ink PDFs previous calls,3 ink PDFs updated self instructions,3 ink PDFs updated calls
+libpoppler.so.134.0.0,Lexer::getChar(bool),703015229,22425593,421078188,13361391,911405602,29320971,141554975,4466346
+liblcms2.so.2.0.14,cmsReverseToneCurveEx,2000536254,174,2106,54,0,0,0,0
+libdeflate.so.0,libdeflate_deflate_decompress_ex,421761621,191,559825761,827,324079704,677,334294559,705
+libpoppler.so.134.0.0,Lexer::getObj(int),382627398,2721197,235842501,1692217,432348943,2619454,69658072,394204
+libpoppler.so.134.0.0,Object::free(),355376666,17264692,230161750,11069436,439776729,22492287,57712251,2870909
+libpoppler.so.134.0.0,FlateStream::getHuffmanCodeWord(FlateHuffmanTab*),600401445,12698844,74039040,1670888,58838883,1256191,11562687,254722
+libpoppler.so.134.0.0,FlateStream::readSome(),542663543,11408853,91021413,1027977,67586850,1019390,17314069,158463
+pdftotext-batch,"(anonymous namespace)::extract(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, (anonymous namespace)::FlateBuffers&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, bool&) [clone .constprop.0]",325198496,94,355840943,94,897,3,935,3
+libc.so.6,__memset_avx2_unaligned_erms,354173066,57496,264859673,46640,26759342,3255,23660655,4018
+libpoppler.so.134.0.0,Lexer::lookChar(),162103019,9535461,93525852,5501510,222960954,13115350,29962912,1762524
+libpoppler.so.134.0.0,"Parser::getObj(bool, unsigned char const*, CryptAlgorithm, int, int, int, int, bool, bool)",134518395,1671725,94966446,1059753,249427930,2532413,27990720,273897
+libpoppler.so.134.0.0,EmbedStream::getChar(),34716742,1452493,34716742,1452493,382518248,16004280,52216512,2235874
+libpoppler.so.134.0.0,"FlateStream::compHuffmanCodes(int const*, int, int*) [clone .isra.0]",397593269,13785,61633716,6105,18692056,579,2968624,186
+libpoppler.so.134.0.0,"FlateStream::getChars(int, unsigned char*)",294523191,6224,31474842,2719,17355104,232,0,0
+libpoppler.so.134.0.0,Parser::shift(int),103033919,2063918,72465783,1452765,128088383,2609420,16478644,333817
+libc.so.6,_int_free,155330632,2729406,120403992,2082103,25129180,439460,15788239,270050
+pdftotext-batch,"(anonymous namespace)::compact_ink_objects(char*, unsigned long, Object const&)",0,0,25290,8,0,0,260691454,71
+libpoppler.so.134.0.0,FileStream::getChar(),201967458,13446188,19282993,1283516,19738665,1314173,3252665,216554
+libc.so.6,malloc,119690220,2715713,91817180,2070623,19562325,438728,11922061,269332
+libc.so.6,_int_malloc,95124452,587817,95541357,593763,25259379,124823,10997923,70045
+libpoppler.so.134.0.0,BaseMemStream<char const>::getChar(),64563674,8070518,24269058,3033691,114253496,14281722,14147390,1768700
+pdftotext-batch,"(anonymous namespace)::include_annotation(Annot*, void*)",297,11,297,11,94124018,606,94121325,606
+libc.so.6,free,85338927,2961121,65318489,2310369,13684133,454770,8432001,285160
+libpoppler.so.134.0.0,FlateStream::getChar(),50389877,1921933,50389877,1921933,47608399,1791518,21221642,802120
+libc.so.6,pthread_mutex_lock@@GLIBC_2.2.5,22495956,511584,22716232,516435,111010332,2522992,11686612,265635
+libpoppler.so.134.0.0,"TextPage::coalesce(bool, double, bool, double)",81344767,188,81344767,188,1580139,8,1580139,8
+libpoppler.so.134.0.0,"Object& std::vector<Object, std::allocator<Object> >::emplace_back<Object>(Object&&) [clone .isra.0]",16068855,301271,16075139,301371,108322854,2487080,10588658,229088
+libpoppler.so.134.0.0,"TextPage::addChar(GfxState const*, double, double, double, double, unsigned int, int, unsigned int const*, int)",71058013,228352,71058013,228352,2103882,6359,2103882,6359
+libc.so.6,pthread_mutex_unlock@@GLIBC_2.2.5,17373144,511584,17548814,516435,85780724,2522992,9030578,265635
+libm.so.6,__ieee754_pow_fma,58512694,552025,47274910,446005,416892,3936,416892,3936
+???,[unresolved],47960037,23979631,33982665,16990945,15140782,7570011,4994500,2496870
+libc.so.6,__strcmp_avx2,59988159,2752012,34462015,1593160,1902858,83710,3939958,185137
+libpoppler.so.134.0.0,Gfx::go(bool),59363640,291,25529050,291,401197,8,401197,8
+libc.so.6,__memcpy_avx_unaligned_erms,39131348,1804385,34198152,1420308,5113093,213094,5449178,221776
+libpoppler.so.134.0.0,"PSTokenizer::getToken(char*, int, int*) [clone .constprop.0]",41183687,223828,41183687,223828,0,0,0,0
+libpoppler.so.134.0.0,Array::add(Object&&),7227936,301164,7230336,301264,59689824,2487076,5498016,229084
+libc.so.6,__memchr_avx2,36080779,1897729,36779406,1934300,1749080,92055,3832997,117251
+libpoppler.so.134.0.0,"TextWord::addCombining(GfxState const*, TextFontInfo*, double, double, double, double, double, int, int, unsigned int, unsigned int, Matrix const&)",37534676,197429,37534676,197429,1202583,6325,1202583,6325
+pdftotext-batch,FileStream::getChar(),35648651,3227166,35722057,3233812,1818008,164408,1822708,164833
+libpoppler.so.134.0.0,Gfx::findOp(char const*),47962011,378819,21980041,171085,276733,2239,276733,2239
+libpoppler.so.134.0.0,Dict::find[abi:cxx11](char const*) const,50675935,545880,13610270,188369,2710217,29520,3102107,34473
+libpoppler.so.134.0.0,"Dict::add(char const*, Object&&)",27826986,182667,27888074,183113,3810371,28278,3839752,28504
+libpoppler.so.134.0.0,Gfx::doShowText(GooString const*),29797811,90713,29797811,90713,797080,2231,797080,2231
+libc.so.6,__strlen_avx2,31382618,2238251,21197458,1510798,2836950,202585,2871339,205041
+liblcms2.so.2.0.14,[unresolved],32051569,604201,25274424,470740,325440,8343,325440,8343
+libpoppler.so.134.0.0,Object::copy() const,16771860,584899,11495488,382880,22035033,907837,4196114,165411
+libc.so.6,malloc_consolidate,21364326,10962,22447026,15314,4533017,1263,2922864,899
+libc.so.6,__memcmp_avx2_movbe,41637085,1900603,7341667,343829,930973,54275,1327835,72713
+libpoppler.so.134.0.0,"Array::get(int, int) const",8741566,281986,8740977,281967,27530821,888091,4478818,144478
+libpoppler.so.134.0.0,"Object::fetch(XRef*, int) const",13291040,530048,8950034,356406,22553944,902070,3967070,158578
+libpoppler.so.134.0.0,FoFiType1Tokenizer::getToken(),22869198,230364,22869198,230364,1449280,14728,1449280,14728
+libdeflate.so.0,libdeflate_adler32,10367910,191,14236083,827,9440872,675,9848982,705
+libpoppler.so.134.0.0,FlateStream::getCodeWord(int),21379134,791275,12693140,465919,6442546,235481,2664162,96457
+libc.so.6,_int_free_merge_chunk,18442633,258152,17901945,250577,3063308,44913,1003069,14053
+libpoppler.so.134.0.0,"Gfx8BitFont::Gfx8BitFont(XRef*, char const*, Ref, std::optional<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >&&, GfxFontType, Ref, Dict*)",18680693,1527,18680693,1527,784839,49,784839,49
+libpoppler.so.134.0.0,"Gfx::execOp(Object*, Object*, int)",25590785,378819,11289029,171085,159137,2239,159137,2239
+libpoppler.so.134.0.0,GlobalParams::mapNameToUnicodeText(char const*),17853448,179688,17853448,179688,225957,2651,225957,2651
+libdeflate.so.0,[unresolved],4302511,1666,14314992,4075,8490924,3129,9047676,3274
+libpoppler.so.134.0.0,"TextWord::addChar(GfxState const*, TextFontInfo*, double, double, double, double, int, int, unsigned int, unsigned int, Matrix const&)",17370539,212890,17370539,212890,521474,6380,521474,6380
+libstdc++.so.6.0.33,operator new(unsigned long),14918096,932381,12689152,793072,4757504,297344,2129088,133068
+libc.so.6,unlink_chunk.isra.0,14553748,635595,14442974,634638,3853764,154815,1500352,66120
+libpoppler.so.134.0.0,"CharCodeToUnicode::addMapping(unsigned int, char*, int, int)",15999704,133834,15999704,133834,0,0,0,0
+libpoppler.so.134.0.0,AnnotPath::parsePathArray(Array*),0,0,0,0,25475532,5382,3743230,923
+libpoppler.so.134.0.0,getCharFromString(void*) [clone .lto_priv.0],13723438,1715685,13723438,1715685,0,0,0,0
+libstdc++.so.6.0.33,"std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_append(char const*, unsigned long)",12405618,385221,12405848,385228,557331,17592,668125,21135
+libpoppler.so.134.0.0,"TextPage::dumpFragment(unsigned int const*, int, UnicodeMap const*, GooString*) const",12045861,8154,12045861,8154,358853,137,358853,137
+ld-linux-x86-64.so.2,do_lookup_x,6184824,6984,6186457,6989,6183580,6981,6185213,6986
+libpoppler.so.134.0.0,TextPool::~TextPool(),12183385,5510,12183385,5510,179713,111,179713,111
+libpoppler.so.134.0.0,UnicodeIsWhitespace(unsigned int),11561690,227852,11561690,227852,317669,6330,317669,6330
+libpoppler.so.134.0.0,"Dict::lookup(char const*, int) const",16317261,519705,4751229,151538,669630,21041,679443,21356
+libm.so.6,pow@@GLIBC_2.29,12144574,552025,9812134,446005,86616,3936,86616,3936
+libpoppler.so.134.0.0,Array::~Array(),3311000,72558,3313690,72646,13220495,31407,1505050,14772
+liblcms2.so.2.0.14,cmsDupToneCurve,12886962,1126,5595558,436,21030,4,21030,4
+libc.so.6,__memcpy_chk_avx_unaligned_erms,12457992,692065,5167134,287022,92018,5080,92018,5080
+libpoppler.so.134.0.0,"CharCodeToUnicode::parseCMap1(int (*)(void*), void*, int)",8828753,1353,8828753,1353,0,0,0,0
+libc.so.6,__vfscanf_internal,8641025,18632,8641025,18632,85135,188,85135,188
+libpoppler.so.134.0.0,"Gfx::checkArg(Object*, TchkType)",12116565,691765,4883721,286771,83388,4936,83388,4936
+libpoppler.so.134.0.0,"void std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_construct<char*>(char*, char*, std::forward_iterator_tag) [clone .isra.0]",7558468,196995,7560385,197043,573484,14390,717786,17933
+libpoppler.so.134.0.0,"GfxState::getFontTransMat(double*, double*, double*, double*) const",7837920,261264,7837920,261264,238230,7941,238230,7941
+libpoppler.so.134.0.0,TextWord::ensureCapacity(int),6829497,213235,6829497,213235,218616,6388,218616,6388
+libc.so.6,_int_free_maybe_consolidate,6223124,258152,6091473,250577,1088252,44913,340433,14053
+libpoppler.so.134.0.0,"XRef::fetch(int, int, int, long long*)",5603711,21647,5621719,21763,1050449,3125,1091027,3342
+libpoppler.so.134.0.0,"Gfx8BitFont::getNextChar(char const*, int, unsigned int*, unsigned int const**, int*, double*, double*, double*, double*) const",6399360,199980,6399360,199980,203488,6359,203488,6359
+liblcms2.so.2.0.14,cmsBuildSegmentedToneCurve,7067934,72,5633914,58,102694,4,102694,4
+libpoppler.so.134.0.0,"Gfx::opShowSpaceText(Object*, int)",5722909,18365,5722909,18365,174217,716,174217,716
+libpoppler.so.134.0.0,"Gfx::opSetExtGState(Object*, int)",10446377,15319,666761,1063,0,0,0,0
+libpoppler.so.134.0.0,TextPage::beginWord(GfxState const*),4993131,48477,4993131,48477,162946,1582,162946,1582
+libpoppler.so.134.0.0,FoFiType1::parse(),4753938,853,4753938,853,318364,47,318364,47
+libpoppler.so.134.0.0,"TextBlock::visitDepthFirst(TextBlock*, int, TextBlock**, int, bool*, TextBlock**, int) [clone .part.0] [clone .constprop.0]",4099902,4006,4099902,4006,12595,55,12595,55
+libpoppler.so.134.0.0,"NameToCharCode::add(char const*, unsigned int)",2014488,4854,2014488,4854,2014488,4854,2014488,4854
+libpoppler.so.134.0.0,"CharCodeToUnicode::mapToUnicode(unsigned int, unsigned int const**) const",3897780,228352,3897780,228352,109134,6359,109134,6359
+libpoppler.so.134.0.0,TextPage::addWord(TextWord*),3865239,48477,3865239,48477,125664,1582,125664,1582
+libpoppler.so.134.0.0,TextFontInfo::getWMode() const,3851877,443723,3851877,443723,128349,14261,128349,14261
+ld-linux-x86-64.so.2,_dl_relocate_object,1941160,59,1941748,59,1941160,59,1941748,59
+libpoppler.so.134.0.0,"GfxState::GfxState(GfxState const*, bool)",5628962,23576,1704479,7118,5278,22,5278,22
+libpoppler.so.134.0.0,"mapUTF8(unsigned int, char*, int)",3468863,276381,3468863,276381,98218,8214,98218,8214
+ld-linux-x86-64.so.2,_dl_lookup_symbol_x,1717021,6984,1718116,6989,1716232,6981,1717327,6986
+libpoppler.so.134.0.0,"XRef::readXRefStreamSection(Stream*, int const*, int, int)",2844574,97,2844574,97,500067,66,500067,66
+libc.so.6,____strtoul_l_internal,3244392,18537,3244392,18537,32202,185,32202,185
+libpoppler.so.134.0.0,TextBlock::isBeforeByRule1(TextBlock const*),3217207,156482,3217207,156482,6349,297,6349,297
+libpoppler.so.134.0.0,TextPool::addWord(TextWord*),2928499,48477,2928499,48477,95442,1582,95442,1582
+libpoppler.so.134.0.0,GfxCIDFont::getWidth(unsigned int) const,2963530,28372,2963530,28372,0,0,0,0
+libpoppler.so.134.0.0,"TextWord::setInitialBounds(TextFontInfo*, double, double)",2774874,48682,2774874,48682,90630,1590,90630,1590
+libpoppler.so.134.0.0,"UnicodeMap::mapUnicode(unsigned int, char*, int) const",2763810,276381,2763810,276381,82140,8214,82140,8214
+libpoppler.so.134.0.0,GfxResources::doLookupFont(char const*) const,2772920,22325,2772920,22325,71018,631,71018,631
+libpoppler.so.134.0.0,TextPage::updateFont(GfxState const*),3098360,47555,2406540,31097,56208,729,56208,729
+libpoppler.so.134.0.0,Gfx8BitFont::~Gfx8BitFont(),2702353,3054,2702353,3054,103758,98,103758,98
+libpoppler.so.134.0.0,readFromStream(void*),3721674,111563,1457349,111563,27166,752,8272,752
+libpoppler.so.134.0.0,FileStream::fillBuf(),3407397,84937,1257127,36081,292248,7118,101321,2780
+libpoppler.so.134.0.0,"GfxCIDFont::getNextChar(char const*, int, unsigned int*, unsigned int const**, int*, double*, double*, double*, double*) const",2525074,28372,2525074,28372,0,0,0,0
+libpoppler.so.134.0.0,"GfxCIDFont::GfxCIDFont(XRef*, char const*, Ref, std::optional<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >&&, GfxFontType, Ref, Dict*)",2500838,681,2500838,681,0,0,0,0
+libpoppler.so.134.0.0,"TextWord::TextWord(GfxState const*, int, double)",2229942,48477,2229942,48477,72772,1582,72772,1582
+libc.so.6,getc,2080421,104026,2080421,104026,81636,4083,81636,4083
+libstdc++.so.6.0.33,operator delete(void*),1864762,932381,1586144,793072,594688,297344,266136,133068
+libstdc++.so.6.0.33,"operator delete(void*, unsigned long)",1847096,923548,1568478,784239,583388,291694,254834,127417
+libc.so.6,alloc_perturb,1807048,451762,1789072,447268,308304,77076,229824,57456
+libpoppler.so.134.0.0,"Lexer::Lexer(XRef*, Stream*)",1702020,28845,1706150,28915,270525,4585,338224,5651
+libc.so.6,strcmp,969200,26103,968766,26113,969032,26098,968598,26108
+libpoppler.so.134.0.0,StreamPredictor::getNextLine(),719369,2597,719369,2597,1135146,4098,1135146,4098
+libpoppler.so.134.0.0,"getLine(char*, int, _IO_FILE*)",1764733,18541,1764733,18541,57963,188,57963,188
+libpoppler.so.134.0.0,"GfxPath::lineTo(double, double)",2814405,45699,761550,12659,536,8,536,8
+libpoppler.so.134.0.0,"Gfx::opSetFont(Object*, int)",1730022,22325,1730022,22325,49218,631,49218,631
+libpoppler.so.134.0.0,"Parser::makeStream(Object&&, unsigned char const*, CryptAlgorithm, int, int, int, int, bool)",1631800,9839,1629642,9826,140592,848,140758,849
+libpoppler.so.134.0.0,"XRef::readXRefTable(Parser*, long long*, std::vector<long long, std::allocator<long long> >*, std::vector<int, std::allocator<int> >*)",1731282,41,1731282,41,0,0,0,0
+libpoppler.so.134.0.0,"(anonymous namespace)::StreamReader::fillBuf(int, int)",1655539,12690,1655539,12690,9823,47,9823,47
+pdftotext-batch,"(anonymous namespace)::ReaderStream::makeSubStream(long long, bool, long long, Object&&)",1314000,25140,1703382,25197,112692,1852,177836,1857
+libpoppler.so.134.0.0,"Parser::Parser(XRef*, Stream*, bool)",1354352,28816,1357642,28886,215495,4585,220430,4690
+libstdc++.so.6.0.33,"std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_mutate(unsigned long, unsigned long, char const*, unsigned long)",1103972,15605,1103570,15599,331767,4818,504761,7400
+libpoppler.so.134.0.0,GfxState::~GfxState(),2277068,23764,729600,7306,2931,30,2931,30
+libpoppler.so.134.0.0,ASCII85Stream::lookChar(),1471736,24124,1471736,24124,0,0,0,0
+libpoppler.so.134.0.0,TextBlock::addWord(TextWord*),1397902,48477,1397902,48477,46153,1582,46153,1582
+libpoppler.so.134.0.0,"ActualText::addChar(GfxState const*, double, double, double, double, unsigned int, int, unsigned int const*, int)",1370563,228352,1370563,228352,38154,6359,38154,6359
+libpoppler.so.134.0.0,"GfxState::shift(double, double)",1370112,228352,1370112,228352,38154,6359,38154,6359
+libpoppler.so.134.0.0,"Gfx::opConcat(Object*, int)",2294014,20786,464480,4366,1580,16,1580,16
+libpoppler.so.134.0.0,FoFiType1::~FoFiType1(),1285266,853,1285266,853,73555,47,73555,47
+libpoppler.so.134.0.0,"Gfx::opSetFillRGBColor(Object*, int)",2176693,17259,362221,2971,0,0,0,0
+libpoppler.so.134.0.0,Parser::getObj(int),1177722,45297,1183182,45507,77454,2979,77766,2991
+libpoppler.so.134.0.0,Array::Array(XRef*),943254,72558,944398,72646,408291,31407,192036,14772
+libpoppler.so.134.0.0,"BaseStream::BaseStream(Object&&, long long)",1051407,38941,1052946,38998,146826,5438,175635,6505
+libpoppler.so.134.0.0,"XRef::getEntry(int, bool)",1073472,41283,1075890,41376,127850,4915,133570,5135
+libpoppler.so.134.0.0,"Gfx::opTextMove(Object*, int)",1172617,26315,1172617,26315,17324,388,17324,388
+libpoppler.so.134.0.0,"Stream::addFilters(Dict*, int)",1035967,9839,1057741,9826,89583,848,90552,849
+libpoppler.so.134.0.0,"FileStream::FileStream(GooFile*, long long, bool, long long, Object&&)",1109944,25226,999196,22709,78584,1786,74580,1695
+libpoppler.so.134.0.0,TextLine::addWord(TextWord*),1092551,48477,1092551,48477,36812,1582,36812,1582
+libpoppler.so.134.0.0,"Stream::makeFilter(char const*, Stream*, Object*, int, Dict*)",1169501,9821,862005,7237,93271,779,81966,684
+libpoppler.so.134.0.0,"Gfx::opSetStrokeRGBColor(Object*, int)",1983950,15962,202054,1706,0,0,0,0
+libpoppler.so.134.0.0,PDFDoc::getStartXRef(bool),989787,94,989787,94,33039,3,33039,3
+libpoppler.so.134.0.0,"decomp_compat(unsigned int, unsigned int*, bool)",963904,3326,963904,3326,40364,144,40364,144
+libpoppler.so.134.0.0,TextWord::~TextWord(),969540,48477,969540,48477,31640,1582,31640,1582
+libpoppler.so.134.0.0,PDFDoc::checkHeader(),967918,94,967918,94,30891,3,30891,3
+libc.so.6,__isoc23_sscanf,987496,18632,987496,18632,9964,188,9964,188
+libpoppler.so.134.0.0,"GfxFont::readFontDescriptor(XRef*, Dict*)",948292,2208,948292,2208,20053,49,20053,49
+libpoppler.so.134.0.0,Lexer::~Lexer(),818740,29136,820840,29206,123418,4593,151150,5659
+libc.so.6,__strcpy_chk,933156,40572,933156,40572,0,0,0,0
+libpoppler.so.134.0.0,TextWord::primaryDelta(TextWord const*) const,889380,88938,889380,88938,32620,3262,32620,3262
+libc.so.6,_IO_sputbackc,910580,41390,910580,41390,7018,319,7018,319
+libpoppler.so.134.0.0,TextPage::endWord(),837264,49354,837264,49354,26894,1582,26894,1582
+libpoppler.so.134.0.0,GfxResources::lookupColorSpace(char const*),1361280,37365,361504,8815,1820,52,1820,52
+ld-linux-x86-64.so.2,check_match,430679,6958,431004,6963,430490,6955,430815,6960
+libpoppler.so.134.0.0,GfxCIDFont::isCIDFont() const,836226,278742,836193,278731,20823,6941,20823,6941
+libpoppler.so.134.0.0,TextFontInfo::matches(GfxState const*) const,853900,170780,771285,154257,17470,3494,17470,3494
+libpoppler.so.134.0.0,TextFlow::~TextFlow(),803454,2594,803454,2594,20565,21,20565,21
+libpoppler.so.134.0.0,"GfxSubpath::GfxSubpath(double, double)",1421070,33835,200592,4776,336,8,336,8
+libc.so.6,msort_with_tmp.part.0,792316,7973,792316,7973,11934,132,11934,132
+libpoppler.so.134.0.0,GfxState::getTransformedFontSize() const,903545,47555,590843,31097,13851,729,13851,729
+libc.so.6,_IO_str_init_static_internal,745280,18632,745280,18632,7520,188,7520,188
+libpoppler.so.134.0.0,"GfxState::setFont(std::shared_ptr<GfxFont>, double)",702808,22325,702808,22325,20758,631,20758,631
+libpoppler.so.134.0.0,"TextOutputDev::drawChar(GfxState*, double, double, double, double, double, double, unsigned int, int, unsigned int const*, int)",685056,228352,685056,228352,19077,6359,19077,6359
+libpoppler.so.134.0.0,"GfxState::textShift(double, double)",684252,57021,684252,57021,18180,1515,18180,1515
+libpoppler.so.134.0.0,GfxPath::~GfxPath(),1207152,33342,178288,5146,432,16,432,16
+libpoppler.so.134.0.0,"EmbedStream::EmbedStream(Stream*, Object&&, bool, long long, bool)",540440,13511,540440,13511,143160,3579,147200,3680
+libpoppler.so.134.0.0,"FlateStream::getRawChars(int, int*)",276675,2597,276675,2597,407125,4098,407125,4098
+libpoppler.so.134.0.0,BaseStream::~BaseStream(),584115,38941,584970,38998,81570,5438,97575,6505
+libpoppler.so.134.0.0,"Parser::shift(char const*, int)",619857,9839,619038,9826,53424,848,53487,849
+libpoppler.so.134.0.0,"Gfx::opSetTextMatrix(Object*, int)",639712,9394,639712,9394,23544,328,23544,328
+libstdc++.so.6.0.33,"std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_create(unsigned long&, unsigned long)",414764,30535,414728,30534,178188,13712,247844,18876
+libpoppler.so.134.0.0,"CMap::getCID(char const*, int, unsigned int*, int*)",624184,28372,624184,28372,0,0,0,0
+libpoppler.so.134.0.0,"GfxPath::curveTo(double, double, double, double, double, double)",1100045,15763,136246,1988,0,0,0,0
+libpoppler.so.134.0.0,"std::vector<double, std::allocator<double> >::operator=(std::vector<double, std::allocator<double> > const&)",907481,24517,298535,8059,1110,30,1110,30
+libpoppler.so.134.0.0,"Gfx::opCurveTo(Object*, int)",1073466,15758,133927,1983,0,0,0,0
+libc.so.6,__strncpy_avx2,563997,19862,563895,19862,39370,1389,39375,1389
+libc.so.6,pread,766044,85116,332091,36899,70155,7795,31365,3485
+libpoppler.so.134.0.0,"Gfx::opShowText(Object*, int)",593716,17806,593716,17806,0,0,0,0
+libpoppler.so.134.0.0,Dict::Dict(XRef*),485220,32348,486960,32464,98205,6547,100560,6704
+libpoppler.so.134.0.0,"Gfx::opLineTo(Object*, int)",967864,37587,150564,4775,240,8,240,8
+libc.so.6,_IO_setb,540764,18646,540764,18646,5825,200,5825,200
+libpoppler.so.134.0.0,GfxCIDFont::getWMode() const,544936,77848,544936,77848,0,0,0,0
+libpoppler.so.134.0.0,"XRef::fetch(Ref, int)",464926,21133,465410,21155,66220,3010,70906,3223
+libpoppler.so.134.0.0,"GooFile::read(char*, int, long long) const",680928,85116,295192,36899,62360,7795,27880,3485
+libc.so.6,realloc,619865,7947,438625,5587,801,17,801,17
+libpoppler.so.134.0.0,"GfxFont::getFontType(XRef*, Dict*, Ref*)",514074,2208,514074,2208,8399,49,8399,49
+libpoppler.so.134.0.0,XRef::~XRef(),448483,94,448483,94,52833,3,52833,3
+libc.so.6,calloc,448438,6314,448438,6314,51903,729,51903,729
+libc.so.6,_int_realloc,571376,7652,406269,5432,428,6,428,6
+libpoppler.so.134.0.0,"Gfx::opXObject(Object*, int)",484809,4946,484809,4946,192,2,192,2
+libpoppler.so.134.0.0,"UTF16toUCS4(unsigned int const*, int)",484239,3650,484239,3650,0,0,0,0
+libpoppler.so.134.0.0,Parser::~Parser(),407498,29107,408478,29177,64302,4593,65772,4698
+libpoppler.so.134.0.0,FileStream::~FileStream(),471088,35053,404806,29949,34328,2563,31914,2377
+libpoppler.so.134.0.0,EmbedStream::~EmbedStream(),364797,27022,364797,27022,96633,7158,99360,7360
+libpoppler.so.134.0.0,GfxResources::lookupGState(char const*),868030,15319,55438,1063,0,0,0,0
+libpoppler.so.134.0.0,GfxState::restore(),704130,23471,210390,7013,660,22,660,22
+libpoppler.so.134.0.0,Gfx::doEndPath(),795012,32605,117928,4409,192,8,192,8
+libpoppler.so.134.0.0,GfxState::clearPath(),793176,33049,116472,4853,192,8,192,8
+libc.so.6,_IO_no_init,447416,18640,447416,18640,4667,193,4667,193
+libpoppler.so.134.0.0,"void std::__introsort_loop<GfxFontCIDWidthExcep*, long, __gnu_cxx::__ops::_Iter_comp_iter<cmpWidthExcepFunctor> >(GfxFontCIDWidthExcep*, GfxFontCIDWidthExcep*, long, __gnu_cxx::__ops::_Iter_comp_iter<cmpWidthExcepFunctor>)",438743,3091,438743,3091,0,0,0,0
+libpoppler.so.134.0.0,"GfxDeviceGrayColorSpace::getRGB(GfxColor const*, GfxRGB*) const",414024,31848,414024,31848,20566,1582,20566,1582
+libc.so.6,_IO_old_init,428736,18640,428736,18640,4449,193,4449,193
+libpoppler.so.134.0.0,OutputDev::saveState(GfxState*),555690,277845,294450,147225,4806,2403,4806,2403
+liblcms2.so.2.0.14,_cmsReadUInt16Number,571510,18436,285696,9216,0,0,0,0
+libpoppler.so.134.0.0,GfxDeviceGrayColorSpace::~GfxDeviceGrayColorSpace(),640920,91560,210840,30120,1568,224,1568,224
+libpoppler.so.134.0.0,StreamBitReader::readBits(int),135426,2202,135426,2202,289923,4593,289923,4593
+libpoppler.so.134.0.0,FlateStream::~FlateStream(),440649,19596,324387,14428,34946,1556,30673,1366
+libpoppler.so.134.0.0,"GfxICCBasedColorSpace::getRGB(GfxColor const*, GfxRGB*) const",404743,2870,404743,2870,0,0,0,0
+libpoppler.so.134.0.0,GfxResources::lookupGStateNF(char const*),750631,15319,52087,1063,0,0,0,0
+libpoppler.so.134.0.0,GfxColorSpace::GfxColorSpace(),621313,88759,175833,25119,784,112,784,112
+libpoppler.so.134.0.0,GfxDeviceGrayColorSpace::GfxDeviceGrayColorSpace(),595140,45780,195780,15060,1456,112,1456,112
+libpoppler.so.134.0.0,SampledFunction::getType() const,380751,126917,380751,126917,13587,4529,13587,4529
+libpoppler.so.134.0.0,GfxResources::lookupFont(char const*),379525,22325,379525,22325,10727,631,10727,631
+libpoppler.so.134.0.0,"CharCodeToUnicode::CharCodeToUnicodeString& std::vector<CharCodeToUnicode::CharCodeToUnicodeString, std::allocator<CharCodeToUnicode::CharCodeToUnicodeString> >::emplace_back<CharCodeToUnicode::CharCodeToUnicodeString>(CharCodeToUnicode::CharCodeToUnicodeString&&) [clone .isra.0]",383520,5299,383520,5299,5836,72,5836,72
+libpoppler.so.134.0.0,"TextPage::dump(void*, void (*)(void*, char const*, int), bool, EndOfLineKind, bool)",382489,188,382489,188,6514,8,6514,8
+libpoppler.so.134.0.0,Dict::lookupNF(char const*) const,321577,24857,261185,18982,78357,5869,101869,7796
+libpoppler.so.134.0.0,"Gfx::opMoveTo(Object*, int)",705440,31192,53272,2209,160,8,160,8
+libpoppler.so.134.0.0,Stream::Stream(),341334,48762,323645,46235,43519,6217,50323,7189
+libpoppler.so.134.0.0,"unicodeNormalizeNFKC(unsigned int const*, int, int*, int**, bool)",362791,1663,362791,1663,15752,72,15752,72
+liblcms2.so.2.0.14,_cmsMallocZero,505428,11487,222552,5058,3960,90,3960,90
+libpoppler.so.134.0.0,GlobalParams::getCIDToUnicode(GooString const*),367263,2,367263,2,0,0,0,0
+libpoppler.so.134.0.0,GfxDeviceGrayColorSpace::copy() const,581154,41511,151074,10791,616,44,616,44
+libpoppler.so.134.0.0,Gfx::restoreState(),563304,23471,168312,7013,528,22,528,22
+libpoppler.so.134.0.0,XRef::resize(int),326840,104,326840,104,38364,3,38364,3
+libpoppler.so.134.0.0,GfxPath::GfxPath(),631503,33237,95779,5041,304,16,304,16
+libpoppler.so.134.0.0,"GfxDeviceRGBColorSpace::getRGB(GfxColor const*, GfxRGB*) const",349440,13440,349440,13440,0,0,0,0
+libpoppler.so.134.0.0,"GfxState::parseBlendMode(Object*, GfxBlendMode*)",660321,14673,18801,417,0,0,0,0
+libpoppler.so.134.0.0,"TextBlock::cmpXYPrimaryRot(void const*, void const*)",336159,14687,336159,14687,2946,131,2946,131
+libpoppler.so.134.0.0,"Annot::initialize(PDFDoc*, Dict*)",41429,105,41429,105,295740,606,295740,606
+libpoppler.so.134.0.0,GfxDeviceRGBColorSpace::~GfxDeviceRGBColorSpace(),546812,78116,116340,16620,0,0,0,0
+ld-linux-x86-64.so.2,_dl_name_match_p,161513,5944,161513,5944,161513,5944,161513,5944
+libpoppler.so.134.0.0,GfxDeviceRGBColorSpace::GfxDeviceRGBColorSpace(),507754,39058,108030,8310,0,0,0,0
+libpoppler.so.134.0.0,"FileStream::makeSubStream(long long, bool, long long, Object&&)",324291,9827,238920,7240,25641,777,22506,682
+libpoppler.so.134.0.0,"GfxState::concatCTM(double, double, double, double, double, double)",501336,20889,107256,4469,384,16,384,16
+libpoppler.so.134.0.0,TextFontInfo::getDescent() const,293442,48907,293442,48907,9588,1598,9588,1598
+libpoppler.so.134.0.0,TextFontInfo::getAscent() const,293442,48907,293442,48907,9588,1598,9588,1598
+liblcms2.so.2.0.14,_cmsFree,410880,12840,184000,5750,3712,116,3712,116
+libpoppler.so.134.0.0,GlobalParams::~GlobalParams(),149648,1,149648,1,149624,1,149624,1
+libpoppler.so.134.0.0,EmbedStream::reset(),229687,13511,229687,13511,60843,3579,62560,3680
+libpoppler.so.134.0.0,GfxPath::close(),473172,15086,107964,3310,0,0,0,0
+libpoppler.so.134.0.0,GfxState::save(),445949,23471,133247,7013,418,22,418,22
+libpoppler.so.134.0.0,ASCII85Stream::getChar(),289488,24124,289488,24124,0,0,0,0
+pdftotext-batch,"(anonymous namespace)::append(void*, char const*, int)",282660,18844,282660,18844,4395,293,4395,293
+libpoppler.so.134.0.0,FilterStream::getPos(),256960,25696,256960,25696,30740,3074,28720,2872
+libpoppler.so.134.0.0,"BaseMemStream<char const>::setPos(long long, int)",336192,28016,197760,16480,24,2,23088,1924
+libpoppler.so.134.0.0,Lexer::isSpace(int),275400,30600,275400,30600,243,27,243,27
+liblcms2.so.2.0.14,_cmsMalloc,376440,12548,167940,5598,3240,108,3240,108
+libpoppler.so.134.0.0,"GfxFont::makeFont(XRef*, char const*, Ref, Dict*)",259923,2208,259923,2208,5868,49,5868,49
+libpoppler.so.134.0.0,Gfx::saveState(),399007,23471,119221,7013,374,22,374,22
+libpoppler.so.134.0.0,GfxState::clip(),260904,1365,254319,1327,0,0,0,0
+ld-linux-x86-64.so.2,_dl_check_map_versions,128375,58,128375,58,128375,58,128375,58
+ld-linux-x86-64.so.2,_dl_map_object,125024,175,125024,175,125024,175,125024,175
+libc.so.6,__libc_cleanup_push_defer,242450,18650,242450,18650,2600,200,2600,200
+libpoppler.so.134.0.0,"std::vector<unsigned int, std::allocator<unsigned int> >::reserve(unsigned long)",241335,5363,241335,5363,3240,72,3240,72
+libpoppler.so.134.0.0,"Gfx::opStroke(Object*, int)",456742,17567,29822,1147,208,8,208,8
+libpoppler.so.134.0.0,FileStream::close(),240514,45070,213508,40138,15110,2906,14113,2725
+libpoppler.so.134.0.0,"Gfx::opSetLineWidth(Object*, int)",453830,29954,26150,1442,152,8,152,8
+libpoppler.so.134.0.0,"Gfx::opBeginText(Object*, int)",238590,7953,238590,7953,450,15,450,15
+libpoppler.so.134.0.0,GfxResources::lookupXObject(char const*),237408,4946,237408,4946,96,2,96,2
+libpoppler.so.134.0.0,GfxICCBasedColorSpace::~GfxICCBasedColorSpace(),327166,7685,144738,3343,0,0,0,0
+libpoppler.so.134.0.0,"Gfx::opRectangle(Object*, int)",238249,2363,230525,2287,0,0,0,0
+libpoppler.so.134.0.0,"GfxFontDict::GfxFontDict(XRef*, Ref*, Dict*)",225425,256,225425,256,5023,6,5023,6
+libpoppler.so.134.0.0,"CharCodeToUnicode::setMapping(unsigned int, unsigned int*, int)",213693,1822,213693,1822,9219,72,9219,72
+libpoppler.so.134.0.0,FileStream::reset(),221892,20172,195206,17746,12815,1165,11814,1074
+libpoppler.so.134.0.0,"GfxFont::GfxFont(char const*, Ref, std::optional<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >&&, GfxFontType, Ref)",215058,2208,215058,2208,4540,49,4540,49
+libpoppler.so.134.0.0,GfxICCBasedColorSpace::copy() const,303202,3838,131772,1668,0,0,0,0
+libpoppler.so.134.0.0,"Gfx::opSetMiterLimit(Object*, int)",430740,28716,3060,204,0,0,0,0
+libpoppler.so.134.0.0,"Gfx::opSetLineCap(Object*, int)",414288,29592,15120,1080,112,8,112,8
+libstdc++.so.6.0.33,"std::basic_istream<char, std::char_traits<char> >& std::getline<char, std::char_traits<char>, std::allocator<char> >(std::basic_istream<char, std::char_traits<char> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, char)",208491,95,208491,95,6289,4,6289,4
+libpoppler.so.134.0.0,GfxState::setFillColorSpace(GfxColorSpace*),330089,19417,87091,5123,442,26,442,26
+libpoppler.so.134.0.0,"FileStream::setPos(long long, int)",191541,10023,191294,10010,16212,852,16231,853
+libpoppler.so.134.0.0,"Stream::toUnsignedChars(int, int)",193979,887,192978,876,12232,47,12232,47
+libpoppler.so.134.0.0,"Gfx::opSetLineJoin(Object*, int)",403046,28789,3878,277,0,0,0,0
+libpoppler.so.134.0.0,"SampledFunction::transform(double const*, double*) const",200480,560,200480,560,0,0,0,0
+libpoppler.so.134.0.0,Object::getNum() const,196115,27749,196115,27749,0,0,0,0
+libpoppler.so.134.0.0,"Gfx::opSetFillGray(Object*, int)",190726,1943,190726,1943,2548,26,2548,26
+libpoppler.so.134.0.0,"Gfx::opFill(Object*, int)",345254,13289,40066,1551,0,0,0,0
+libtasn1.so.6.6.3,[unresolved],95947,1867,95947,1867,95947,1867,95947,1867
+libpoppler.so.134.0.0,GfxState::setFillPattern(GfxPattern*),296700,19780,82110,5474,390,26,390,26
+libpoppler.so.134.0.0,"Gfx::opSetStrokeGray(Object*, int)",187204,1949,187204,1949,2496,26,2496,26
+libpoppler.so.134.0.0,"TextOutputDev::beginString(GfxState*, GooString const*)",181426,90713,181426,90713,4462,2231,4462,2231
+libpoppler.so.134.0.0,TextOutputDev::endString(GfxState*),181426,90713,181426,90713,4462,2231,4462,2231
+libpoppler.so.134.0.0,GfxState::setStrokeColorSpace(GfxColorSpace*),304844,17932,62492,3676,442,26,442,26
+libpoppler.so.134.0.0,"TextLine::cmpXY(void const*, void const*)",180207,7700,180207,7700,3420,150,3420,150
+libpoppler.so.134.0.0,Lexer::skipToNextLine(),158912,9839,158680,9826,19488,848,19512,849
+libpoppler.so.134.0.0,"Gfx::opClosePath(Object*, int)",334314,12382,18414,682,0,0,0,0
+ld-linux-x86-64.so.2,_dl_map_object_from_fd,85056,56,85056,56,85056,56,85056,56
+libc.so.6,__libc_cleanup_pop_restore,167850,18650,167850,18650,1800,200,1800,200
+libc.so.6,qsort_r,166891,4187,166891,4187,2740,60,2740,60
+libpoppler.so.134.0.0,"void std::__insertion_sort<GfxFontCIDWidthExcep*, __gnu_cxx::__ops::_Iter_comp_iter<cmpWidthExcepFunctor> >(GfxFontCIDWidthExcep*, GfxFontCIDWidthExcep*, __gnu_cxx::__ops::_Iter_comp_iter<cmpWidthExcepFunctor>) [clone .isra.0]",168006,681,168006,681,0,0,0,0
+libc.so.6,__memset_chk_avx2_unaligned_erms,64925,2597,64925,2597,102450,4098,102450,4098
+pdftotext-batch,(anonymous namespace)::ReaderStream::~ReaderStream(),153990,15399,154690,15469,10090,1009,10130,1013
+liblcms2.so.2.0.14,_cmsCalloc,224550,4491,99250,1985,2500,50,2500,50
+libpoppler.so.134.0.0,"std::vector<unsigned char, std::allocator<unsigned char> >::_M_default_append(unsigned long)",153630,2634,153630,2634,10290,185,10290,185
+libpoppler.so.134.0.0,GfxState::setStrokePattern(GfxPattern*),269265,17951,55425,3695,390,26,390,26
+libtasn1.so.6.6.3,asn1_array2tree,80968,2,80968,2,80968,2,80968,2
+libpoppler.so.134.0.0,"Gfx::opBeginMarkedContent(Object*, int)",157510,1923,157510,1923,0,0,0,0
+libstdc++.so.6.0.33,"std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_replace(unsigned long, unsigned long, char const*, unsigned long)",146623,2646,146572,2646,7863,153,8013,153
+libpoppler.so.134.0.0,(anonymous namespace)::StreamReader::getByte(int) [clone .lto_priv.0],152190,8455,152190,8455,0,0,0,0
+libpoppler.so.134.0.0,BaseMemStream<char const>::getPos(),152765,30553,96110,19222,20430,4086,32060,6412
+libpoppler.so.134.0.0,AnnotBorderArray::getType() const,140619,46873,140619,46873,8535,2845,8535,2845
+libpoppler.so.134.0.0,"GfxFont::readToUnicodeCMap(Dict*, int, CharCodeToUnicode*)",146705,2208,146705,2208,2009,49,2009,49
+libpoppler.so.134.0.0,FlateStream::getRawChar(),59491,2597,59491,2597,86902,4098,86902,4098
+libpoppler.so.134.0.0,FlateStream::reset(),190638,4539,85932,2046,6258,149,2268,54
+libpoppler.so.134.0.0,Object::arrayGetLength() const,134244,14916,134244,14916,0,0,0,0
+libpoppler.so.134.0.0,"PageAttrs::readBox(Dict*, char const*, PDFRectangle*) [clone .isra.0]",124434,1595,124434,1595,9566,85,9566,85
+liblcms2.so.2.0.14,cmsReadTag,176357,1307,84060,576,0,0,0,0
+libpoppler.so.134.0.0,PDFDoc::isLinearized(bool),70216,1608,70216,1608,55510,1296,55510,1296
+libpoppler.so.134.0.0,identify((anonymous namespace)::Reader*) [clone .lto_priv.0],124233,2187,124233,2187,1363,47,1363,47
+libpoppler.so.134.0.0,"AnnotMarkup::initialize(PDFDoc*, Dict*)",0,0,0,0,125126,606,125126,606
+libpoppler.so.134.0.0,LinkLaunch::getKind() const,145494,48498,102630,34210,0,0,0,0
+libpoppler.so.134.0.0,HelveticaWidthsLookup,113227,2481,113227,2481,10537,231,10537,231
+libpoppler.so.134.0.0,"std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, Object>& std::vector<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, Object>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, Object> > >::emplace_back<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, Object>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, Object&&) [clone .isra.0]",118796,3494,120088,3532,2346,69,2346,69
+libpoppler.so.134.0.0,"(anonymous namespace)::StreamReader::cmp(int, char const*) [clone .lto_priv.0]",119790,3630,119790,3630,1551,47,1551,47
+libpoppler.so.134.0.0,"GfxICCBasedColorSpace::GfxICCBasedColorSpace(int, GfxColorSpace*, Ref const*)",165507,3849,72111,1677,0,0,0,0
+libpoppler.so.134.0.0,"OutputDev::updateFillColorStop(GfxState*, double)",114042,57021,114042,57021,3030,1515,3030,1515
+libpoppler.so.134.0.0,FilterStream::getDict(),104630,10459,103720,10368,12840,1284,12820,1282
+libtasn1.so.6.6.3,asn1_find_node,57815,133,57815,133,57815,133,57815,133
+ld-linux-x86-64.so.2,__GI___tunables_init,57558,1,57558,1,57558,1,57558,1
+libpoppler.so.134.0.0,Object::getInt() const [clone .isra.0],109350,21870,109700,21940,5095,1019,5115,1023
+libdeflate.so.0,libdeflate_zlib_decompress_ex,17954,191,77738,827,63592,677,66270,705
+liblcms2.so.2.0.14,_cmsReadUInt16Array,147888,18,73944,9,0,0,0,0
+libpoppler.so.134.0.0,AnnotInk::parseInkList(Array*),0,0,0,0,175008,606,45639,606
+libpoppler.so.134.0.0,CharCodeToUnicode::~CharCodeToUnicode(),107024,2207,107024,2207,1974,49,1974,49
+libpoppler.so.134.0.0,TextOutputDev::fill(GfxState*),191142,13653,26810,1915,0,0,0,0
+libpoppler.so.134.0.0,Stream::~Stream(),97494,48747,92440,46220,12432,6216,14376,7188
+libpoppler.so.134.0.0,PDFDoc::getLinearization(),61340,1782,61340,1782,46008,1687,46008,1687
+libpoppler.so.134.0.0,GfxFont::~GfxFont(),104134,2208,104134,2208,2277,49,2277,49
+libpoppler.so.134.0.0,ObjectStream::~ObjectStream(),82262,52,82262,52,23728,98,24357,99
+libpoppler.so.134.0.0,"Dict::lookupInt(char const*, char const*, int*) const",23390,498,23390,498,80268,1708,80268,1708
+ld-linux-x86-64.so.2,_dl_cache_libcmp,49859,550,49859,550,49859,550,49859,550
+libpoppler.so.134.0.0,"Annots::createAnnot(Object&&, Object const*)",20255,105,20255,105,77568,606,77568,606
+libpoppler.so.134.0.0,"GfxPath::moveTo(double, double)",169480,33896,24185,4837,40,8,40,8
+libpoppler.so.134.0.0,Dict::Dict(Dict const*),94515,965,95576,976,1818,18,1818,18
+libpoppler.so.134.0.0,Dict::remove(char const*),544,8,175780,2585,4692,69,11220,165
+libc.so.6,__strtoul_internal,92685,18537,92685,18537,925,185,925,185
+libc.so.6,ungetc,88541,4217,88541,4217,2630,126,2630,126
+libpoppler.so.134.0.0,"Hints::Hints(BaseStream*, Linearization*, XRef*, SecurityHandler*)",23315,4,23318,4,67609,2,67612,2
+libpoppler.so.134.0.0,"GfxSubpath::lineTo(double, double)",91712,3236,89584,3160,0,0,0,0
+libpoppler.so.134.0.0,Catalog::getNumPages(),31720,770,31720,770,57734,1645,57734,1645
+libpoppler.so.134.0.0,Dict::copy(XRef*) const,85663,965,86625,976,1593,18,1593,18
+libpoppler.so.134.0.0,Gfx::doAxialShFill(GfxAxialShading*),86141,2,86141,2,0,0,0,0
+libpoppler.so.134.0.0,"PageAttrs::PageAttrs(PageAttrs*, Dict*)",80755,319,80755,319,4269,17,4269,17
+libpoppler.so.134.0.0,"XRef::getStreamEnd(long long, long long*)",78176,9772,78072,9759,6720,840,6728,841
+libpoppler.so.134.0.0,TextFontInfo::TextFontInfo(GfxState const*),82344,1832,82344,1832,2425,55,2425,55
+libpoppler.so.134.0.0,TextPage::clear(),82087,282,82087,282,2219,11,2219,11
+libpoppler.so.134.0.0,"Stream::fillString(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",83886,1353,83886,1353,0,0,0,0
+libpoppler.so.134.0.0,"CharCodeToUnicode::CharCodeToUnicode(std::optional<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > const&, unsigned int*, unsigned int, bool, std::vector<CharCodeToUnicode::CharCodeToUnicodeString, std::allocator<CharCodeToUnicode::CharCodeToUnicodeString> >&&) [clone .constprop.0]",79465,1528,79465,1528,2548,49,2548,49
+libpoppler.so.134.0.0,Dict::hasKey(char const*) const,4976,622,96016,12002,19464,2433,39616,4952
+libpoppler.so.134.0.0,"AnnotColor::AnnotColor(Array*, int)",6032,52,6032,52,71046,606,71046,606
+liblcms2.so.2.0.14,cmsWriteTag,93603,515,49293,270,3717,18,3717,18
+libpoppler.so.134.0.0,TextOutputDev::updateFont(GfxState*),71937,23979,71937,23979,2121,707,2121,707
+libpoppler.so.134.0.0,"Gfx::opEndText(Object*, int)",71577,7953,71577,7953,135,15,135,15
+libpoppler.so.134.0.0,TextFontInfo::~TextFontInfo(),68243,1832,68243,1832,2055,55,2055,55
+liblcms2.so.2.0.14,cmsIsTag,94101,1691,44262,762,0,0,0,0
+libpoppler.so.134.0.0,"parseCharName(char*, unsigned int*, int, bool, bool, bool, bool, bool)",66374,972,66374,972,2130,31,2130,31
+libstdc++.so.6.0.33,"std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::swap(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",3774,49,109849,2626,5790,74,14598,170
+libpoppler.so.134.0.0,GlobalParams::GlobalParams(char const*),33442,1,33442,1,33442,1,33442,1
+libpoppler.so.134.0.0,GfxDeviceRGBColorSpace::copy() const,81368,5812,50540,3610,0,0,0,0
+libpoppler.so.134.0.0,BaseStream::getDict(),59232,9872,59688,9948,5916,986,5946,991
+libpoppler.so.134.0.0,Linearization::getLength() const,31088,1608,31088,1608,33696,1296,33696,1296
+libpoppler.so.134.0.0,"FoFiType1C::getOp(int, bool, bool*)",64668,860,64668,860,0,0,0,0
+pdftotext-batch,FileStream::getPos(),59574,9929,59496,9916,5094,849,5100,850
+libc.so.6,__strncmp_avx2,60774,1960,48633,1960,8448,325,8304,325
+libpoppler.so.134.0.0,Gfx::bottomGuard(),95800,23950,29968,7492,152,38,152,38
+libpoppler.so.134.0.0,"GfxResources::GfxResources(XRef*, Dict*, GfxResources*)",60626,292,60626,292,1650,9,1650,9
+libpoppler.so.134.0.0,HelveticaBoldWidthsLookup,61614,1350,61614,1350,0,0,0,0
+libpoppler.so.134.0.0,Annot::~Annot(),6869,105,6869,105,54540,606,54540,606
+libpoppler.so.134.0.0,"CMap::parse(CMapCache*, GooString const*, Object*) [clone .constprop.0]",59928,681,59928,681,0,0,0,0
+libpoppler.so.134.0.0,"BaseMemStream<char const>::getChars(int, unsigned char*)",0,0,111904,3497,0,0,7424,232
+libpoppler.so.134.0.0,GfxResources::~GfxResources(),58171,292,58171,292,1358,9,1358,9
+libpoppler.so.134.0.0,"Dict::set(char const*, Object&&)",336,8,108444,2582,2898,69,6930,165
+libpoppler.so.134.0.0,"Gfx::opSetDash(Object*, int)",58122,941,58122,941,480,8,480,8
+libpoppler.so.134.0.0,"CMapCache::getCMap(GooString const*, GooString const*)",58196,681,58196,681,0,0,0,0
+libpoppler.so.134.0.0,LinkRendition::getKind() const,77541,25847,35931,11977,0,0,0,0
+libstdc++.so.6.0.33,"__gnu_cxx::stdio_sync_filebuf<char, std::char_traits<char> >::underflow()",54821,4217,54821,4217,1638,126,1638,126
+liblcms2.so.2.0.14,_cmsAdjustEndianess16,74216,18554,37080,9270,0,0,0,0
+libpoppler.so.134.0.0,"greallocn(void*, int, int, bool, bool)",54954,1848,54954,1848,0,0,0,0
+libc.so.6,__strchr_avx2,43444,2065,43428,2065,10921,518,10921,518
+liblcms2.so.2.0.14,cmsStageSampleCLut16bit,71355,71,36180,36,0,0,0,0
+libpoppler.so.134.0.0,GfxFont::readEmbFontFile(XRef*),49419,867,49419,867,2679,47,2679,47
+libstdc++.so.6.0.33,"__gnu_cxx::stdio_sync_filebuf<char, std::char_traits<char> >::uflow()",50592,4216,50592,4216,1500,125,1500,125
+libpoppler.so.134.0.0,"GfxUnivariateShading::getColor(double, GfxColor*)",51708,556,51708,556,0,0,0,0
+liblcms2.so.2.0.14,_cmsLockMutex,67488,1824,31376,848,740,20,740,20
+libpoppler.so.134.0.0,"Page::Page(PDFDoc*, int, Object&&, Ref, PageAttrs*, Form*)",47017,212,47017,212,3062,13,3062,13
+ld-linux-x86-64.so.2,_dl_map_object_deps,25009,1,25009,1,25009,1,25009,1
+libpoppler.so.134.0.0,Catalog::cachePageTree(int),48051,200,48051,200,1909,8,1909,8
+libpoppler.so.134.0.0,AnnotInk::freeInkList(),0,0,0,0,77916,606,21768,606
+libpoppler.so.134.0.0,Catalog::getPageRef(int),0,0,0,0,49504,1374,49504,1374
+liblcms2.so.2.0.14,cmsPipelineInsertStage,66366,1138,31899,541,39,1,39,1
+libpoppler.so.134.0.0,"Gfx::opEndMarkedContent(Object*, int)",48239,1923,48239,1923,0,0,0,0
+libpoppler.so.134.0.0,"AnnotInk::initialize(PDFDoc*, Dict*)",0,0,0,0,47776,606,47776,606
+libpoppler.so.134.0.0,GfxCIDFont::~GfxCIDFont(),47663,1362,47663,1362,0,0,0,0
+libpoppler.so.134.0.0,TextOutputDev::stroke(GfxState*),88665,17733,6565,1313,40,8,40,8
+libpoppler.so.134.0.0,TextOutputDev::restoreState(GfxState*),70728,23576,21354,7118,66,22,66,22
+liblcms2.so.2.0.14,_cmsComputeInterpParams,66200,1324,25150,503,400,8,400,8
+libpoppler.so.134.0.0,"cmykToRGBMatrixMultiplication(double, double, double, double, double, double, double, double, double&, double&, double&) [clone .lto_priv.0] [clone .lto_priv.0]",44341,319,44341,319,0,0,0,0
+libpoppler.so.134.0.0,PDFDoc::getPage(int),17060,480,17060,480,26941,630,26941,630
+libpoppler.so.134.0.0,"std::vector<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, Object>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, Object> > >::reserve(unsigned long)",41440,965,41968,976,864,18,864,18
+libpoppler.so.134.0.0,Gfx::contentIsHidden(),42060,3846,42060,3846,0,0,0,0
+liblcms2.so.2.0.14,cmsMLUsetWide,53404,292,27784,152,1432,8,1432,8
+libpoppler.so.134.0.0,"Annot::Annot(PDFDoc*, Object&&, Object const*)",6090,105,6090,105,35148,606,35148,606
+libpoppler.so.134.0.0,AnnotBorderBS::AnnotBorderBS(Dict*),3186,53,3186,53,37572,606,37572,606
+liblcms2.so.2.0.14,cmsFreeToneCurve,57468,1324,23046,503,456,8,456,8
+liblcms2.so.2.0.14,_cmsUnlockMutex,54720,1824,25440,848,600,20,600,20
+libpoppler.so.134.0.0,AnnotBorderArray::AnnotBorderArray(Array*),6731,53,6731,53,33020,254,33020,254
+libpoppler.so.134.0.0,Gfx::doForm(Object*),38778,103,38778,103,0,0,0,0
+libpoppler.so.134.0.0,"Annot::setPage(int, bool)",5670,105,5670,105,32724,606,32724,606
+libstdc++.so.6.0.33,"std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_assign(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",37191,760,37191,760,1197,21,1197,21
+libpoppler.so.134.0.0,"Annots::Annots(PDFDoc*, int, Object*)",6536,29,6536,29,31250,8,31250,8
+libcrypto.so.3,BN_bin2bn,18692,4,18692,4,18692,4,18692,4
+ld-linux-x86-64.so.2,_dl_load_cache_lookup,18398,55,18398,55,18398,55,18398,55
+liblcms2.so.2.0.14,_cmsStageAllocPlaceholder,49543,1339,23384,632,74,2,74,2
+libpoppler.so.134.0.0,FlateStream::lookChar(),65732,2634,78,3,4498,185,0,0
+libpoppler.so.134.0.0,"Gfx::opSetFillColor(Object*, int)",35228,344,33992,332,0,0,0,0
+libc.so.6,__strcspn_sse42,19924,522,19924,522,14651,373,14651,373
+libpoppler.so.134.0.0,Stream::close(),27022,13511,27022,13511,7158,3579,7360,3680
+libpoppler.so.134.0.0,"AnnotAppearance::getAppearanceStream(AnnotAppearance::AnnotAppearanceType, char const*) [clone .constprop.0]",0,0,0,0,33936,606,33936,606
+libpoppler.so.134.0.0,MemStream::~MemStream(),3200,400,44384,5548,1136,142,18048,2256
+libpoppler.so.134.0.0,"GfxState::GfxState(double, double, PDFRectangle const*, int, bool)",31984,188,31984,188,1384,8,1384,8
+libtasn1.so.6.6.3,asn1_delete_structure,16514,2,16514,2,16514,2,16514,2
+libpoppler.so.134.0.0,"GfxColorSpace::parse(GfxResources*, Object*, OutputDev*, GfxState*, int)",33250,249,32306,241,0,0,0,0
+libpoppler.so.134.0.0,Gfx::pushStateGuard(),31167,479,31167,479,1248,16,1248,16
+pdftotext-batch,BaseStream::getBaseStream(),29505,9835,29466,9822,2538,846,2541,847
+libgnutls.so.30.37.1,[unresolved],15943,202,15943,202,15943,202,15943,202
+libpoppler.so.134.0.0,"Gfx::Gfx(PDFDoc*, OutputDev*, int, Dict*, double, double, PDFRectangle const*, PDFRectangle const*, int, bool (*)(void*), void*, XRef*)",30022,188,30022,188,1264,8,1264,8
+libpoppler.so.134.0.0,FoFiType1C::readCharset(),31256,14,31256,14,0,0,0,0
+libc.so.6,strtok_r,17074,464,17074,464,13798,373,13798,373
+libpoppler.so.134.0.0,Gfx::pushMarkedContent(),30768,1923,30768,1923,0,0,0,0
+liblcms2.so.2.0.14,cmsStageAllocMatrix,39690,315,20412,162,0,0,0,0
+liblcms2.so.2.0.14,cmsGetProfileVersion,37595,515,19710,270,1314,18,1314,18
+libpoppler.so.134.0.0,"Gfx::opSave(Object*, int)",46356,23178,13440,6720,28,14,28,14
+libpoppler.so.134.0.0,"Gfx::opRestore(Object*, int)",46356,23178,13440,6720,28,14,28,14
+libpoppler.so.134.0.0,Catalog::findPage(Ref),0,0,0,0,29820,606,29820,606
+libc.so.6,getenv,18913,31,18913,31,10667,17,10667,17
+libpoppler.so.134.0.0,"Lexer::Lexer(XRef*, Object*)",28287,291,28287,291,916,8,916,8
+liblcms2.so.2.0.14,_cmsDupMem,38048,656,19256,332,464,8,464,8
+libpoppler.so.134.0.0,"XRef::readXRefStream(Stream*, long long*)",22608,67,22608,67,6218,8,6218,8
+libpoppler.so.134.0.0,NameToCharCode::lookup(char const*) const [clone .isra.0],14106,188,14106,188,14106,188,14106,188
+ld-linux-x86-64.so.2,_dlfo_sort_mappings,14048,1,14048,1,14048,1,14048,1
+libc.so.6,__strspn_sse42,15691,464,15691,464,12142,373,12142,373
+libc.so.6,__mempcpy_avx_unaligned_erms,26483,116,26487,116,904,4,904,4
+libpoppler.so.134.0.0,"StitchingFunction::transform(double const*, double*) const",27244,556,27244,556,0,0,0,0
+libpoppler.so.134.0.0,"GlobalParams::getCMap(GooString const*, GooString const*)",27240,681,27240,681,0,0,0,0
+libpoppler.so.134.0.0,Hints::readPageOffsetTable(Stream*),13602,4,13602,4,13581,2,13581,2
+libpoppler.so.134.0.0,"Page::createGfx(OutputDev*, double, double, int, bool, bool, int, int, int, int, bool, bool (*)(void*), void*, XRef*)",25365,188,25365,188,1080,8,1080,8
+libpoppler.so.134.0.0,Annots::appendAnnot(Annot*),5636,105,5636,105,20444,606,20444,606
+libpoppler.so.134.0.0,AnnotMarkup::~AnnotMarkup(),0,0,0,0,25851,606,25851,606
+libpoppler.so.134.0.0,Object::operator=(Object&&),25232,1577,25232,1577,464,29,464,29
+libpoppler.so.134.0.0,"OutputDev::updateCTM(GfxState*, double, double, double, double, double, double)",41778,20889,8938,4469,32,16,32,16
+libpoppler.so.134.0.0,Catalog::getPage(int),15640,390,15640,390,9600,266,9600,266
+libpoppler.so.134.0.0,AnnotPath::~AnnotPath(),0,0,0,0,43056,5382,7384,923
+libpoppler.so.134.0.0,PDFDoc::getNumPages(),14010,940,14010,940,11185,660,11185,660
+libpoppler.so.134.0.0,PDFDoc::getDocInfoStringEntry(char const*),24230,470,24230,470,780,15,780,15
+libpoppler.so.134.0.0,"std::_Rb_tree_iterator<std::pair<unsigned int const, unsigned int> > std::_Rb_tree<unsigned int, std::pair<unsigned int const, unsigned int>, std::_Select1st<std::pair<unsigned int const, unsigned int> >, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > >::_M_emplace_hint_unique<std::pair<unsigned int, unsigned int> >(std::_Rb_tree_const_iterator<std::pair<unsigned int const, unsigned int> >, std::pair<unsigned int, unsigned int>&&)",24999,500,24999,500,0,0,0,0
+liblcms2.so.2.0.14,cmsCreateExtendedTransform,35070,129,14682,54,0,0,0,0
+libpoppler.so.134.0.0,"Gfx::drawForm(Object*, Dict*, double const*, double const*, bool, bool, GfxColorSpace*, bool, bool, bool, Function*, GfxColor*)",24620,103,24620,103,0,0,0,0
+libstdc++.so.6.0.33,"std::locale::_Impl::_M_install_facet(std::locale::id const*, std::locale::facet const*)",12192,32,12192,32,12192,32,12192,32
+libpoppler.so.134.0.0,PDFRectangle::clipTo(PDFRectangle*),22890,848,22890,848,1404,52,1404,52
+liblcms2.so.2.0.14,_cmsQuantizeVal,31524,1704,15984,864,0,0,0,0
+ld-linux-x86-64.so.2,_dl_new_object,11517,57,11517,57,11517,57,11517,57
+liblcms2.so.2.0.14,_cmsReadUInt32Number,30659,989,14787,477,0,0,0,0
+liblcms2.so.2.0.14,_cmsGetFormatter,31539,258,13824,108,0,0,0,0
+libpoppler.so.134.0.0,"GfxDeviceCMYKColorSpace::getRGB(GfxColor const*, GfxRGB*) const",22330,319,22330,319,0,0,0,0
+libc.so.6,____strtol_l_internal,20864,208,20864,208,1257,13,1257,13
+libc.so.6,__printf_buffer,20826,90,20826,90,1252,7,1252,7
+libpoppler.so.134.0.0,"GlobalParams::getResidentUnicodeMap(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",21056,376,21056,376,896,16,896,16
+libpoppler.so.134.0.0,"FoFiBase::getU8(int, bool*) const",20790,2310,20790,2310,423,47,423,47
+libpoppler.so.134.0.0,"void std::__unguarded_linear_insert<__gnu_cxx::__normal_iterator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, Object>*, std::vector<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, Object>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, Object> > > >, __gnu_cxx::__ops::_Val_comp_iter<Dict::CmpDictEntry> >(__gnu_cxx::__normal_iterator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, Object>*, std::vector<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, Object>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, Object> > > >, __gnu_cxx::__ops::_Val_comp_iter<Dict::CmpDictEntry>) [clone .isra.0]",20758,98,20758,98,0,0,0,0
+libpoppler.so.134.0.0,"GfxICCBasedColorSpace::parse(Array*, OutputDev*, GfxState*, int)",21275,208,19967,202,0,0,0,0
+liblcms2.so.2.0.14,cmsStageDup,27740,730,12350,325,38,1,38,1
+libc.so.6,btowc,9728,256,9728,256,9728,256,9728,256
+liblcms2.so.2.0.14,cmsPipelineGetPtrToLastStage,26345,1575,12406,722,22,2,22,2
+libpoppler.so.134.0.0,"identifyCFF((anonymous namespace)::Reader*, int)",19175,91,19175,91,0,0,0,0
+libc.so.6,__uflow,11724,317,11724,317,7396,200,7396,200
+libpoppler.so.134.0.0,"XRef::readXRef(long long*, std::vector<long long, std::allocator<long long> >*, std::vector<int, std::allocator<int> >*)",17489,108,17489,108,1595,8,1595,8
+ld-linux-x86-64.so.2,__minimal_malloc,9279,297,9279,297,9279,297,9279,297
+libc.so.6,__cxa_finalize,9253,56,9253,56,9253,56,9253,56
+libc.so.6,strlen,9136,316,9136,316,9111,315,9111,315
+libpoppler.so.134.0.0,TextWord::merge(TextWord*),18136,123,18136,123,0,0,0,0
+pdftotext-batch,BaseStream::getLength(),10200,3400,10200,3400,7788,2596,7788,2596
+libpoppler.so.134.0.0,"CharCodeToUnicode::CharCodeToUnicode(std::optional<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > const&) [clone .constprop.0]",17654,679,17654,679,0,0,0,0
+libpoppler.so.134.0.0,Catalog::~Catalog(),17058,94,17058,94,590,3,590,3
+ld-linux-x86-64.so.2,_dl_add_to_namespace_list,8716,57,8716,57,8716,57,8716,57
+libpoppler.so.134.0.0,"Gfx::display(Object*, bool)",16296,291,16296,291,796,8,796,8
+libpoppler.so.134.0.0,Linearization::getNumPages() const,5768,206,5768,206,11200,400,11200,400
+libpoppler.so.134.0.0,XRef::getCatalog(),14784,462,17792,556,544,17,640,20
+ld-linux-x86-64.so.2,open_path,8321,55,8321,55,8321,55,8321,55
+libpoppler.so.134.0.0,"Gfx::opSetCharSpacing(Object*, int)",16526,870,16526,870,0,0,0,0
+libpoppler.so.134.0.0,"std::pair<std::unique_ptr<Page, std::default_delete<Page> >, Ref>& std::vector<std::pair<std::unique_ptr<Page, std::default_delete<Page> >, Ref>, std::allocator<std::pair<std::unique_ptr<Page, std::default_delete<Page> >, Ref> > >::emplace_back<std::unique_ptr<Page, std::default_delete<Page> >, Ref>(std::unique_ptr<Page, std::default_delete<Page> >&&, Ref&&) [clone .isra.0]",15584,200,15584,200,636,8,636,8
+liblcms2.so.2.0.14,cmsPipelineAlloc,22302,531,9912,236,84,2,84,2
+libpoppler.so.134.0.0,ZapfDingbatsWidthsLookup,8013,189,8013,189,8013,189,8013,189
+libpoppler.so.134.0.0,Array::getNF(int) const,7448,532,7364,526,8610,615,8610,615
+libpoppler.so.134.0.0,OutputDev::updateAll(GfxState*),15228,188,15228,188,648,8,648,8
+libpoppler.so.134.0.0,Catalog::Catalog(PDFDoc*),15341,94,15341,94,489,3,489,3
+libpoppler.so.134.0.0,AnnotPath::AnnotPath(Array*),0,0,0,0,26910,5382,4615,923
+libpoppler.so.134.0.0,AnnotInk::~AnnotInk(),0,0,0,0,15756,1212,15756,1212
+libpoppler.so.134.0.0,"Gfx::opSetFillColorSpace(Object*, int)",15958,202,15484,196,0,0,0,0
+liblcms2.so.2.0.14,cmsMLUalloc,19856,584,10336,304,544,16,544,16
+libpoppler.so.134.0.0,GfxFont::isCIDFont() const,15447,5149,15447,5149,30,10,30,10
+liblcms2.so.2.0.14,cmsPipelineCat,21422,258,9486,108,0,0,0,0
+ld-linux-x86-64.so.2,_dl_fixup,7786,77,7786,77,7477,74,7477,74
+libpoppler.so.134.0.0,"AnnotMarkup::AnnotMarkup(PDFDoc*, Object&&, Object const*)",0,0,0,0,15150,606,15150,606
+liblcms2.so.2.0.14,cmsDoTransform,15417,571,14472,536,0,0,0,0
+liblcms2.so.2.0.14,cmsStageFree,20014,1339,9444,632,30,2,30,2
+ld-linux-x86-64.so.2,_dl_catch_exception,7350,175,7350,175,7350,175,7350,175
+libc.so.6,index,7345,263,7345,263,7345,263,7345,263
+libc.so.6,__offtime,18879,93,9541,47,406,2,406,2
+libstdc++.so.6.0.33,operator new[](unsigned long),6026,3013,6026,3013,8416,4208,8418,4209
+libstdc++.so.6.0.33,operator delete[](void*),6026,3013,6026,3013,8416,4208,8418,4209
+libpoppler.so.134.0.0,PDFDoc::checkLinearization(),3578,90,3578,90,10788,364,10788,364
+liblcms2.so.2.0.14,cmsEvalToneCurveFloat,15882,693,12666,564,0,0,0,0
+libpoppler.so.134.0.0,OutputDev::setDefaultCTM(double const*),13536,188,13536,188,576,8,576,8
+libpoppler.so.134.0.0,TextLine::primaryCmp(TextLine const*) const,13940,820,13940,820,119,7,119,7
+libpoppler.so.134.0.0,"Parser::Parser(XRef*, Object*, bool)",13677,291,13677,291,376,8,376,8
+libpoppler.so.134.0.0,"SampledFunction::SampledFunction(Object*, Dict*)",14012,4,14012,4,0,0,0,0
+libpoppler.so.134.0.0,"LinkAction::parseAction(Object const*, std::optional<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > const&, std::set<int, std::less<int>, std::allocator<int> >*)",13628,104,13628,104,0,0,0,0
+libpoppler.so.134.0.0,"std::_Sp_counted_deleter<GfxFont*, std::default_delete<GfxFont>, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_dispose()",13248,2208,13248,2208,294,49,294,49
+libpoppler.so.134.0.0,FilterStream::close(),18172,4539,8232,2054,464,116,88,22
+libpoppler.so.134.0.0,Gfx::popMarkedContent(),13461,1923,13461,1923,0,0,0,0
+ld-linux-x86-64.so.2,dfs_traversal.part.0,6705,116,6705,116,6705,116,6705,116
+libpoppler.so.134.0.0,Dict::is(char const*) const,12584,572,12584,572,792,36,792,36
+libpoppler.so.134.0.0,"AnnotInk::AnnotInk(PDFDoc*, Object&&, Object const*)",0,0,0,0,13332,606,13332,606
+libpoppler.so.134.0.0,"GfxState::setLineDash(std::vector<double, std::allocator<double> >&&, double)",13174,941,13174,941,112,8,112,8
+liblcms2.so.2.0.14,cmsSetProfileVersion,16820,145,8700,75,348,3,348,3
+libpoppler.so.134.0.0,"XRef::XRef(BaseStream*, long long, long long, bool*, bool, std::function<void ()> const&)",12586,94,12586,94,399,3,399,3
+liblcms2.so.2.0.14,_cmsMAT3per,15732,171,8924,97,644,7,644,7
+libpoppler.so.134.0.0,"Page::displaySlice(OutputDev*, double, double, int, bool, bool, int, int, int, int, bool, bool (*)(void*), void*, bool (*)(Annot*, void*), void*, bool)",5605,29,5605,29,7340,8,7340,8
+ld-linux-x86-64.so.2,open_verify.constprop.0,6391,113,6391,113,6391,113,6391,113
+libc.so.6,qsort,12561,4187,12561,4187,180,60,180,60
+liblcms2.so.2.0.14,cmsCloseProfile,16293,93,8196,47,420,2,420,2
+libpoppler.so.134.0.0,"FoFiType1C::readPrivateDict(int, int, Type1CPrivateDict*)",12414,14,12414,14,0,0,0,0
+libpoppler.so.134.0.0,Page::~Page(),11593,212,11593,212,742,13,742,13
+libpoppler.so.134.0.0,PDFDoc::strToLongLong(char const*),12030,90,12030,90,155,1,155,1
+libpoppler.so.134.0.0,Annot::getAppearance() const,0,0,0,0,12120,606,12120,606
+libc.so.6,memset,6003,100,6027,101,6003,100,6027,101
+libc.so.6,mmap,5894,257,5894,257,6258,271,5894,257
+liblcms2.so.2.0.14,cmsPipelineFree,16381,531,7396,236,52,2,52,2
+libpoppler.so.134.0.0,"GlobalParams::getUnicodeMap(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",11280,376,11280,376,480,16,480,16
+libpoppler.so.134.0.0,GlobalParams::parseNameToUnicode(GooString const*),5870,3,5870,3,5870,3,5870,3
+liblcms2.so.2.0.14,cmsMLUdup,14600,292,7600,152,400,8,400,8
+libpoppler.so.134.0.0,"Gfx::opSetTextLeading(Object*, int)",11283,1032,11283,1032,0,0,0,0
+libpoppler.so.134.0.0,XRef::getDocInfo(),10810,470,10810,470,345,15,345,15
+libpoppler.so.134.0.0,"Gfx::opTextNextLine(Object*, int)",11088,528,11088,528,0,0,0,0
+libpoppler.so.134.0.0,Gfx::~Gfx(),10528,188,10528,188,448,8,448,8
+libc.so.6,__printf_buffer_write,10184,270,10184,270,722,21,722,21
+libpoppler.so.134.0.0,unicodeTypeAlphaNum(unsigned int),10534,458,10534,458,368,16,368,16
+liblcms2.so.2.0.14,_cmsReadInputLUT,13764,93,7992,54,0,0,0,0
+ld-linux-x86-64.so.2,intel_check_word.constprop.0,5364,24,5364,24,5364,24,5364,24
+libpoppler.so.134.0.0,AnnotBorder::AnnotBorder(),1166,106,1166,106,9460,860,9460,860
+liblcms2.so.2.0.14,cmsMLUfree,13432,584,6992,304,368,16,368,16
+liblcms2.so.2.0.14,cmsStageAllocToneCurves,14139,152,6792,73,96,1,96,1
+libpoppler.so.134.0.0,"FoFiBase::getU16BE(int, bool*) const",10517,809,10517,809,0,0,0,0
+libc.so.6,_IO_default_uflow,6460,317,6460,317,4024,200,4024,200
+libpoppler.so.134.0.0,Object::isName(char const*) const,10615,965,10351,941,0,0,0,0
+libpoppler.so.134.0.0,"std::_Rb_tree<unsigned int, std::pair<unsigned int const, unsigned int>, std::_Select1st<std::pair<unsigned int const, unsigned int> >, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > >::_M_get_insert_unique_pos(unsigned int const&) [clone .isra.0]",10416,496,10416,496,0,0,0,0
+libstdc++.so.6.0.33,"std::_Rb_tree_insert_and_rebalance(bool, std::_Rb_tree_node_base*, std::_Rb_tree_node_base*, std::_Rb_tree_node_base&)",10220,607,10220,607,0,0,0,0
+libpoppler.so.134.0.0,"(anonymous namespace)::StreamReader::getUVarBE(int, int, unsigned int*) [clone .lto_priv.0]",10167,273,10167,273,0,0,0,0
+libpoppler.so.134.0.0,"PDFDoc::setup(std::optional<GooString> const&, std::optional<GooString> const&, std::function<void ()> const&)",9776,94,9776,94,312,3,312,3
+libpoppler.so.134.0.0,"std::_Rb_tree<Ref, Ref, std::_Identity<Ref>, std::less<Ref>, std::allocator<Ref> >::_M_erase(std::_Rb_tree_node<Ref>*) [clone .isra.0]",10004,499,10004,499,20,1,20,1
+libpoppler.so.134.0.0,Gfx::initDisplayProfile(),9788,188,9212,188,392,8,392,8
+libpoppler.so.134.0.0,"TextPage::TextPage(bool, bool)",9494,94,9494,94,303,3,303,3
+libc.so.6,fflush,8955,199,8955,199,765,17,765,17
+ld-linux-x86-64.so.2,memcpy,4848,290,4836,290,4848,290,4836,290
+libpoppler.so.134.0.0,"void std::__introsort_loop<__gnu_cxx::__normal_iterator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, Object>*, std::vector<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, Object>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, Object> > > >, long, __gnu_cxx::__ops::_Iter_comp_iter<Dict::CmpDictEntry> >(__gnu_cxx::__normal_iterator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, Object>*, std::vector<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, Object>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, Object> > > >, __gnu_cxx::__normal_iterator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, Object>*, std::vector<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, Object>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, Object> > > >, long, __gnu_cxx::__ops::_Iter_comp_iter<Dict::CmpDictEntry>)",9639,11,9639,11,0,0,0,0
+liblcms2.so.2.0.14,_cmsVEC3init,12955,2591,5705,1141,215,43,215,43
+libpoppler.so.134.0.0,AnnotBorderBS::~AnnotBorderBS(),742,53,742,53,8484,606,8484,606
+libpoppler.so.134.0.0,Annot::decRefCnt(),3463,210,3463,210,5454,1212,5454,1212
+liblcms2.so.2.0.14,cmsCreateMultiprofileTransformTHR,12513,129,5238,54,0,0,0,0
+libc.so.6,__sigsetjmp,4552,191,4552,191,4244,177,4244,177
+liblcms2.so.2.0.14,_cmsOptimizePipeline,12177,129,5346,54,0,0,0,0
+libpoppler.so.134.0.0,GlobalParams::getPrintCommands(),8075,425,8075,425,608,32,608,32
+liblcms2.so.2.0.14,_cmsRealloc,10804,292,5624,152,296,8,296,8
+liblcms2.so.2.0.14,_cmsMAT3inverse,11305,133,4930,58,340,4,340,4
+libpoppler.so.134.0.0,BaseMemStream<char const>::lookChar(),0,0,15786,2631,0,0,1110,185
+libc.so.6,sbrk,1623,55,1485,50,11992,498,1755,59
+libpoppler.so.134.0.0,Gfx::popStateGuard(),8143,479,8143,479,272,16,272,16
+libpoppler.so.134.0.0,GfxICCBasedColorSpace::getDefaultColor(GfxColor*) const,8446,206,8200,200,0,0,0,0
+ld-linux-x86-64.so.2,dl_main,4128,1,4128,1,4128,1,4128,1
+libpoppler.so.134.0.0,GDir::getNextEntry(),4107,37,4107,37,4107,37,4107,37
+libpoppler.so.134.0.0,FoFiType1C::readTopDict(),8179,14,8179,14,0,0,0,0
+libpoppler.so.134.0.0,TextPage::~TextPage(),7770,94,7770,94,249,3,249,3
+ld-linux-x86-64.so.2,_dl_dst_count,4002,174,4002,174,4002,174,4002,174
+libpoppler.so.134.0.0,"GfxResources::lookupPattern(char const*, OutputDev*, GfxState*)",7994,14,7994,14,0,0,0,0
+libc.so.6,systrim.constprop.0,83,2,30,1,15607,422,30,1
+liblcms2.so.2.0.14,cmsDetectBlackPoint,10897,92,4626,30,0,0,0,0
+libpoppler.so.134.0.0,AnnotBorder::~AnnotBorder(),848,106,848,106,6880,860,6880,860
+libpoppler.so.134.0.0,"(anonymous namespace)::StreamReader::getU16BE(int, int*) [clone .lto_priv.0]",7710,257,7710,257,0,0,0,0
+ld-linux-x86-64.so.2,openaux,3828,174,3828,174,3828,174,3828,174
+libc.so.6,_IO_do_write@@GLIBC_2.2.5,7203,119,7203,119,249,5,249,5
+libc.so.6,__tzfile_read,3709,1,3709,1,3709,1,3709,1
+libpoppler.so.134.0.0,"FoFiBase::FoFiBase(unsigned char const*, int, bool)",6936,867,6936,867,376,47,376,47
+libpoppler.so.134.0.0,"void std::vector<int, std::allocator<int> >::_M_realloc_insert<int const&>(__gnu_cxx::__normal_iterator<int*, std::vector<int, std::allocator<int> > >, int const&)",7008,106,7008,106,270,4,270,4
+libpoppler.so.134.0.0,"void std::vector<Ref, std::allocator<Ref> >::_M_realloc_insert<Ref const&>(__gnu_cxx::__normal_iterator<Ref*, std::vector<Ref, std::allocator<Ref> > >, Ref const&)",7008,106,7008,106,270,4,270,4
+ld-linux-x86-64.so.2,_dl_process_pt_gnu_property,3560,54,3560,54,3560,54,3560,54
+libc.so.6,mempcpy,3527,238,3527,238,3527,238,3527,238
+libc.so.6,_IO_str_underflow,4200,280,4200,280,2820,188,2820,188
+ld-linux-x86-64.so.2,call_init.part.0,3496,58,3496,58,3496,58,3496,58
+libpoppler.so.134.0.0,GlobalParams::mapNameToUnicodeAll(char const*),3474,188,3474,188,3474,188,3474,188
+libpoppler.so.134.0.0,FoFiType1C::~FoFiType1C(),6931,14,6931,14,0,0,0,0
+libpoppler.so.134.0.0,BaseMemStream<char const>::reset(),80,16,12505,2501,365,73,845,169
+libpoppler.so.134.0.0,PDFDoc::~PDFDoc(),6496,94,6496,94,375,3,375,3
+libpoppler.so.134.0.0,OutputDev::initGfxState(GfxState*),6580,188,6580,188,280,8,280,8
+liblcms2.so.2.0.14,_cmsFreeInterpParams,9648,1608,3882,647,48,8,48,8
+ld-linux-x86-64.so.2,_dl_find_object_from_map,3399,58,3399,58,3399,58,3399,58
+liblcms2.so.2.0.14,cmsEvalToneCurve16,7623,363,5922,282,0,0,0,0
+libpoppler.so.134.0.0,"Gfx::drawAnnot(Object*, AnnotBorder*, AnnotColor*, double, double, double, double, int)",6720,105,6720,105,0,0,0,0
+libpoppler.so.134.0.0,Gfx::popResources(),6402,291,6402,291,176,8,176,8
+liblcms2.so.2.0.14,_cmsReadOutputLUT,10034,58,3114,18,0,0,0,0
+libpoppler.so.134.0.0,PDFDoc::extractPDFSubtype(),6204,94,6204,94,198,3,198,3
+libc.so.6,wctob,3200,128,3200,128,3200,128,3200,128
+liblcms2.so.2.0.14,cmsPipelineDup,8950,179,3650,73,50,1,50,1
+liblcms2.so.2.0.14,_cmsReadDevicelinkLUT,9203,107,3450,36,0,0,0,0
+libpoppler.so.134.0.0,"PageAttrs*& std::vector<PageAttrs*, std::allocator<PageAttrs*> >::emplace_back<PageAttrs*>(PageAttrs*&&) [clone .isra.0]",6079,107,6079,107,234,4,234,4
+libc.so.6,fwrite,6092,86,6092,86,216,3,216,3
+ld-linux-x86-64.so.2,_dl_runtime_resolve_xsave,3157,77,3157,77,3034,74,3034,74
+libpoppler.so.134.0.0,"Gfx::opFillStroke(Object*, int)",6168,178,6168,178,0,0,0,0
+libpoppler.so.134.0.0,"FoFiType1C::getDeltaIntArray(int*, int) const",6140,50,6140,50,0,0,0,0
+libpoppler.so.134.0.0,"TextOutputDev::TextOutputDev(void (*)(void*, char const*, int), void*, bool, double, bool, bool)",5828,94,5828,94,186,3,186,3
+libpoppler.so.134.0.0,GfxState::getCmsRenderingIntent(),6090,210,5916,204,0,0,0,0
+libpoppler.so.134.0.0,GfxState::setDisplayProfile(std::shared_ptr<void> const&),6274,197,4888,188,208,8,208,8
+libpoppler.so.134.0.0,"AnnotLink::draw(Gfx*, bool)",5775,105,5775,105,0,0,0,0
+libpoppler.so.134.0.0,"Gfx::opEOFill(Object*, int)",5694,219,5694,219,0,0,0,0
+libc.so.6,_itoa_word,5440,86,5440,86,201,3,201,3
+libpoppler.so.134.0.0,FilterStream::getBaseStream(),1332,188,1332,188,4242,606,4242,606
+libpoppler.so.134.0.0,FilterStream::getUndecodedStream(),1332,188,1332,188,4242,606,4242,606
+libc.so.6,_IO_file_xsputn@@GLIBC_2.2.5,5263,93,5263,93,234,4,234,4
+libstdc++.so.6.0.33,std::ctype<wchar_t>::_M_initialize_ctype(),2736,1,2736,1,2736,1,2736,1
+libpoppler.so.134.0.0,XRef::XRef(),5264,94,5264,94,168,3,168,3
+libpoppler.so.134.0.0,"Page::loadStandaloneFields(Annots*, Form*)",1538,29,1538,29,3884,8,3884,8
+libc.so.6,_IO_file_sync@@GLIBC_2.2.5,4879,201,4879,201,420,19,420,19
+liblcms2.so.2.0.14,_cmsMAT3identity,7744,352,2772,126,0,0,0,0
+libpoppler.so.134.0.0,"PDFDoc::PDFDoc(BaseStream*, std::optional<GooString> const&, std::optional<GooString> const&, void*, std::function<void ()> const&)",5076,94,5076,94,162,3,162,3
+libpoppler.so.134.0.0,"unicodeNormalizeNFKC(unsigned int const*, int, int*, int**)",4989,1663,4989,1663,216,72,216,72
+libc.so.6,__open_nocancel,2586,119,2586,119,2586,119,2586,119
+liblcms2.so.2.0.14,cmsCreateRGBProfileTHR,6184,73,3314,38,362,2,362,2
+libpoppler.so.134.0.0,GfxResources::lookupXObjectNF(char const*),5047,103,5047,103,0,0,0,0
+libpoppler.so.134.0.0,"Gfx::opSetTextRender(Object*, int)",4942,353,4942,353,0,0,0,0
+libpoppler.so.134.0.0,TextOutputDev::endPage(),4700,188,4700,188,200,8,200,8
+libc.so.6,__tz_convert,6324,93,3196,47,136,2,136,2
+libjpeg.so.8.2.2,[unresolved],4470,93,4470,93,326,9,326,9
+pdftotext-batch,main,4577,1,4578,1,212,1,213,1
+libc.so.6,_IO_file_write@@GLIBC_2.2.5,4636,122,4636,122,152,4,152,4
+liblcms2.so.2.0.14,cmsBuildParametricToneCurve,4968,72,4002,58,276,4,276,4
+liblcms2.so.2.0.14,cmsSetAdaptationStateTHR,6708,258,2808,108,0,0,0,0
+liblcms2.so.2.0.14,_cmsAdjustEndianess32,6596,1649,2916,729,0,0,0,0
+libpoppler.so.134.0.0,BaseStream::getLength(),1113,371,1113,371,3636,1212,3636,1212
+liblcms2.so.2.0.14,cmsBuildTabulatedToneCurve16,8820,126,630,9,0,0,0,0
+libpoppler.so.134.0.0,OutputDev::~OutputDev(),4507,94,4477,94,138,3,138,3
+libpoppler.so.134.0.0,AnnotBorderArray::~AnnotBorderArray(),795,53,795,53,3810,254,3810,254
+ld-linux-x86-64.so.2,_dl_call_fini,2275,58,2275,58,2275,58,2275,58
+liblcms2.so.2.0.14,cmsPipelineEvalFloat,6035,71,3060,36,0,0,0,0
+libc.so.6,__vfprintf_internal,4299,86,4299,86,149,3,149,3
+libpoppler.so.134.0.0,Annots::~Annots(),1205,29,1205,29,3230,8,3230,8
+libc.so.6,____strtod_l_internal,4429,9,4429,9,0,0,0,0
+libstdc++.so.6.0.33,std::ostream::flush(),4069,99,4069,99,338,8,338,8
+libstdc++.so.6.0.33,"std::_Hash_bytes(void const*, unsigned long, unsigned long)",2158,36,2158,36,2158,36,2158,36
+libpoppler.so.134.0.0,"PDFDoc::checkEncryption(std::optional<GooString> const&, std::optional<GooString> const&)",4136,94,4136,94,132,3,132,3
+ld-linux-x86-64.so.2,_dlfo_process_initial,2118,2,2118,2,2118,2,2118,2
+libpoppler.so.134.0.0,"appendToPath(GooString*, char const*)",2142,34,2142,34,2079,33,2079,33
+ld-linux-x86-64.so.2,__tunable_get_val,2105,91,2105,91,2105,91,2105,91
+liblcms2.so.2.0.14,cmsStageAllocCLut16bitGranular,5467,71,2772,36,0,0,0,0
+libpoppler.so.134.0.0,"GfxPath::GfxPath(bool, double, double, GfxSubpath**, int, int)",4095,105,4095,105,0,0,0,0
+ld-linux-x86-64.so.2,_dl_sort_maps,1988,2,1988,2,1988,2,1988,2
+libpoppler.so.134.0.0,BaseMemStream<char>::close(),384,192,5354,2677,4,2,2114,1057
+libc.so.6,open,3646,101,3646,101,252,7,252,7
+liblcms2.so.2.0.14,cmsPipelineGetPtrToFirstStage,5325,1775,2436,812,6,2,6,2
+libpoppler.so.134.0.0,OutputDev::endMarkedContent(GfxState*),3846,1923,3846,1923,0,0,0,0
+libpoppler.so.134.0.0,"OutputDev::beginMarkedContent(char const*, Dict*)",3846,1923,3846,1923,0,0,0,0
+libpoppler.so.134.0.0,"std::__detail::_Map_base<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >, std::__detail::_Select1st, std::equal_to<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::hash<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, false, true>, true>::operator[](std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",1920,21,1920,21,1920,21,1920,21
+libpoppler.so.134.0.0,"TextStringToUCS4(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",3767,41,3767,41,0,0,0,0
+liblcms2.so.2.0.14,_cms15Fixed16toDouble,5654,331,1836,108,0,0,0,0
+libpoppler.so.134.0.0,GlobalParams::getProfileCommands(),3572,188,3572,188,152,8,152,8
+libpoppler.so.134.0.0,"FoFiType1C::FoFiType1C(unsigned char const*, int, bool)",3724,14,3724,14,0,0,0,0
+libstdc++.so.6.0.33,"std::_Rb_tree_rebalance_for_erase(std::_Rb_tree_node_base*, std::_Rb_tree_node_base&)",3692,103,3692,103,0,0,0,0
+libc.so.6,__strchrnul_avx2,3420,180,3420,180,266,14,266,14
+libstdc++.so.6.0.33,"std::istream::sentry::sentry(std::istream&, bool)",3515,95,3515,95,148,4,148,4
+libpoppler.so.134.0.0,FoFiBase::~FoFiBase(),3468,867,3468,867,188,47,188,47
+liblcms2.so.2.0.14,cmsCreateLab2ProfileTHR,4828,71,2448,36,0,0,0,0
+libc.so.6,readdir,1815,45,1815,45,1815,45,1815,45
+libpoppler.so.134.0.0,"FoFiType1C::getIndex(int, Type1CIndex*, bool*) const",3626,70,3626,70,0,0,0,0
+libc.so.6,__unregister_atfork,1807,56,1807,56,1807,56,1807,56
+liblcms2.so.2.0.14,_cmsLCMScolorSpace,4963,329,2124,144,0,0,0,0
+libpoppler.so.134.0.0,TextPage::startPage(GfxState const*),3384,188,3384,188,144,8,144,8
+liblcms2.so.2.0.14,_cmsMAT3eval,4321,149,2291,79,203,7,203,7
+libpoppler.so.134.0.0,OutputDev::OutputDev(),3384,94,3384,94,108,3,108,3
+liblcms2.so.2.0.14,_cmsStageAllocIdentityCLut,4615,71,2340,36,0,0,0,0
+liblcms2.so.2.0.14,cmsCreateProfilePlaceholder,4371,93,2209,47,94,2,94,2
+libpoppler.so.134.0.0,"LinkURI::LinkURI(Object const*, std::optional<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > const&)",3364,58,3364,58,0,0,0,0
+liblcms2.so.2.0.14,cmsChannelsOfColorSpace,4705,329,2016,144,0,0,0,0
+ld-linux-x86-64.so.2,_dl_fini,1674,1,1674,1,1674,1,1674,1
+libpoppler.so.134.0.0,GlobalParams::scanEncodingDirs(),1670,1,1670,1,1670,1,1670,1
+libpoppler.so.134.0.0,"(anonymous namespace)::StreamReader::getU32BE(int, unsigned int*) [clone .lto_priv.0]",3300,75,3300,75,0,0,0,0
+libc.so.6,__glibc_morecore,540,54,490,49,4984,497,580,58
+libpoppler.so.134.0.0,XRef::reserve(int),3169,104,3169,104,114,3,114,3
+libc.so.6,pthread_mutex_init@@GLIBC_2.2.5,4185,93,2115,47,90,2,90,2
+libpoppler.so.134.0.0,"FoFiBase::getUVarBE(int, int, bool*) const",3234,112,3234,112,0,0,0,0
+libc.so.6,__printf_buffer_to_file_done,3103,86,3103,86,115,3,115,3
+libc.so.6,_IO_file_underflow@@GLIBC_2.2.5,2297,39,2297,39,861,14,861,14
+ld-linux-x86-64.so.2,_dl_setup_hash,1566,58,1566,58,1566,58,1566,58
+libpoppler.so.134.0.0,"LinkAction::parseAction(Object const*, std::optional<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > const&)",3120,104,3120,104,0,0,0,0
+libpoppler.so.134.0.0,Dict::lookupEnsureEncryptedIfNeeded(char const*) const,3008,94,3008,94,96,3,96,3
+liblcms2.so.2.0.14,_cmsDestroyMutex,3906,93,1974,47,84,2,84,2
+libpoppler.so.134.0.0,"Gfx::opSetFillColorN(Object*, int)",3002,21,3002,21,0,0,0,0
+libpoppler.so.134.0.0,Gfx::saveStateStack(),2940,105,2940,105,0,0,0,0
+libpoppler.so.134.0.0,Gfx::restoreStateStack(GfxState*),2940,105,2940,105,0,0,0,0
+liblcms2.so.2.0.14,cmsDeleteTransform,4128,129,1728,54,0,0,0,0
+liblcms2.so.2.0.14,_cmsCreateMutex,3720,93,1880,47,80,2,80,2
+libc.so.6,__printf_chk,2752,86,2752,86,96,3,96,3
+libpoppler.so.134.0.0,"Gfx::opEOClip(Object*, int)",2844,948,2844,948,0,0,0,0
+liblcms2.so.2.0.14,cmsGetColorSpace,3927,1309,1755,585,0,0,0,0
+ld-linux-x86-64.so.2,__libc_scratch_buffer_set_array_size,1400,56,1400,56,1400,56,1400,56
+libcrypto.so.3,OPENSSL_cleanse,1395,10,1395,10,1395,10,1395,10
+libpoppler.so.134.0.0,"Gfx::opEndPath(Object*, int)",2780,1390,2704,1352,0,0,0,0
+liblcms2.so.2.0.14,cmsIsMatrixShaper,3542,77,1932,42,0,0,0,0
+liblcms2.so.2.0.14,cmsXYZ2Lab,3621,71,1836,36,0,0,0,0
+libpoppler.so.134.0.0,"std::_Rb_tree<int, int, std::_Identity<int>, std::less<int>, std::allocator<int> >::_M_get_insert_unique_pos(int const&) [clone .isra.0]",2719,107,2719,107,0,0,0,0
+libpoppler.so.134.0.0,TextOutputDev::~TextOutputDev(),2632,94,2632,94,84,3,84,3
+liblcms2.so.2.0.14,cmsDetectDestinationBlackPoint,3645,49,1746,18,0,0,0,0
+libjpeg.so.8.2.2,jpeg_CreateDecompress,2460,15,2460,15,164,1,164,1
+ld-linux-x86-64.so.2,__minimal_calloc,1309,119,1309,119,1309,119,1309,119
+libpoppler.so.134.0.0,"Page::makeBox(double, double, int, bool, bool, double, double, double, double, PDFRectangle*, bool*)",2444,188,2444,188,104,8,104,8
+libc.so.6,__tzfile_compute,3255,93,1645,47,70,2,70,2
+liblcms2.so.2.0.14,cmsGetProfileContextID,3420,684,1550,310,20,4,20,4
+liblcms2.so.2.0.14,_cmsReadXYZNumber,3440,80,1548,36,0,0,0,0
+libpoppler.so.134.0.0,Gfx::pushResources(Dict*),2472,103,2472,103,0,0,0,0
+liblcms2.so.2.0.14,cmsLab2XYZ,3266,71,1656,36,0,0,0,0
+liblcms2.so.2.0.14,cmsGetDeviceClass,3450,1150,1440,480,0,0,0,0
+libpoppler.so.134.0.0,GooFile::open(int),2350,94,2350,94,75,3,75,3
+libpoppler.so.134.0.0,ActualText::end(GfxState const*),2419,41,2419,41,0,0,0,0
+libpoppler.so.134.0.0,LinkAction::~LinkAction(),2392,104,2392,104,0,0,0,0
+libpoppler.so.134.0.0,LinkJavaScript::getKind() const,567,189,567,189,1818,606,1818,606
+libstdc++.so.6.0.33,std::ostream::sentry::sentry(std::ostream&),2187,99,2187,99,185,8,185,8
+libpoppler.so.134.0.0,FileStream::getStart(),549,183,549,183,1818,606,1818,606
+libpoppler.so.134.0.0,"GlobalParams::addCMapDir(GooString const*, GooString const*)",1165,9,1165,9,1165,9,1165,9
+libpoppler.so.134.0.0,"PDFDoc::displayPage(OutputDev*, int, double, double, int, bool, bool, bool, bool (*)(void*), void*, bool (*)(Annot*, void*), void*, bool)",1798,29,1798,29,496,8,496,8
+liblcms2.so.2.0.14,cmsIsCLUT,3177,114,1356,48,0,0,0,0
+libc.so.6,strdup,1103,58,1103,58,1103,58,1103,58
+libpoppler.so.134.0.0,"GooFile::open(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",2068,94,2068,94,66,3,66,3
+libpoppler.so.134.0.0,Annot::incRefCnt(),315,105,315,105,1818,606,1818,606
+libc.so.6,wctype_l,1066,10,1066,10,1066,10,1066,10
+libpoppler.so.134.0.0,LinkGoTo::LinkGoTo(Object const*),2116,46,2116,46,0,0,0,0
+liblcms2.so.2.0.14,cmsCreateTransformTHR,2967,129,1242,54,0,0,0,0
+libc.so.6,__ctype_b_loc,1040,260,1040,260,1040,260,1040,260
+libstdc++.so.6.0.33,[unresolved],1019,53,1019,53,1019,53,1019,53
+libpoppler.so.134.0.0,GooFile::GooFile(int),1974,94,1974,94,63,3,63,3
+libpoppler.so.134.0.0,Page::getAnnots(XRef*),1537,29,1537,29,424,8,424,8
+ld-linux-x86-64.so.2,_dl_init,974,1,974,1,974,1,974,1
+libpoppler.so.134.0.0,"Gfx::opSetStrokeColor(Object*, int)",1938,18,1938,18,0,0,0,0
+liblcms2.so.2.0.14,_cmsReadTypeBase,2725,109,1125,45,0,0,0,0
+libpoppler.so.134.0.0,"FoFiType1C::getIndexVal(Type1CIndex const*, int, Type1CIndexVal*, bool*) const",1904,28,1904,28,0,0,0,0
+libstdc++.so.6.0.33,std::locale::id::_M_id() const,948,86,948,86,948,86,948,86
+liblcms2.so.2.0.14,cmsFormatterForColorspaceOfProfile,2485,71,1260,36,0,0,0,0
+libpoppler.so.134.0.0,LinkURI::~LinkURI(),1856,116,1856,116,0,0,0,0
+libc.so.6,fgets,926,14,926,14,926,14,926,14
+libc.so.6,__printf_buffer_done,1710,90,1710,90,133,7,133,7
+libpoppler.so.134.0.0,FoFiType1C::parse(),1834,14,1834,14,0,0,0,0
+libc.so.6,_IO_getline_info,906,14,906,14,906,14,906,14
+liblcms2.so.2.0.14,cmsGetPCS,2535,845,1080,360,0,0,0,0
+libpoppler.so.134.0.0,LinkGoTo::~LinkGoTo(),1794,92,1794,92,0,0,0,0
+libpoppler.so.134.0.0,TextPage::decRefCnt(),1692,188,1692,188,54,6,54,6
+libpoppler.so.134.0.0,Function::init(Dict*),1746,7,1746,7,0,0,0,0
+libc.so.6,lseek,1680,280,1680,280,54,9,54,9
+libpoppler.so.134.0.0,"Function::parse(Object*, std::set<int, std::less<int>, std::allocator<int> >*)",1723,7,1723,7,0,0,0,0
+libc.so.6,__cxa_atexit,858,22,858,22,858,22,858,22
+libpoppler.so.134.0.0,"std::_Sp_counted_deleter<GfxFont*, std::default_delete<GfxFont>, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_destroy()",1692,564,1692,564,6,2,6,2
+libc.so.6,ptmalloc_init.part.0,849,1,849,1,849,1,849,1
+ld-linux-x86-64.so.2,rtld_mutex_dummy,846,282,846,282,846,282,846,282
+libpoppler.so.134.0.0,Catalog::getForm(),1241,41,1241,41,391,13,391,13
+libc.so.6,__new_exitfn,810,22,810,22,810,22,810,22
+libpoppler.so.134.0.0,PDFDoc::parsePage(int),1116,12,1116,12,465,5,465,5
+libpoppler.so.134.0.0,Annot::isVisible(bool),1576,105,1576,105,0,0,0,0
+libpoppler.so.134.0.0,Annot::getRotation() const,1575,105,1575,105,0,0,0,0
+libpoppler.so.134.0.0,ActualText::ActualText(TextPage*),1504,94,1504,94,48,3,48,3
+ld-linux-x86-64.so.2,_dl_check_all_versions,774,1,774,1,774,1,774,1
+libc.so.6,__gconv_btwoc_ascii,768,128,768,128,768,128,768,128
+libstdc++.so.6.0.33,"std::__detail::_Prime_rehash_policy::_M_need_rehash(unsigned long, unsigned long, unsigned long) const",793,37,793,37,737,36,737,36
+liblcms2.so.2.0.14,cmsStageNext,2079,693,972,324,0,0,0,0
+liblcms2.so.2.0.14,cmsStageType,2079,693,972,324,0,0,0,0
+libpoppler.so.134.0.0,GfxICCBasedColorSpace::buildTransforms(GfxState*),1661,11,1359,9,0,0,0,0
+liblcms2.so.2.0.14,_cmsRead15Fixed16Number,3003,91,0,0,0,0,0,0
+libpoppler.so.134.0.0,"Gfx::opSetStrokeColorSpace(Object*, int)",1501,19,1501,19,0,0,0,0
+libpoppler.so.134.0.0,PDFDoc::getMainXRefEntriesOffset(bool),1430,94,1430,94,55,3,55,3
+libc.so.6,memcpy@@GLIBC_2.14,726,33,726,33,726,33,726,33
+libpoppler.so.134.0.0,GooFile::size() const,1390,278,1390,278,35,7,35,7
+libpoppler.so.134.0.0,"Gfx::opSetFillCMYKColor(Object*, int)",1417,11,1417,11,0,0,0,0
+libc.so.6,fstat,984,164,984,164,432,72,432,72
+libc.so.6,bcmp,691,29,715,30,667,28,691,29
+libc.so.6,_IO_switch_to_get_mode,1014,39,1014,39,364,14,364,14
+libpoppler.so.134.0.0,ActualText::~ActualText(),1316,94,1316,94,42,3,42,3
+libpoppler.so.134.0.0,"std::pair<std::__detail::_Node_iterator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, UnicodeMap>, false, true>, bool> std::_Hashtable<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, UnicodeMap>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, UnicodeMap> >, std::__detail::_Select1st, std::equal_to<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::hash<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, false, true> >::_M_emplace<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, UnicodeMap>(std::integral_constant<bool, true>, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&&, UnicodeMap&&) [clone .isra.0]",679,6,679,6,679,6,679,6
+libstdc++.so.6.0.33,std::locale::_Impl::_Impl(unsigned long),673,1,673,1,673,1,673,1
+libc.so.6,isspace,1323,189,1323,189,14,2,14,2
+libpoppler.so.134.0.0,"ActualText::begin(GfxState const*, GooString const*)",1312,41,1312,41,0,0,0,0
+liblcms2.so.2.0.14,cmsCreateTransform,1972,58,612,18,0,0,0,0
+libpoppler.so.134.0.0,Page::getResourceDict(),319,29,2068,188,88,8,88,8
+libc.so.6,_dl_mcount_wrapper_check,640,128,640,128,640,128,640,128
+libpoppler.so.134.0.0,"Object::dictLookup(char const*, int) const",800,40,800,40,480,24,480,24
+libpoppler.so.134.0.0,"Object::arrayGet(int, int) const",1280,64,1280,64,0,0,0,0
+libc.so.6,memmove,638,29,638,29,638,29,638,29
+ld-linux-x86-64.so.2,_dl_start,636,1,636,1,636,1,636,1
+libjpeg.so.8.2.2,jinit_memory_mgr,1185,15,1185,15,79,1,79,1
+libc.so.6,_IO_default_xsputn,1147,25,1147,25,116,2,116,2
+libc.so.6,str_to_mpn.isra.0,1259,10,1259,10,0,0,0,0
+libpoppler.so.134.0.0,"void std::vector<long long, std::allocator<long long> >::_M_realloc_insert<long long const&>(__gnu_cxx::__normal_iterator<long long*, std::vector<long long, std::allocator<long long> > >, long long const&)",896,14,896,14,334,5,334,5
+libc.so.6,newlocale,605,2,605,2,605,2,605,2
+ld-linux-x86-64.so.2,_dl_next_ld_env_entry,598,3,598,3,598,3,598,3
+libcrypto.so.3,[unresolved],593,19,593,19,593,19,593,19
+libpoppler.so.134.0.0,GlobalParams::getTextEncoding(),1128,376,1128,376,48,16,48,16
+ld-linux-x86-64.so.2,_dl_sysdep_parse_arguments,573,1,573,1,573,1,573,1
+libpoppler.so.134.0.0,"std::_Hashtable<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >, std::__detail::_Select1st, std::equal_to<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::hash<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, false, true> >::_M_find_before_node(unsigned long, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long) const",559,21,559,21,559,21,559,21
+libc.so.6,__tzstring_len,556,8,556,8,556,8,556,8
+libc.so.6,_nl_find_locale,552,12,552,12,552,12,552,12
+libc.so.6,_IO_link_in,662,14,662,14,440,10,440,10
+libpoppler.so.134.0.0,GfxICCBasedColorSpace::getNComps() const,1119,373,1083,361,0,0,0,0
+libc.so.6,__memcpy_chk,550,25,550,25,550,25,550,25
+libpoppler.so.134.0.0,Object::getArray() const [clone .isra.0],1115,223,1085,217,0,0,0,0
+ld-linux-x86-64.so.2,_dl_hwcaps_split_masked,544,11,544,11,544,11,544,11
+libc.so.6,brk,476,53,449,50,720,77,530,59
+libpoppler.so.134.0.0,"parseNumericName(char const*, bool, unsigned int*)",774,18,774,18,301,7,301,7
+liblcms2.so.2.0.14,cmsOpenIOhandlerFromMem,1460,20,657,9,0,0,0,0
+libpoppler.so.134.0.0,"StreamPredictor::StreamPredictor(Stream*, int, int, int, int)",630,9,630,9,420,6,420,6
+ld-linux-x86-64.so.2,_dl_allocate_tls_init,521,1,521,1,521,1,521,1
+libc.so.6,_IO_file_fopen@@GLIBC_2.2.5,623,8,623,8,413,5,413,5
+ld-linux-x86-64.so.2,handle_intel.constprop.0,516,12,516,12,516,12,516,12
+libc.so.6,_IO_file_xsgetn,514,12,514,12,514,12,514,12
+liblcms2.so.2.0.14,cmsxyY2XYZ,1258,74,663,39,51,3,51,3
+libjpeg.so.8.2.2,jinit_marker_reader,945,15,945,15,63,1,63,1
+libpoppler.so.134.0.0,"GfxTilingPattern::GfxTilingPattern(int, int, double const*, double, double, Object const*, double const*, Object const*, int)",1008,14,1008,14,0,0,0,0
+libc.so.6,write,976,122,976,122,32,4,32,4
+libc.so.6,__printf_buffer_to_file_switch,959,87,959,87,46,4,46,4
+liblcms2.so.2.0.14,cmsFreeToneCurveTriple,1508,58,468,18,0,0,0,0
+libc.so.6,__GI__IO_un_link.part.0,610,8,610,8,376,5,376,5
+libc.so.6,__strtol_internal,950,190,950,190,30,6,30,6
+libc.so.6,__printf_buffer_to_file_init,946,86,946,86,33,3,33,3
+libpoppler.so.134.0.0,"XRef::readXRefUntil(int, std::vector<int, std::allocator<int> >*)",588,7,588,7,381,4,381,4
+libstdc++.so.6.0.33,std::locale::locale(),484,22,484,22,484,22,484,22
+libc.so.6,localeconv@@GLIBC_2.2.5,963,9,963,9,0,0,0,0
+libstdc++.so.6.0.33,std::ios_base::ios_base(),480,8,480,8,480,8,480,8
+libpoppler.so.134.0.0,LinkNamed::getKind() const,951,317,951,317,0,0,0,0
+libc.so.6,pthread_mutex_destroy@@GLIBC_2.2.5,1140,95,588,49,48,4,48,4
+libpoppler.so.134.0.0,"Gfx::opClip(Object*, int)",942,314,828,276,0,0,0,0
+libpoppler.so.134.0.0,DCTStream::init(),825,15,825,15,55,1,55,1
+libpoppler.so.134.0.0,TextOutputDev::eoFill(GfxState*),876,219,876,219,0,0,0,0
+libpoppler.so.134.0.0,FileStream::moveStart(long long),846,94,846,94,27,3,27,3
+libc.so.6,__open_2,846,94,846,94,27,3,27,3
+libpoppler.so.134.0.0,"Gfx::opSetWordSpacing(Object*, int)",854,50,854,50,0,0,0,0
+liblcms2.so.2.0.14,cmsD50_XYZ,1110,370,558,186,18,6,18,6
+libc.so.6,rindex,425,17,425,17,425,17,425,17
+libstdc++.so.6.0.33,std::__cxx11::numpunct<char>::_M_initialize_numpunct(__locale_struct*),417,1,417,1,417,1,417,1
+libstdc++.so.6.0.33,std::numpunct<char>::_M_initialize_numpunct(__locale_struct*),417,1,417,1,417,1,417,1
+libpoppler.so.134.0.0,LinkAction::LinkAction(),832,104,832,104,0,0,0,0
+libc.so.6,__run_exit_handlers,412,1,412,1,412,1,412,1
+libc.so.6,_IO_file_doallocate,434,8,434,8,382,7,382,7
+libpoppler.so.134.0.0,"Page::display(OutputDev*, double, double, int, bool, bool, bool, bool (*)(void*), void*, bool (*)(Annot*, void*), void*, bool)",638,29,638,29,176,8,176,8
+ld-linux-x86-64.so.2,init_cpu_features.constprop.0,406,1,406,1,406,1,406,1
+libc.so.6,_IO_file_overflow@@GLIBC_2.2.5,728,25,728,25,84,2,84,2
+libpoppler.so.134.0.0,GfxDeviceCMYKColorSpace::~GfxDeviceCMYKColorSpace(),798,114,798,114,0,0,0,0
+ld-linux-x86-64.so.2,_dl_debug_update,399,57,399,57,399,57,399,57
+libc.so.6,fclose@@GLIBC_2.2.5,434,6,434,6,360,5,360,5
+libpoppler.so.134.0.0,"TextOutputDev::startPage(int, GfxState*, XRef*)",752,188,752,188,32,8,32,8
+libpoppler.so.134.0.0,TextPage::endPage(),752,188,752,188,32,8,32,8
+liblcms2.so.2.0.14,cmsXYZ2xyY,1008,72,518,37,14,1,14,1
+liblcms2.so.2.0.14,cmsD50_xyY,1008,72,518,37,14,1,14,1
+libc.so.6,close,752,94,752,94,24,3,24,3
+ld-linux-x86-64.so.2,init_tls,379,1,379,1,379,1,379,1
+libpoppler.so.134.0.0,"void std::vector<GooString*, std::allocator<GooString*> >::_M_realloc_insert<GooString*>(__gnu_cxx::__normal_iterator<GooString**, std::vector<GooString*, std::allocator<GooString*> > >, GooString*&&)",376,5,376,5,376,5,376,5
+libpoppler.so.134.0.0,GfxDeviceCMYKColorSpace::GfxDeviceCMYKColorSpace(),741,57,741,57,0,0,0,0
+libc.so.6,strncmp,368,17,368,17,368,17,368,17
+libc.so.6,memchr,368,16,368,16,368,16,368,16
+libgcc_s.so.1,__cpu_indicator_init,364,1,364,1,364,1,364,1
+libpoppler.so.134.0.0,"std::_Hashtable<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >, std::__detail::_Select1st, std::equal_to<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::hash<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, false, true> >::~_Hashtable()",364,2,364,2,364,2,364,2
+ld-linux-x86-64.so.2,_dl_determine_tlsoffset,355,1,355,1,355,1,355,1
+libstdc++.so.6.0.33,std::__cxx11::numpunct<wchar_t>::_M_initialize_numpunct(__locale_struct*),353,1,353,1,353,1,353,1
+libstdc++.so.6.0.33,std::numpunct<wchar_t>::_M_initialize_numpunct(__locale_struct*),353,1,353,1,353,1,353,1
+libc.so.6,__read_nocancel,348,58,348,58,348,58,348,58
+ld-linux-x86-64.so.2,mprotect,348,58,348,58,348,58,348,58
+liblcms2.so.2.0.14,_cmsStageAllocLabV2ToV4,923,71,468,36,0,0,0,0
+liblcms2.so.2.0.14,_cmsStageAllocLabV4ToV2,923,71,468,36,0,0,0,0
+liblcms2.so.2.0.14,_cmsStageAllocXYZ2Lab,923,71,468,36,0,0,0,0
+liblcms2.so.2.0.14,cmsIsIntentSupported,923,71,468,36,0,0,0,0
+ld-linux-x86-64.so.2,_dl_allocate_tls_storage,343,1,343,1,343,1,343,1
+liblcms2.so.2.0.14,cmsReverseToneCurve,1044,174,324,54,0,0,0,0
+libc.so.6,strncpy,342,18,342,18,342,18,342,18
+ld-linux-x86-64.so.2,__GI___close_nocancel,342,57,342,57,342,57,342,57
+libpoppler.so.134.0.0,"GfxShading::parse(GfxResources*, Object*, OutputDev*, GfxState*)",680,2,680,2,0,0,0,0
+libpoppler.so.134.0.0,"openFile(char const*, char const*)",421,5,421,5,249,3,249,3
+libpoppler.so.134.0.0,"void std::__insertion_sort<__gnu_cxx::__normal_iterator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, Object>*, std::vector<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, Object>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, Object> > > >, __gnu_cxx::__ops::_Iter_comp_iter<Dict::CmpDictEntry> >(__gnu_cxx::__normal_iterator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, Object>*, std::vector<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, Object>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, Object> > > >, __gnu_cxx::__normal_iterator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, Object>*, std::vector<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, Object>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, Object> > > >, __gnu_cxx::__ops::_Iter_comp_iter<Dict::CmpDictEntry>) [clone .isra.0]",657,1,657,1,0,0,0,0
+libpoppler.so.134.0.0,Hints::getPageObjectNum(int),512,36,512,36,144,10,144,10
+libc.so.6,fread_unlocked,324,12,324,12,324,12,324,12
+libc.so.6,strcpy,323,19,323,19,323,19,323,19
+ld-linux-x86-64.so.2,_dl_init_paths,323,1,323,1,323,1,323,1
+libpoppler.so.134.0.0,Object::isNum() const [clone .isra.0],640,64,640,64,0,0,0,0
+libc.so.6,round_and_return,634,9,634,9,0,0,0,0
+libpoppler.so.134.0.0,"Dict::lookup(char const*, Ref*, int) const",630,14,630,14,0,0,0,0
+libc.so.6,sysmalloc_mmap.isra.0,311,5,313,5,313,5,313,5
+liblcms2.so.2.0.14,_cmsDecodeDateTimeNumber,860,20,387,9,0,0,0,0
+ld-linux-x86-64.so.2,__GI___tunable_set_val,310,5,310,5,310,5,310,5
+libc.so.6,strcspn,310,9,310,9,310,9,310,9
+libc.so.6,_IO_file_close_it@@GLIBC_2.2.5,336,6,336,6,280,5,280,5
+liblcms2.so.2.0.14,cmsIsToneCurveDescending,1188,108,0,0,0,0,0,0
+pdftotext-batch,FileStream::getStart(),564,188,564,188,18,6,18,6
+ld-linux-x86-64.so.2,_dl_audit_objclose,290,58,290,58,290,58,290,58
+libstdc++.so.6.0.33,std::__detail::_Prime_rehash_policy::_M_next_bkt(unsigned long) const,309,6,309,6,271,5,271,5
+libc.so.6,puts,576,8,576,8,0,0,0,0
+libc.so.6,__set_vma_name,214,20,214,20,508,34,214,20
+libpoppler.so.134.0.0,GfxDeviceCMYKColorSpace::copy() const,574,41,574,41,0,0,0,0
+libc.so.6,fopen@@GLIBC_2.2.5,350,8,350,8,215,5,215,5
+ld-linux-x86-64.so.2,_dl_audit_objopen,280,56,280,56,280,56,280,56
+libpoppler.so.134.0.0,NameToCharCode::NameToCharCode(),279,3,279,3,279,3,279,3
+ld-linux-x86-64.so.2,_dl_lookup_direct,274,3,274,3,274,3,274,3
+libstdc++.so.6.0.33,std::ios_base::Init::Init(),272,1,272,1,272,1,272,1
+libpoppler.so.134.0.0,FoFiType1C::buildEncoding(),542,14,542,14,0,0,0,0
+ld-linux-x86-64.so.2,_dl_important_hwcaps,266,1,266,1,266,1,266,1
+libc.so.6,__memset_chk,264,11,264,11,264,11,264,11
+libpoppler.so.134.0.0,UnicodeMap::UnicodeMap(UnicodeMap&&),260,6,260,6,260,6,260,6
+libpoppler.so.134.0.0,"FileStream::getChars(int, unsigned char*)",1032,3,0,0,0,0,0,0
+libpoppler.so.134.0.0,Function::Function(),511,7,511,7,0,0,0,0
+ld-linux-x86-64.so.2,_dl_add_to_slotinfo,252,9,252,9,252,9,252,9
+ld-linux-x86-64.so.2,strsep,248,2,248,2,248,2,248,2
+libc.so.6,tzset_internal,584,93,308,47,38,2,38,2
+libpoppler.so.134.0.0,Form::Form(PDFDoc*),242,1,242,1,242,1,242,1
+libpoppler.so.134.0.0,make_GfxLCMSProfilePtr(void*),572,22,286,11,52,2,52,2
+liblcms2.so.2.0.14,cmsOpenProfileFromMemTHR,660,20,297,9,0,0,0,0
+libc.so.6,pthread_rwlock_wrlock@@GLIBC_2.34,239,4,239,4,239,4,239,4
+libc.so.6,_IO_file_open,283,8,283,8,191,5,191,5
+libcrypto.so.3,CRYPTO_zalloc,230,10,230,10,230,10,230,10
+liblcms2.so.2.0.14,cmsPipelineInputChannels,645,129,270,54,0,0,0,0
+liblcms2.so.2.0.14,cmsPipelineOutputChannels,645,129,270,54,0,0,0,0
+libpoppler.so.134.0.0,UnicodeMap::~UnicodeMap(),228,12,228,12,228,12,228,12
+liblcms2.so.2.0.14,cmsGetEncodedICCversion,684,228,216,72,0,0,0,0
+libjpeg.so.8.2.2,jinit_input_controller,420,15,420,15,28,1,28,1
+libstdc++.so.6.0.33,std::ios_base::_M_init(),224,8,224,8,224,8,224,8
+ld-linux-x86-64.so.2,get_common_cache_info.constprop.0,223,1,223,1,223,1,223,1
+ld-linux-x86-64.so.2,update_active.constprop.0,222,1,222,1,222,1,222,1
+libpoppler.so.134.0.0,"GlobalParams::addUnicodeMap(GooString const*, GooString const*)",221,17,221,17,221,17,221,17
+libc.so.6,_IO_doallocbuf,232,8,232,8,203,7,203,7
+libc.so.6,pthread_rwlock_unlock@@GLIBC_2.34,217,5,217,5,217,5,217,5
+libc.so.6,time_syscall,558,93,282,47,12,2,12,2
+libpoppler.so.134.0.0,UnicodeMap::swap(UnicodeMap&),211,5,211,5,211,5,211,5
+libpoppler.so.134.0.0,OCGs::optContentIsVisible(Object const*),420,7,420,7,0,0,0,0
+libstdc++.so.6.0.33,std::locale::facet::_S_get_c_locale(),210,14,210,14,210,14,210,14
+libc.so.6,_IO_file_seekoff@@GLIBC_2.2.5,209,3,209,3,209,3,209,3
+libpoppler.so.134.0.0,"OutputDev::beginForm(Object*, Ref)",412,206,412,206,0,0,0,0
+libc.so.6,opendir,204,4,204,4,204,4,204,4
+liblcms2.so.2.0.14,cmsCloseIOhandler,560,20,252,9,0,0,0,0
+libpoppler.so.134.0.0,"FoFiType1C::make(unsigned char const*, int)",406,14,406,14,0,0,0,0
+libjpeg.so.8.2.2,jpeg_std_error,375,15,375,15,25,1,25,1
+libc.so.6,__GI_strstr,216,6,216,6,180,5,180,5
+libc.so.6,__mpn_mul,396,9,396,9,0,0,0,0
+libc.so.6,_IO_cleanup,198,1,198,1,198,1,198,1
+libc.so.6,read,296,37,296,37,96,12,96,12
+libpoppler.so.134.0.0,getCMSColorSpaceType(cmsColorSpaceSignature) [clone .lto_priv.0],496,31,288,18,0,0,0,0
+libpoppler.so.134.0.0,gatof,387,9,387,9,0,0,0,0
+libgnutls.so.30.37.1,gnutls_protocol_get_id,192,4,192,4,192,4,192,4
+libc.so.6,sysmalloc_mmap_fallback.constprop.0,0,0,0,0,761,14,0,0
+libc.so.6,strcasecmp,189,9,189,9,189,9,189,9
+libpoppler.so.134.0.0,"std::_Hashtable<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >, std::__detail::_Select1st, std::equal_to<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::hash<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, false, false> >::_M_find_before_node(unsigned long, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long) const",189,9,189,9,189,9,189,9
+libssh.so.4.9.6,[unresolved],187,7,187,7,187,7,187,7
+libc.so.6,isalpha,273,39,273,39,98,14,98,14
+libstdc++.so.6.0.33,std::locale::operator=(std::locale const&),184,8,184,8,184,8,184,8
+libc.so.6,_IO_sgetn,180,12,180,12,180,12,180,12
+libc.so.6,gmtime_r,465,93,235,47,10,2,10,2
+libpoppler.so.134.0.0,FilterStream::getDictObject(),336,48,336,48,21,3,21,3
+libstdc++.so.6.0.33,"std::basic_ostream<wchar_t, std::char_traits<wchar_t> >::flush()",174,4,174,4,174,4,174,4
+ld-linux-x86-64.so.2,lookup_malloc_symbol,172,4,172,4,172,4,172,4
+libpoppler.so.134.0.0,copyString(char const*),171,9,171,9,171,9,171,9
+liblcms2.so.2.0.14,cmsSetPCS,435,145,225,75,9,3,9,3
+liblcms2.so.2.0.14,cmsSetDeviceClass,435,145,225,75,9,3,9,3
+liblcms2.so.2.0.14,cmsSetColorSpace,435,145,225,75,9,3,9,3
+libpoppler.so.134.0.0,Linearization::getMainXRefEntriesOffset() const,224,8,224,8,112,4,112,4
+libstdc++.so.6.0.33,"__gnu_cxx::stdio_sync_filebuf<char, std::char_traits<char> >::sync()",300,100,300,100,27,9,27,9
+libpoppler.so.134.0.0,"OCGs::OCGs(Object*, XRef*)",323,1,323,1,0,0,0,0
+libpoppler.so.134.0.0,LinkGoTo::isOk() const,322,46,322,46,0,0,0,0
+libc.so.6,_IO_flush_all,161,1,161,1,161,1,161,1
+libcrypto.so.3,BN_clear_free,160,5,160,5,160,5,160,5
+libpoppler.so.134.0.0,"UnicodeMap::UnicodeMap(char const*, bool, UnicodeMapRange const*, int)",160,4,160,4,160,4,160,4
+libpoppler.so.134.0.0,DCTStream::~DCTStream(),300,15,300,15,20,1,20,1
+ld-linux-x86-64.so.2,_dl_higher_prime_number,159,2,159,2,159,2,159,2
+libc.so.6,__libc_alloc_buffer_alloc_array,156,6,156,6,156,6,156,6
+libc.so.6,strcat,153,9,153,9,153,9,153,9
+libnettle.so.8.8,[unresolved],153,5,153,5,153,5,153,5
+libc.so.6,__mpn_lshift,304,19,304,19,0,0,0,0
+libc.so.6,__vsnprintf_internal,152,4,152,4,152,4,152,4
+libstdc++.so.6.0.33,"operator delete[](void*, unsigned long)",104,52,104,52,196,98,198,99
+libc.so.6,strstr,150,15,150,15,150,15,150,15
+libc.so.6,munmap_chunk,150,5,150,5,150,5,150,5
+libcrypto.so.3,BN_get_flags,150,25,150,25,150,25,150,25
+libstdc++.so.6.0.33,std::ctype<wchar_t>::_M_convert_to_wmask(unsigned short) const,146,12,146,12,146,12,146,12
+pdftotext-batch,BaseStream::getFileName(),282,94,282,94,9,3,9,3
+libpoppler.so.134.0.0,TextPage::incRefCnt(),282,94,282,94,9,3,9,3
+libpoppler.so.134.0.0,"openFileDescriptor(char const*, int)",282,94,282,94,9,3,9,3
+liblcms2.so.2.0.14,_cmsAdjustEndianess64,400,20,180,9,0,0,0,0
+libpoppler.so.134.0.0,PDFDoc::getHints(),204,12,204,12,85,5,85,5
+libpoppler.so.134.0.0,"GDir::GDir(char const*, bool)",144,4,144,4,144,4,144,4
+libp11-kit.so.0.3.1,[unresolved],143,8,143,8,143,8,143,8
+ld-linux-x86-64.so.2,fillin_rpath.isra.0,143,1,143,1,143,1,143,1
+libpoppler.so.134.0.0,"BaseMemStream<char const>::makeSubStream(long long, bool, long long, Object&&)",188,4,188,4,94,2,94,2
+libpoppler.so.134.0.0,Gfx::doPatternFill(bool),280,14,280,14,0,0,0,0
+libc.so.6,_IO_file_read,195,39,195,39,70,14,70,14
+libstdc++.so.6.0.33,std::__timepunct<char>::_M_initialize_timepunct(__locale_struct*),132,1,132,1,132,1,132,1
+libc.so.6,__memmove_chk,132,6,132,6,132,6,132,6
+libpoppler.so.134.0.0,getCMSNChannels(cmsColorSpaceSignature) [clone .lto_priv.0],360,20,162,9,0,0,0,0
+libstdc++.so.6.0.33,std::__timepunct<wchar_t>::_M_initialize_timepunct(__locale_struct*),129,1,129,1,129,1,129,1
+libpoppler.so.134.0.0,"Gfx::opSetStrokeCMYKColor(Object*, int)",258,2,258,2,0,0,0,0
+libstdc++.so.6.0.33,"std::basic_ios<char, std::char_traits<char> >::_M_cache_locale(std::locale const&)",128,4,128,4,128,4,128,4
+libstdc++.so.6.0.33,"std::basic_ios<wchar_t, std::char_traits<wchar_t> >::_M_cache_locale(std::locale const&)",128,4,128,4,128,4,128,4
+libpoppler.so.134.0.0,_sub_I_65535_0.0,128,1,128,1,128,1,128,1
+libpoppler.so.134.0.0,GfxPatternColorSpace::~GfxPatternColorSpace(),252,14,252,14,0,0,0,0
+libc.so.6,strncasecmp,126,6,126,6,126,6,126,6
+libc.so.6,strnlen,125,5,125,5,125,5,125,5
+libc.so.6,__snprintf_chk,124,4,124,4,124,4,124,4
+libstdc++.so.6.0.33,"std::ctype<char>::ctype(unsigned short const*, bool, unsigned long)",121,1,121,1,121,1,121,1
+libjpeg.so.8.2.2,jpeg_destroy,225,15,225,15,15,1,15,1
+libpoppler.so.134.0.0,GfxTilingPattern::~GfxTilingPattern(),238,14,238,14,0,0,0,0
+libpoppler.so.134.0.0,"GfxShading::init(GfxResources*, Dict*, OutputDev*, GfxState*)",238,2,238,2,0,0,0,0
+libpoppler.so.134.0.0,"OutputDev::checkTransparencyGroup(GfxState*, bool)",234,78,234,78,0,0,0,0
+libc.so.6,__sigjmp_save,208,16,208,16,26,2,26,2
+libstdc++.so.6.0.33,"std::moneypunct<char, true>::_M_initialize_moneypunct(__locale_struct*, char const*)",115,1,115,1,115,1,115,1
+libstdc++.so.6.0.33,"std::__cxx11::moneypunct<char, true>::_M_initialize_moneypunct(__locale_struct*, char const*)",115,1,115,1,115,1,115,1
+libcrypto.so.3,CRYPTO_clear_free,115,5,115,5,115,5,115,5
+libc.so.6,tcache_init.part.0,114,1,114,1,114,1,114,1
+libstdc++.so.6.0.33,"std::moneypunct<char, false>::_M_initialize_moneypunct(__locale_struct*, char const*)",114,1,114,1,114,1,114,1
+libstdc++.so.6.0.33,"std::__cxx11::moneypunct<char, false>::_M_initialize_moneypunct(__locale_struct*, char const*)",114,1,114,1,114,1,114,1
+libpoppler.so.134.0.0,"FoFiType1C::getDeltaFPArray(double*, int) const",224,8,224,8,0,0,0,0
+libpoppler.so.134.0.0,"GfxState::getUserClipBBox(double*, double*, double*, double*) const",224,2,224,2,0,0,0,0
+libpoppler.so.134.0.0,"GlobalParams::findCMapFile(GooString const*, GooString const*)",222,2,222,2,0,0,0,0
+ld-linux-x86-64.so.2,__rtld_malloc_init_real,111,1,111,1,111,1,111,1
+libc.so.6,_IO_default_finish,120,6,120,6,100,5,100,5
+libcrypto.so.3,BN_new,110,5,110,5,110,5,110,5
+libstdc++.so.6.0.33,"std::__cxx11::moneypunct<wchar_t, false>::_M_initialize_moneypunct(__locale_struct*, char const*)",109,1,109,1,109,1,109,1
+libstdc++.so.6.0.33,"std::__cxx11::moneypunct<wchar_t, true>::_M_initialize_moneypunct(__locale_struct*, char const*)",109,1,109,1,109,1,109,1
+libstdc++.so.6.0.33,"std::moneypunct<wchar_t, false>::_M_initialize_moneypunct(__locale_struct*, char const*)",109,1,109,1,109,1,109,1
+libstdc++.so.6.0.33,"std::moneypunct<wchar_t, true>::_M_initialize_moneypunct(__locale_struct*, char const*)",109,1,109,1,109,1,109,1
+ld-linux-x86-64.so.2,_dl_assign_tls_modid,108,9,108,9,108,9,108,9
+libc.so.6,__register_atfork,108,2,108,2,108,2,108,2
+libpoppler.so.134.0.0,GDir::~GDir(),104,4,104,4,104,4,104,4
+libc.so.6,getauxval,104,1,104,1,104,1,104,1
+libcrypto.so.3,CRYPTO_malloc,101,10,101,10,101,10,101,10
+libpoppler.so.134.0.0,"gmallocn(int, int, bool)",198,9,198,9,0,0,0,0
+libpoppler.so.134.0.0,"OutputDev::beginTransparencyGroup(GfxState*, double const*, GfxColorSpace*, bool, bool, bool)",194,97,194,97,0,0,0,0
+libstdc++.so.6.0.33,"std::basic_ostream<wchar_t, std::char_traits<wchar_t> >::sentry::sentry(std::basic_ostream<wchar_t, std::char_traits<wchar_t> >&)",97,4,97,4,97,4,97,4
+libstdc++.so.6.0.33,std::locale::~locale(),96,8,96,8,96,8,96,8
+libstdc++.so.6.0.33,"std::basic_ios<wchar_t, std::char_traits<wchar_t> >::init(std::basic_streambuf<wchar_t, std::char_traits<wchar_t> >*)",96,4,96,4,96,4,96,4
+libstdc++.so.6.0.33,"std::basic_ios<char, std::char_traits<char> >::init(std::basic_streambuf<char, std::char_traits<char> >*)",96,4,96,4,96,4,96,4
+libc.so.6,_IO_default_setbuf,96,2,96,2,96,2,96,2
+libc.so.6,__tzstring,96,8,96,8,96,8,96,8
+libc.so.6,strncat,95,5,95,5,95,5,95,5
+libc.so.6,__mpn_mul_1,189,9,189,9,0,0,0,0
+libpoppler.so.134.0.0,CharCodeToUnicodeCache::~CharCodeToUnicodeCache(),97,2,97,2,88,2,88,2
+libc.so.6,_IO_unsave_markers,98,7,98,7,84,6,84,6
+liblcms2.so.2.0.14,cmsLinkTag,90,2,90,2,90,2,90,2
+libpoppler.so.134.0.0,ASCII85Stream::~ASCII85Stream(),176,8,176,8,0,0,0,0
+libpoppler.so.134.0.0,LinkJavaScript::isOk() const,174,58,174,58,0,0,0,0
+liblcms2.so.2.0.14,cmsSetHeaderRenderingIntent,219,73,114,38,6,2,6,2
+libpoppler.so.134.0.0,"Array::get(int, Ref*, int) const",172,4,172,4,0,0,0,0
+libpoppler.so.134.0.0,OCGs::findOcgByRef(Ref),170,7,170,7,0,0,0,0
+libc.so.6,_IO_new_file_init_internal,104,8,104,8,65,5,65,5
+libpoppler.so.134.0.0,"Gfx::opShFill(Object*, int)",168,2,168,2,0,0,0,0
+libpoppler.so.134.0.0,FoFiType1C::getName() const,168,28,168,28,0,0,0,0
+libc.so.6,pthread_once@@GLIBC_2.34,83,14,83,14,83,14,83,14
+libpoppler.so.134.0.0,Function::Function(Function const*),166,1,166,1,0,0,0,0
+libc.so.6,_IO_seekoff_unlocked,82,3,82,3,82,3,82,3
+libc.so.6,fseek,80,2,80,2,80,2,80,2
+libpoppler.so.134.0.0,"Gfx::opCurveTo1(Object*, int)",156,3,156,3,0,0,0,0
+libc.so.6,_IO_file_finish@@GLIBC_2.2.5,84,6,84,6,70,5,70,5
+libpoppler.so.134.0.0,OptionalContentGroup::OptionalContentGroup(Dict*),152,1,152,1,0,0,0,0
+libc.so.6,__isoc23_strtol,108,18,108,18,42,7,42,7
+ld-linux-x86-64.so.2,get_common_indices.constprop.0,74,1,74,1,74,1,74,1
+libc.so.6,__underflow,73,2,73,2,73,2,73,2
+libc.so.6,set_binding_values.part.0,73,1,73,1,73,1,73,1
+libc.so.6,__libc_start_main@@GLIBC_2.34,72,1,72,1,72,1,72,1
+libc.so.6,__mpn_construct_double,144,9,144,9,0,0,0,0
+libgcc_s.so.1,[unresolved],72,6,72,6,72,6,72,6
+libc.so.6,__getdents,72,8,72,8,72,8,72,8
+ld-linux-x86-64.so.2,handle_preload_list,71,1,71,1,71,1,71,1
+libpoppler.so.134.0.0,"GfxSeparationColorSpace::parse(GfxResources*, Array*, OutputDev*, GfxState*, int)",142,1,142,1,0,0,0,0
+libpoppler.so.134.0.0,"UnicodeMap::UnicodeMap(char const*, bool, int (*)(unsigned int, char*, int))",68,2,68,2,68,2,68,2
+libpoppler.so.134.0.0,"Gfx::opSetStrokeColorN(Object*, int)",132,1,132,1,0,0,0,0
+liblcms2.so.2.0.14,cmsCreateXYZProfileTHR,65,1,65,1,65,1,65,1
+libpoppler.so.134.0.0,UnicodeMap::operator=(UnicodeMap&&),65,5,65,5,65,5,65,5
+libpoppler.so.134.0.0,"std::_Sp_counted_deleter<void*, void (*)(void*), std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_dispose()",154,22,77,11,14,2,14,2
+libjpeg.so.8.2.2,jpeg_get_small,120,30,120,30,8,2,8,2
+libjpeg.so.8.2.2,jpeg_free_small,120,30,120,30,8,2,8,2
+libc.so.6,strpbrk,63,9,63,9,63,9,63,9
+libpoppler.so.134.0.0,"void std::__insertion_sort<double*, __gnu_cxx::__ops::_Iter_less_iter>(double*, double*, __gnu_cxx::__ops::_Iter_less_iter) [clone .isra.0]",126,2,126,2,0,0,0,0
+libc.so.6,time,63,9,63,9,63,9,63,9
+liblcms2.so.2.0.14,cmsCreate_sRGBProfileTHR,63,1,63,1,63,1,63,1
+libpoppler.so.134.0.0,"TextOutputDev::beginActualText(GfxState*, GooString const*)",123,41,123,41,0,0,0,0
+libpoppler.so.134.0.0,TextOutputDev::endActualText(GfxState*),123,41,123,41,0,0,0,0
+libc.so.6,secure_getenv,60,10,60,10,60,10,60,10
+libz.so.1.3,[unresolved],60,6,60,6,60,6,60,6
+liblcms2.so.2.0.14,cmsStageInputChannels,132,44,108,36,0,0,0,0
+libfontconfig.so.1.12.1,[unresolved],60,6,60,6,60,6,60,6
+libc.so.6,fstatat,60,7,60,7,60,7,60,7
+liblcms2.so.2.0.14,cmsStageData,132,44,108,36,0,0,0,0
+liblcms2.so.2.0.14,cmsStageOutputChannels,132,44,108,36,0,0,0,0
+libpoppler.so.134.0.0,"std::_Hashtable<Ref, std::pair<Ref const, std::unique_ptr<OptionalContentGroup, std::default_delete<OptionalContentGroup> > >, std::allocator<std::pair<Ref const, std::unique_ptr<OptionalContentGroup, std::default_delete<OptionalContentGroup> > > >, std::__detail::_Select1st, std::equal_to<Ref>, std::hash<Ref>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<false, false, true> >::_M_find_before_node(unsigned long, Ref const&, unsigned long) const [clone .isra.0]",117,7,117,7,0,0,0,0
+libpoppler.so.134.0.0,StitchingFunction::~StitchingFunction(),116,4,116,4,0,0,0,0
+libpoppler.so.134.0.0,"std::unique_ptr<Function, std::default_delete<Function> >& std::vector<std::unique_ptr<Function, std::default_delete<Function> >, std::allocator<std::unique_ptr<Function, std::default_delete<Function> > > >::emplace_back<Function*>(Function*&&) [clone .isra.0]",116,2,116,2,0,0,0,0
+libstdc++.so.6.0.33,"std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::compare(char const*) const",116,4,116,4,0,0,0,0
+libpoppler.so.134.0.0,"std::_Sp_counted_ptr_inplace<GfxColorTransform, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_dispose()",174,58,54,18,0,0,0,0
+libpoppler.so.134.0.0,"std::_Sp_counted_ptr_inplace<GfxColorTransform, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_destroy()",174,58,54,18,0,0,0,0
+libc.so.6,__close_nocancel,60,10,60,10,54,9,54,9
+libldap.so.2.0.200,[unresolved],56,4,56,4,56,4,56,4
+libc.so.6,__pthread_once_slow,56,1,56,1,56,1,56,1
+libpoppler.so.134.0.0,"OutputDev::checkPageSlice(Page*, double, double, int, bool, bool, int, int, int, int, bool, bool (*)(void*), void*, bool (*)(Annot*, void*), void*)",87,29,87,29,24,8,24,8
+ld-linux-x86-64.so.2,_dl_cet_check,55,1,55,1,55,1,55,1
+ld-linux-x86-64.so.2,__tls_init_tp,55,1,55,1,55,1,55,1
+libc.so.6,freelocale,55,1,55,1,55,1,55,1
+libpoppler.so.134.0.0,SampledFunction::~SampledFunction(),108,4,108,4,0,0,0,0
+libpoppler.so.134.0.0,"GfxResources::lookupShading(char const*, OutputDev*, GfxState*)",108,2,108,2,0,0,0,0
+libc.so.6,__libc_early_init,53,1,53,1,53,1,53,1
+libpoppler.so.134.0.0,std::shared_ptr<void>::~shared_ptr(),52,2,52,2,52,2,52,2
+libgssapi_krb5.so.2.2,[unresolved],52,4,52,4,52,4,52,4
+libpoppler.so.134.0.0,"GlobalParams::addCIDToUnicode(GooString const*, GooString const*)",52,4,52,4,52,4,52,4
+libc.so.6,closedir,52,4,52,4,52,4,52,4
+libpoppler.so.134.0.0,"Gfx::opCurveTo2(Object*, int)",104,2,104,2,0,0,0,0
+libc.so.6,stpcpy,51,3,51,3,51,3,51,3
+libcrypto.so.3,CRYPTO_free,50,10,50,10,50,10,50,10
+libc.so.6,wcschr,50,2,50,2,50,2,50,2
+libc.so.6,strchrnul,50,2,50,2,50,2,50,2
+libpoppler.so.134.0.0,"Gfx::opSetRenderingIntent(Object*, int)",99,11,99,11,0,0,0,0
+libc.so.6,gettimeofday,49,7,49,7,49,7,49,7
+ld-linux-x86-64.so.2,_dl_hwcaps_subdirs_active,49,1,49,1,49,1,49,1
+liblzma.so.5.4.5,[unresolved],49,4,49,4,49,4,49,4
+libkrb5.so.3.3,[unresolved],49,4,49,4,49,4,49,4
+libc.so.6,strspn,49,7,49,7,49,7,49,7
+ld-linux-x86-64.so.2,expand_dynamic_string_token,48,2,48,2,48,2,48,2
+libc.so.6,_IO_un_link,56,14,56,14,40,10,40,10
+libgmp.so.10.5.0,__gmp_set_memory_functions,47,3,47,3,47,3,47,3
+libpoppler.so.134.0.0,GfxSeparationColorSpace::~GfxSeparationColorSpace(),94,4,94,4,0,0,0,0
+libpoppler.so.134.0.0,"std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string<std::allocator<char> >(char const*, std::allocator<char> const&) [clone .lto_priv.0]",47,1,47,1,47,1,47,1
+ld-linux-x86-64.so.2,__rtld_mutex_init,47,1,47,1,47,1,47,1
+libc.so.6,wmemchr,46,2,46,2,46,2,46,2
+libldap.so.2.0.200,ldap_int_tls_destroy,45,1,45,1,45,1,45,1
+ld-linux-x86-64.so.2,_dl_sysdep_read_whole_file,45,1,45,1,45,1,45,1
+libpoppler.so.134.0.0,Function::parse(Object*),90,3,90,3,0,0,0,0
+libpoppler.so.134.0.0,"XRef::setModifiedObject(Object const*, Ref)",0,0,180,3,0,0,0,0
+libc.so.6,uselocale,44,2,44,2,44,2,44,2
+libpoppler.so.134.0.0,ExponentialFunction::copy() const,87,1,87,1,0,0,0,0
+vgpreload_core-amd64-linux.so,[unresolved],43,4,43,4,43,4,43,4
+liblber.so.2.0.200,[unresolved],43,4,43,4,43,4,43,4
+libk5crypto.so.3.1,[unresolved],43,4,43,4,43,4,43,4
+libc.so.6,stat,42,7,42,7,42,7,42,7
+libc.so.6,_IO_getline,42,14,42,14,42,14,42,14
+libpoppler.so.134.0.0,BaseMemStream<char const>::~BaseMemStream(),56,4,56,4,28,2,28,2
+libpoppler.so.134.0.0,LinkHide::getKind() const,84,28,84,28,0,0,0,0
+libpoppler.so.134.0.0,"error(ErrorCategory, long long, char const*, ...)",82,2,82,2,0,0,0,0
+libpoppler.so.134.0.0,"std::_Sp_counted_ptr<CMap*, (__gnu_cxx::_Lock_policy)2>::_M_dispose()",82,2,82,2,0,0,0,0
+libpoppler.so.134.0.0,"GfxSeparationColorSpace::GfxSeparationColorSpace(GooString*, GfxColorSpace*, Function*)",82,1,82,1,0,0,0,0
+libnspr4.so,[unresolved],40,4,40,4,40,4,40,4
+libpoppler.so.134.0.0,GfxUnivariateShading::~GfxUnivariateShading(),80,2,80,2,0,0,0,0
+ld-linux-x86-64.so.2,_dl_tls_static_surplus_init,40,1,40,1,40,1,40,1
+libpoppler.so.134.0.0,"std::_Rb_tree<int, int, std::_Identity<int>, std::less<int>, std::allocator<int> >::_M_erase(std::_Rb_tree_node<int>*) [clone .isra.0]",80,4,80,4,0,0,0,0
+libc.so.6,(below main),40,2,40,2,40,2,40,2
+ld-linux-x86-64.so.2,_dl_find_object_init,40,1,40,1,40,1,40,1
+libpoppler.so.134.0.0,"std::_Hashtable<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, UnicodeMap>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, UnicodeMap> >, std::__detail::_Select1st, std::equal_to<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::hash<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, false, true> >::_M_rehash_aux(unsigned long, std::integral_constant<bool, true>) [clone .isra.0]",39,1,39,1,39,1,39,1
+libc.so.6,__lll_elision_init,39,1,39,1,39,1,39,1
+libpoppler.so.134.0.0,"GfxUnivariateShading::GfxUnivariateShading(int, double, double, std::vector<std::unique_ptr<Function, std::default_delete<Function> >, std::allocator<std::unique_ptr<Function, std::default_delete<Function> > > >&&, bool, bool)",78,2,78,2,0,0,0,0
+libpoppler.so.134.0.0,Form::~Form(),38,1,38,1,38,1,38,1
+libc.so.6,stpncpy,38,2,38,2,38,2,38,2
+ld-linux-x86-64.so.2,_dl_sysdep_start,37,1,37,1,37,1,37,1
+liblcms2.so.2.0.14,cmsOpenProfileFromMem,100,20,45,9,0,0,0,0
+ld-linux-x86-64.so.2,__tls_get_addr,36,3,36,3,36,3,36,3
+libpoppler.so.134.0.0,StitchingFunction::getType() const,75,25,69,23,0,0,0,0
+libc.so.6,munmap,36,6,36,6,36,6,36,6
+libc.so.6,pthread_rwlock_rdlock@@GLIBC_2.34,36,1,36,1,36,1,36,1
+libc.so.6,strverscmp,36,1,36,1,36,1,36,1
+libc.so.6,_IO_file_setbuf@@GLIBC_2.2.5,36,2,36,2,36,2,36,2
+libkrb5support.so.0.1,[unresolved],35,4,35,4,35,4,35,4
+ld-linux-x86-64.so.2,_dl_debug_initialize,34,1,34,1,34,1,34,1
+libgmp.so.10.5.0,__gmp_get_memory_functions,34,2,34,2,34,2,34,2
+libnettle.so.8.8,_nettle_cpuid,33,3,33,3,33,3,33,3
+ld-linux-x86-64.so.2,_dl_audit_activity_nsid,33,3,33,3,33,3,33,3
+libpoppler.so.134.0.0,std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release(),126,9,0,0,0,0,0,0
+libpoppler.so.134.0.0,"GfxUnivariateShading::init(GfxResources*, Dict*, OutputDev*, GfxState*)",62,2,62,2,0,0,0,0
+libpoppler.so.134.0.0,GfxSeparationColorSpace::copy() const,62,1,62,1,0,0,0,0
+libidn2.so.0.4.0,[unresolved],30,3,30,3,30,3,30,3
+libnss3.so,[unresolved],30,3,30,3,30,3,30,3
+libexpat.so.1.9.1,[unresolved],30,3,30,3,30,3,30,3
+libgmp.so.10.5.0,[unresolved],30,3,30,3,30,3,30,3
+libpng16.so.16.43.0,[unresolved],30,3,30,3,30,3,30,3
+libbrotlidec.so.1.1.0,[unresolved],30,3,30,3,30,3,30,3
+pdftotext-batch,[unresolved],30,3,30,3,30,3,30,3
+libsmime3.so,[unresolved],30,3,30,3,30,3,30,3
+libcom_err.so.2.1,[unresolved],30,3,30,3,30,3,30,3
+libnghttp2.so.14.26.0,[unresolved],30,3,30,3,30,3,30,3
+libsasl2.so.2.0.25,[unresolved],30,3,30,3,30,3,30,3
+libopenjp2.so.2.5.0,[unresolved],30,3,30,3,30,3,30,3
+libhogweed.so.6.8,[unresolved],30,3,30,3,30,3,30,3
+liblcms2.so.2.0.14,cmsBuildGamma,30,3,30,3,30,3,30,3
+libjbig.so.0,[unresolved],30,3,30,3,30,3,30,3
+libplc4.so,[unresolved],30,3,30,3,30,3,30,3
+libplds4.so,[unresolved],30,3,30,3,30,3,30,3
+librtmp.so.1,[unresolved],30,3,30,3,30,3,30,3
+libfreetype.so.6.20.1,[unresolved],30,3,30,3,30,3,30,3
+libpsl.so.5.3.4,[unresolved],30,3,30,3,30,3,30,3
+libbz2.so.1.0.4,[unresolved],30,3,30,3,30,3,30,3
+libunistring.so.5.0.0,[unresolved],30,3,30,3,30,3,30,3
+libffi.so.8.1.4,[unresolved],30,3,30,3,30,3,30,3
+libcurl-gnutls.so.4.8.0,[unresolved],30,3,30,3,30,3,30,3
+libnssutil3.so,[unresolved],30,3,30,3,30,3,30,3
+libsharpyuv.so.0.0.1,[unresolved],30,3,30,3,30,3,30,3
+libpoppler.so.134.0.0,AttributeDefaults::~AttributeDefaults(),30,1,30,1,30,1,30,1
+libm.so.6,[unresolved],30,3,30,3,30,3,30,3
+libLerc.so.4,[unresolved],30,3,30,3,30,3,30,3
+libresolv.so.2,[unresolved],30,3,30,3,30,3,30,3
+libpoppler.so.134.0.0,"std::_Hashtable<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >, std::__detail::_Select1st, std::equal_to<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::hash<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, false, true> >::find(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",57,1,57,1,0,0,0,0
+libpoppler.so.134.0.0,ASCII85Stream::reset(),56,4,56,4,0,0,0,0
+libc.so.6,__x86_cacheinfo,28,1,28,1,28,1,28,1
+libdeflate.so.0,libdeflate_alloc_decompressor_ex,28,1,28,1,28,1,28,1
+libcrypto.so.3,BN_set_word,28,1,28,1,28,1,28,1
+libc.so.6,ftello,28,1,28,1,28,1,28,1
+libm.so.6,sin,27,3,27,3,27,3,27,3
+libc.so.6,__pthread_tunables_init,27,1,27,1,27,1,27,1
+libc.so.6,_setjmp,48,16,48,16,6,2,6,2
+libm.so.6,cos,27,3,27,3,27,3,27,3
+libc.so.6,__init_misc,26,1,26,1,26,1,26,1
+libstdc++.so.6.0.33,std::ios_base::Init::~Init(),26,1,26,1,26,1,26,1
+ld-linux-x86-64.so.2,_dl_catch_error,26,1,26,1,26,1,26,1
+libc.so.6,tcgetattr,25,1,25,1,25,1,25,1
+libc.so.6,wcscmp,25,1,25,1,25,1,25,1
+libc.so.6,memrchr,25,1,25,1,25,1,25,1
+liblcms2.so.2.0.14,cmsSetLogErrorHandlerTHR,25,1,25,1,25,1,25,1
+ld-linux-x86-64.so.2,_dl_call_libc_early_init,25,1,25,1,25,1,25,1
+libjpeg.so.8.2.2,jpeg_destroy_decompress,45,15,45,15,3,1,3,1
+libstdc++.so.6.0.33,"std::__timepunct<char>::__timepunct(std::__timepunct_cache<char>*, unsigned long)",24,1,24,1,24,1,24,1
+libjpeg.so.8.2.2,jpeg_mem_init,45,15,45,15,3,1,3,1
+libm.so.6,sincos,24,3,24,3,24,3,24,3
+libstdc++.so.6.0.33,"std::__timepunct<wchar_t>::__timepunct(std::__timepunct_cache<wchar_t>*, unsigned long)",24,1,24,1,24,1,24,1
+libc.so.6,wmemcmp,24,1,24,1,24,1,24,1
+libc.so.6,rawmemchr,23,1,23,1,23,1,23,1
+ld-linux-x86-64.so.2,[unresolved],23,0,23,0,23,0,23,0
+libc.so.6,strtod,45,9,45,9,0,0,0,0
+libc.so.6,_IO_file_stat,24,8,24,8,21,7,21,7
+libc.so.6,_init_first,22,1,22,1,22,1,22,1
+libpoppler.so.134.0.0,GlobalParams::setErrQuiet(bool),22,1,22,1,22,1,22,1
+libc.so.6,__mempcpy_chk,22,1,22,1,22,1,22,1
+ld-linux-x86-64.so.2,_dl_receive_error,22,1,22,1,22,1,22,1
+libpoppler.so.134.0.0,Gfx::getPos(),44,2,44,2,0,0,0,0
+libc.so.6,__strrchr_avx2,22,1,22,1,22,1,22,1
+libstdc++.so.6.0.33,std::messages<wchar_t>::messages(unsigned long),21,1,21,1,21,1,21,1
+libc.so.6,isxdigit,42,6,42,6,0,0,0,0
+libc.so.6,strcasecmp_l,21,1,21,1,21,1,21,1
+libpoppler.so.134.0.0,GfxCalGrayColorSpace::getDefaultColor(GfxColor*) const,42,14,42,14,0,0,0,0
+libstdc++.so.6.0.33,__cxa_guard_acquire,21,1,21,1,21,1,21,1
+libstdc++.so.6.0.33,std::ctype<wchar_t>::ctype(unsigned long),21,1,21,1,21,1,21,1
+libstdc++.so.6.0.33,std::messages<char>::messages(unsigned long),21,1,21,1,21,1,21,1
+libgnutls.so.30.37.1,_gnutls_supplemental_deinit,21,1,21,1,21,1,21,1
+libc.so.6,strncasecmp_l,21,1,21,1,21,1,21,1
+libstdc++.so.6.0.33,std::__cxx11::messages<char>::messages(unsigned long),21,1,21,1,21,1,21,1
+libstdc++.so.6.0.33,std::locale::facet::_S_get_c_name(),21,7,21,7,21,7,21,7
+libstdc++.so.6.0.33,std::__cxx11::messages<wchar_t>::messages(unsigned long),21,1,21,1,21,1,21,1
+libpoppler.so.134.0.0,"std::_Hashtable<Ref, std::pair<Ref const, std::unique_ptr<OptionalContentGroup, std::default_delete<OptionalContentGroup> > >, std::allocator<std::pair<Ref const, std::unique_ptr<OptionalContentGroup, std::default_delete<OptionalContentGroup> > > >, std::__detail::_Select1st, std::equal_to<Ref>, std::hash<Ref>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<false, false, true> >::clear()",40,1,40,1,0,0,0,0
+libc.so.6,wmemset,20,2,20,2,20,2,20,2
+libc.so.6,wcsnlen,19,1,19,1,19,1,19,1
+ld-linux-x86-64.so.2,map_doit,19,1,19,1,19,1,19,1
+libc.so.6,wcslen,19,1,19,1,19,1,19,1
+libstdc++.so.6.0.33,"std::codecvt<wchar_t, char, __mbstate_t>::codecvt(unsigned long)",19,1,19,1,19,1,19,1
+libstdc++.so.6.0.33,"std::codecvt<char, char, __mbstate_t>::codecvt(unsigned long)",19,1,19,1,19,1,19,1
+libpoppler.so.134.0.0,"Gfx::opSetFlat(Object*, int)",38,2,38,2,0,0,0,0
+libc.so.6,wcpncpy,18,1,18,1,18,1,18,1
+libc.so.6,wcsncpy,18,1,18,1,18,1,18,1
+libc.so.6,pthread_key_create@@GLIBC_2.34,18,1,18,1,18,1,18,1
+libm.so.6,log2@@GLIBC_2.29,18,2,18,2,18,2,18,2
+libc.so.6,__errno_location,36,9,36,9,0,0,0,0
+libc.so.6,wcscat,18,1,18,1,18,1,18,1
+libstdc++.so.6.0.33,"std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::~basic_string()",18,3,18,3,18,3,18,3
+libstdc++.so.6.0.33,std::uncaught_exception(),18,2,18,2,18,2,18,2
+libbrotlicommon.so.1.1.0,[unresolved],17,2,17,2,17,2,17,2
+libwebp.so.7.1.8,[unresolved],17,2,17,2,17,2,17,2
+libc.so.6,__ctype_init,17,1,17,1,17,1,17,1
+libzstd.so.1.5.5,[unresolved],17,2,17,2,17,2,17,2
+ld-linux-x86-64.so.2,_dl_audit_activity_map,17,1,17,1,17,1,17,1
+libc.so.6,isatty,17,1,17,1,17,1,17,1
+ld-linux-x86-64.so.2,__tls_pre_init_tp,17,1,17,1,17,1,17,1
+libtasn1.so.6.6.3,asn1_check_version,17,1,17,1,17,1,17,1
+libc.so.6,_IO_file_close,18,6,18,6,15,5,15,5
+libc.so.6,_IO_free_backup_area,16,1,16,1,16,1,16,1
+libjpeg.so.8.2.2,jpeg_mem_term,30,15,30,15,2,1,2,1
+libstdc++.so.6.0.33,__cxa_get_globals,16,2,16,2,16,2,16,2
+pdftotext-batch,"std::unique_ptr<(anonymous namespace)::FlateBuffers, std::default_delete<(anonymous namespace)::FlateBuffers> >::~unique_ptr()",16,1,16,1,16,1,16,1
+libc.so.6,wcscpy,16,1,16,1,16,1,16,1
+libc.so.6,bindtextdomain,16,1,16,1,16,1,16,1
+libc.so.6,pthread_key_delete@@GLIBC_2.34,16,1,16,1,16,1,16,1
+ld-linux-x86-64.so.2,__minimal_free,15,3,15,3,15,3,15,3
+libpoppler.so.134.0.0,"std::unique_ptr<GlobalParams, std::default_delete<GlobalParams> >::~unique_ptr()",15,1,15,1,15,1,15,1
+libstdc++.so.6.0.33,std::_Rb_tree_decrement(std::_Rb_tree_node_base*),30,2,30,2,0,0,0,0
+libstdc++.so.6.0.33,"__gnu_cxx::stdio_sync_filebuf<wchar_t, std::char_traits<wchar_t> >::sync()",15,5,15,5,15,5,15,5
+ld-linux-x86-64.so.2,version_check_doit,15,1,15,1,15,1,15,1
+libpoppler.so.134.0.0,ExponentialFunction::~ExponentialFunction(),28,2,28,2,0,0,0,0
+ld-linux-x86-64.so.2,_dl_sort_maps_init,14,1,14,1,14,1,14,1
+libstdc++.so.6.0.33,"std::locale::facet::_S_create_c_locale(__locale_struct*&, char const*, __locale_struct*)",14,1,14,1,14,1,14,1
+ld-linux-x86-64.so.2,__pread64_nocancel,14,2,14,2,14,2,14,2
+ld-linux-x86-64.so.2,_dl_unload_cache,13,1,13,1,13,1,13,1
+ld-linux-x86-64.so.2,_dl_hwcaps_split,13,1,13,1,13,1,13,1
+libpoppler.so.134.0.0,__do_global_dtors_aux,13,1,13,1,13,1,13,1
+libc.so.6,__call_tls_dtors,13,1,13,1,13,1,13,1
+libpoppler.so.134.0.0,Object::getName() const [clone .isra.0],25,5,25,5,0,0,0,0
+libstdc++.so.6.0.33,"std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::append(char const*, unsigned long)",24,4,24,4,0,0,0,0
+libpoppler.so.134.0.0,BaseStream::getDictObject(),24,8,24,8,0,0,0,0
+libc.so.6,check_stdfiles_vtables,12,1,12,1,12,1,12,1
+libpoppler.so.134.0.0,frame_dummy,12,1,12,1,12,1,12,1
+libstdc++.so.6.0.33,std::error_category::error_category(),10,2,10,2,10,2,10,2
+ld-linux-x86-64.so.2,__rtld_malloc_init_stubs,10,1,10,1,10,1,10,1
+libc.so.6,getrlimit,10,1,10,1,10,1,10,1
+liblcms2.so.2.0.14,_cmsStageAllocIdentityCurves,10,1,10,1,10,1,10,1
+ld-linux-x86-64.so.2,access,9,1,9,1,9,1,9,1
+libm.so.6,__log1p,9,1,9,1,9,1,9,1
+libm.so.6,cosf,9,1,9,1,9,1,9,1
+libm.so.6,__exp_finite@GLIBC_2.15,9,1,9,1,9,1,9,1
+libm.so.6,__atan2_finite@GLIBC_2.15,9,1,9,1,9,1,9,1
+libm.so.6,sinf,9,1,9,1,9,1,9,1
+libm.so.6,__log_finite@GLIBC_2.15,9,1,9,1,9,1,9,1
+libm.so.6,sincosf,9,1,9,1,9,1,9,1
+libm.so.6,powf@@GLIBC_2.27,9,1,9,1,9,1,9,1
+libm.so.6,exp2f@@GLIBC_2.27,9,1,9,1,9,1,9,1
+libm.so.6,expf@@GLIBC_2.27,9,1,9,1,9,1,9,1
+libm.so.6,expm1,9,1,9,1,9,1,9,1
+libm.so.6,log2f@@GLIBC_2.27,9,1,9,1,9,1,9,1
+libm.so.6,logf@@GLIBC_2.27,9,1,9,1,9,1,9,1
+libpoppler.so.134.0.0,GfxShading::~GfxShading(),18,2,18,2,0,0,0,0
+libm.so.6,atan,9,1,9,1,9,1,9,1
+libpoppler.so.134.0.0,BaseStream::getBaseStream(),12,4,12,4,6,2,6,2
+libpoppler.so.134.0.0,OptionalContentGroup::~OptionalContentGroup(),17,1,17,1,0,0,0,0
+libm.so.6,__asin_finite@GLIBC_2.15,8,1,8,1,8,1,8,1
+libpoppler.so.134.0.0,Function::~Function(),16,8,16,8,0,0,0,0
+libm.so.6,__acos_finite@GLIBC_2.15,8,1,8,1,8,1,8,1
+libm.so.6,__pow_finite@GLIBC_2.15,8,1,8,1,8,1,8,1
+libc.so.6,getrandom,8,1,8,1,8,1,8,1
+libm.so.6,floor,7,1,7,1,7,1,7,1
+libpoppler.so.134.0.0,GfxShading::GfxShading(int),14,2,14,2,0,0,0,0
+libpoppler.so.134.0.0,"Gfx::opEndIgnoreUndef(Object*, int)",14,2,14,2,0,0,0,0
+libstdc++.so.6.0.33,"std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_dispose()",7,1,7,1,7,1,7,1
+libc.so.6,_pthread_cleanup_push@@GLIBC_2.34,7,1,7,1,7,1,7,1
+libstdc++.so.6.0.33,"std::basic_ios<char, std::char_traits<char> >::clear(std::_Ios_Iostate)",7,1,7,1,7,1,7,1
+libc.so.6,exit,7,1,7,1,7,1,7,1
+libc.so.6,fileno,7,1,7,1,7,1,7,1
+libpoppler.so.134.0.0,"std::_Sp_counted_deleter<void*, void (*)(void*), std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_destroy()",27,9,0,0,0,0,0,0
+libm.so.6,fma,6,1,6,1,6,1,6,1
+libpoppler.so.134.0.0,"void std::__introsort_loop<double*, long, __gnu_cxx::__ops::_Iter_less_iter>(double*, double*, long, __gnu_cxx::__ops::_Iter_less_iter) [clone .isra.0]",12,2,12,2,0,0,0,0
+ld-linux-x86-64.so.2,__x86_cpu_features,6,1,6,1,6,1,6,1
+ld-linux-x86-64.so.2,_dl_count_modids,6,1,6,1,6,1,6,1
+libstdc++.so.6.0.33,__cxa_guard_release,6,1,6,1,6,1,6,1
+libgnutls.so.30.37.1,_gnutls_global_init_skip,6,2,6,2,6,2,6,2
+libpoppler.so.134.0.0,SampledFunction::isOk() const,12,4,12,4,0,0,0,0
+libc.so.6,_IO_file_seek,6,2,6,2,6,2,6,2
+libc.so.6,_pthread_cleanup_pop@@GLIBC_2.34,6,1,6,1,6,1,6,1
+libpoppler.so.134.0.0,deregister_tm_clones,5,1,5,1,5,1,5,1
+ld-linux-x86-64.so.2,_dl_x86_init_cpu_features,5,1,5,1,5,1,5,1
+libpoppler.so.134.0.0,Form::postWidgetsLoad(),5,1,5,1,5,1,5,1
+ld-linux-x86-64.so.2,_dl_audit_preinit,5,1,5,1,5,1,5,1
+libpoppler.so.134.0.0,std::function<char* (char const*)>::~function(),5,1,5,1,5,1,5,1
+libc.so.6,_Exit,4,1,4,1,4,1,4,1
+liblcms2.so.2.0.14,cmsSetLogErrorHandler,4,1,4,1,4,1,4,1
+libstdc++.so.6.0.33,std::error_category::~error_category(),4,2,4,2,4,2,4,2
+ld-linux-x86-64.so.2,_dl_debug_state,4,2,4,2,4,2,4,2
+ld-linux-x86-64.so.2,_dl_cet_setup_features,4,1,4,1,4,1,4,1
+liblber.so.2.0.200,ber_memfree_x,4,1,4,1,4,1,4,1
+libdeflate.so.0,libdeflate_free_decompressor,4,1,4,1,4,1,4,1
+libstdc++.so.6.0.33,std::locale::locale(std::locale::_Impl*),3,1,3,1,3,1,3,1
+libpoppler.so.134.0.0,GlobalParams::getErrQuiet(),6,2,6,2,0,0,0,0
+libpoppler.so.134.0.0,StitchingFunction::isOk() const,6,2,6,2,0,0,0,0
+libcrypto.so.3,OpenSSL_version_num,3,1,3,1,3,1,3,1
+liblcms2.so.2.0.14,cmsCreateXYZProfile,3,1,3,1,3,1,3,1
+libdeflate.so.0,libdeflate_alloc_decompressor,3,1,3,1,3,1,3,1
+libpoppler.so.134.0.0,"std::_Sp_counted_ptr<CMap*, (__gnu_cxx::_Lock_policy)2>::_M_destroy()",6,2,6,2,0,0,0,0
+libpoppler.so.134.0.0,GfxDeviceGrayColorSpace::getNComps() const,6,2,6,2,0,0,0,0
+libssh.so.4.9.6,ssh_threads_get_default,3,1,3,1,3,1,3,1
+libstdc++.so.6.0.33,std::future_category(),3,1,3,1,3,1,3,1
+libpoppler.so.134.0.0,"Gfx::opBeginIgnoreUndef(Object*, int)",6,2,6,2,0,0,0,0
+libpoppler.so.134.0.0,OutputDev::useShadedFills(int),6,2,6,2,0,0,0,0
+libpoppler.so.134.0.0,(anonymous namespace)::DummyXRefEntry::~DummyXRefEntry() [clone .lto_priv.0],3,1,3,1,3,1,3,1
+liblcms2.so.2.0.14,cmsCreate_sRGBProfile,3,1,3,1,3,1,3,1
+ld-linux-x86-64.so.2,_dl_sysdep_start_cleanup,2,1,2,1,2,1,2,1
+libpoppler.so.134.0.0,Object::~Object(),2,1,2,1,2,1,2,1
+libpoppler.so.134.0.0,ExponentialFunction::isOk() const,3,1,3,1,0,0,0,0
+libpoppler.so.134.0.0,GfxSeparationColorSpace::getDefaultColor(GfxColor*) const,3,1,3,1,0,0,0,0
+libpoppler.so.134.0.0,OptionalContentGroup::setRef(Ref),3,1,3,1,0,0,0,0

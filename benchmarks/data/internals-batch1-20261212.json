@@ -1,0 +1,147 @@
+{
+  "files": 97,
+  "bytes": 119839954,
+  "matched_per_run": 97,
+  "paths": 8,
+  "order": [
+    [
+      "release",
+      "candidate",
+      "deflate127",
+      "rebuilt",
+      "tuned"
+    ],
+    [
+      "tuned",
+      "rebuilt",
+      "deflate127",
+      "candidate",
+      "release"
+    ],
+    [
+      "candidate",
+      "deflate127",
+      "rebuilt",
+      "tuned",
+      "release"
+    ],
+    [
+      "release",
+      "tuned",
+      "rebuilt",
+      "deflate127",
+      "candidate"
+    ],
+    [
+      "deflate127",
+      "rebuilt",
+      "tuned",
+      "release",
+      "candidate"
+    ],
+    [
+      "candidate",
+      "release",
+      "tuned",
+      "rebuilt",
+      "deflate127"
+    ],
+    [
+      "rebuilt",
+      "tuned",
+      "release",
+      "candidate",
+      "deflate127"
+    ],
+    [
+      "deflate127",
+      "candidate",
+      "release",
+      "tuned",
+      "rebuilt"
+    ],
+    [
+      "tuned",
+      "release",
+      "candidate",
+      "deflate127",
+      "rebuilt"
+    ],
+    [
+      "rebuilt",
+      "deflate127",
+      "candidate",
+      "release",
+      "tuned"
+    ]
+  ],
+  "elapsed_ns": {
+    "release": [
+      1077995944,
+      1165233027,
+      863315105,
+      839863734,
+      944284737,
+      1668098043,
+      1064333359,
+      1289594313,
+      855078395,
+      884753803
+    ],
+    "candidate": [
+      1524027699,
+      933411169,
+      735783422,
+      765043321,
+      910407046,
+      732152409,
+      756119615,
+      882481217,
+      916559977,
+      1022535981
+    ],
+    "deflate127": [
+      1371063580,
+      755255472,
+      730272984,
+      733759969,
+      932748545,
+      1577217153,
+      730576838,
+      985532964,
+      1013960335,
+      733412396
+    ],
+    "rebuilt": [
+      746780837,
+      732389700,
+      861345275,
+      797423778,
+      746217216,
+      809432531,
+      933783598,
+      758295641,
+      807990909,
+      748496498
+    ],
+    "tuned": [
+      710199519,
+      674407854,
+      828991743,
+      861791826,
+      688465791,
+      728739545,
+      847667501,
+      701387056,
+      690307702,
+      660399841
+    ]
+  },
+  "median_ns": {
+    "release": 1004309048.0,
+    "candidate": 896444131.5,
+    "deflate127": 844002008.5,
+    "rebuilt": 777859709.5,
+    "tuned": 705793287.5
+  }
+}

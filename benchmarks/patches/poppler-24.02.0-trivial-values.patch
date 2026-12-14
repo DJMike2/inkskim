@@ -1,0 +1,57 @@
+--- a/poppler/Object.h
++++ b/poppler/Object.h
+@@ -191,7 +191,7 @@
+ {
+ public:
+     Object() : type(objNone) { }
+-    ~Object() { free(); }
++    ~Object() { releaseContents(); }
+ 
+     explicit Object(bool boolnA)
+     {
+@@ -274,7 +274,7 @@
+ 
+     Object &operator=(Object &&other) noexcept
+     {
+-        free();
++        releaseContents();
+ 
+         std::memcpy(reinterpret_cast<void *>(this), &other, sizeof(Object));
+         other.type = objDead;
+@@ -288,7 +288,7 @@
+     // Set object to null.
+     void setToNull()
+     {
+-        free();
++        releaseContents();
+         type = objNull;
+     }
+ 
+@@ -542,6 +542,27 @@
+     bool getBoolWithDefaultValue(bool defaultValue) const { return (type == objBool) ? booln : defaultValue; }
+ 
+ private:
++    // The destructor and both overwrite sites discard the old type.
++    // Only values with owned storage or references have cleanup to do.
++    void releaseContents()
++    {
++        switch (type) {
++        case objBool:
++        case objInt:
++        case objReal:
++        case objNull:
++        case objRef:
++        case objError:
++        case objEOF:
++        case objNone:
++        case objInt64:
++        case objDead:
++            return;
++        default:
++            free();
++        }
++    }
++
+     // Free object contents.
+     void free();
+ 

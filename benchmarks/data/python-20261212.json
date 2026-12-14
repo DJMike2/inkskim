@@ -1,0 +1,41 @@
+{
+  "module_version": "0.1.0",
+  "python": "3.12.3",
+  "os": "Linux",
+  "architecture": "x86_64",
+  "pdftotext": "pdftotext version 24.02.0",
+  "files": 97,
+  "matched": 97,
+  "fallback": false,
+  "rounds": 4,
+  "order": [
+    "pdftotext",
+    "inkskim",
+    "inkskim",
+    "pdftotext",
+    "pdftotext",
+    "inkskim",
+    "inkskim",
+    "pdftotext"
+  ],
+  "elapsed_seconds": {
+    "pdftotext": [
+      5.337144273000376,
+      5.897238167000978,
+      5.1837867539998115,
+      5.921284107998872
+    ],
+    "inkskim": [
+      0.8712090629996965,
+      1.1669682760002615,
+      1.343905428000653,
+      1.0655040250003367
+    ]
+  },
+  "median_seconds": {
+    "pdftotext": 5.617191220000677,
+    "inkskim": 1.1162361505002991
+  },
+  "reduction_percent": 80.12821520966195,
+  "speedup": 5.032260617507363
+}

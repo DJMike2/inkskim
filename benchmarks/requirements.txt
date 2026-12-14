@@ -1,0 +1,24 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Optional comparison environment, CPython 3.12 on Ubuntu 24.04 x86-64.
+cffi==2.1.1
+charset-normalizer==3.5.3
+cryptography==51.0.1
+flatbuffers==26.12.11
+networkx==3.7
+numpy==2.5.5
+onnxruntime==1.32.0
+packaging==26.4
+pdf_oxide==0.3.78
+pdfminer.six==20260107
+pdfplumber==0.11.11
+pillow==13.0.0
+protobuf==7.37.0
+psutil==7.2.2
+pycparser==3.12
+pymupdf==2.2
+pymupdf4llm==2.2
+pymupdf_layout==2.2
+pypdf==7.3.1
+pypdfium2==5.15.2
+PyYAML==6.0.4
+tabulate==0.10.0

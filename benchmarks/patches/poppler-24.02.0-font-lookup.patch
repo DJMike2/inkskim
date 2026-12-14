@@ -1,0 +1,122 @@
+--- a/poppler/GfxFont.h
++++ b/poppler/GfxFont.h
+@@ -454,14 +454,22 @@
+     std::shared_ptr<GfxFont> lookup(const char *tag) const;
+ 
+     // Iterative access.
+-    int getNumFonts() const { return fonts.size(); }
+-    const std::shared_ptr<GfxFont> &getFont(int i) const { return fonts[i]; }
++    int getNumFonts() const { return entries.size(); }
++    const std::shared_ptr<GfxFont> &getFont(int i) const;
+ 
+ private:
+-    int hashFontObject(Object *obj);
+-    void hashFontObject1(const Object *obj, FNVHash *h);
++    static int hashFontObject(Object *obj);
++    static void hashFontObject1(const Object *obj, FNVHash *h);
+ 
+-    std::vector<std::shared_ptr<GfxFont>> fonts;
++    struct Entry {
++        std::string tag;
++        Object resource;
++        mutable std::shared_ptr<GfxFont> font;
++        mutable bool attempted = false;
++    };
++    XRef *xref;
++    Ref dictionary;
++    std::vector<Entry> entries;
+ };
+ 
+ #endif
+--- a/poppler/GfxFont.cc
++++ b/poppler/GfxFont.cc
+@@ -2358,48 +2358,54 @@
+ // GfxFontDict
+ //------------------------------------------------------------------------
+ 
+-GfxFontDict::GfxFontDict(XRef *xref, Ref *fontDictRef, Dict *fontDict)
++GfxFontDict::GfxFontDict(XRef *xrefA, Ref *fontDictRef, Dict *fontDict)
++    : xref(xrefA), dictionary(fontDictRef ? *fontDictRef : Ref::INVALID())
+ {
+-    Ref r;
++    // The resource dictionary may be temporary. Keep its unresolved values
++    // and original order, including the indices used to identify direct fonts.
++    entries.reserve(fontDict->getLength());
++    for (int i = 0; i < fontDict->getLength(); ++i) {
++        entries.push_back({ fontDict->getKey(i), fontDict->getValNF(i).copy(), nullptr, false });
++    }
++}
+ 
+-    fonts.resize(fontDict->getLength());
+-    for (std::size_t i = 0; i < fonts.size(); ++i) {
+-        const Object &obj1 = fontDict->getValNF(i);
+-        Object obj2 = obj1.fetch(xref);
+-        if (obj2.isDict()) {
+-            if (obj1.isRef()) {
+-                r = obj1.getRef();
+-            } else if (fontDictRef) {
+-                // legal generation numbers are five digits, so we use a
+-                // 6-digit number here
+-                r.gen = 100000 + fontDictRef->num;
+-                r.num = i;
+-            } else {
+-                // no indirect reference for this font, or for the containing
+-                // font dict, so hash the font and use that
+-                r.gen = 100000;
+-                r.num = hashFontObject(&obj2);
+-            }
+-            fonts[i] = GfxFont::makeFont(xref, fontDict->getKey(i), r, obj2.getDict());
+-            if (fonts[i] && !fonts[i]->isOk()) {
+-                // XXX: it may be meaningful to distinguish between
+-                // NULL and !isOk() so that when we do lookups
+-                // we can tell the difference between a missing font
+-                // and a font that is just !isOk()
+-                fonts[i].reset();
+-            }
+-        } else {
+-            error(errSyntaxError, -1, "font resource is not a dictionary");
+-            fonts[i] = nullptr;
+-        }
++const std::shared_ptr<GfxFont> &GfxFontDict::getFont(int i) const
++{
++    const auto &slot = entries[i];
++    if (slot.attempted) {
++        return slot.font;
++    }
++    slot.attempted = true;
++    Object value = slot.resource.fetch(xref);
++    if (!value.isDict()) {
++        error(errSyntaxError, -1, "font resource is not a dictionary");
++        return slot.font;
++    }
++    Ref r;
++    if (slot.resource.isRef()) {
++        r = slot.resource.getRef();
++    } else if (dictionary != Ref::INVALID()) {
++        r.gen = 100000 + dictionary.num;
++        r.num = i;
++    } else {
++        r.gen = 100000;
++        r.num = hashFontObject(&value);
++    }
++    slot.font = GfxFont::makeFont(xref, slot.tag.c_str(), r, value.getDict());
++    if (slot.font && !slot.font->isOk()) {
++        slot.font.reset();
+     }
++    return slot.font;
+ }
+ 
+ std::shared_ptr<GfxFont> GfxFontDict::lookup(const char *tag) const
+ {
+-    for (const auto &font : fonts) {
+-        if (font && font->matches(tag)) {
+-            return font;
++    for (int i = 0; i < getNumFonts(); ++i) {
++        if (entries[i].tag == tag) {
++            const auto &font = getFont(i);
++            if (font) {
++                return font;
++            }
+         }
+     }
+     return nullptr;

@@ -1,0 +1,40 @@
+[build-system]
+requires = ["scikit-build-core>=0.11,<1"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "inkskim"
+version = "0.1.0"
+description = "Fast first-three-page PDF text previews with reusable Poppler workers"
+requires-python = ">=3.10"
+readme = "README.md"
+license = "(GPL-2.0-only OR GPL-3.0-only) AND MIT"
+license-files = [
+  "LICENSE", "NOTICE.md", "licenses/*.txt", "native/deflate/COPYING",
+  "native/poppler/COPYING", "native/poppler/COPYING3",
+  "native/poppler/AUTHORS", "native/poppler/README-XPDF",
+]
+keywords = ["pdf", "text-extraction", "poppler", "preview", "batch"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: C++",
+  "Programming Language :: Python :: 3",
+  "Topic :: Text Processing :: General",
+]
+
+[project.urls]
+Repository = "https://github.com/DJMike2/inkskim"
+Documentation = "https://github.com/DJMike2/inkskim/blob/main/docs/api.md"
+Issues = "https://github.com/DJMike2/inkskim/issues"
+Changelog = "https://github.com/DJMike2/inkskim/blob/main/CHANGELOG.md"
+
+[project.scripts]
+inkskim = "inkskim.__main__:main"
+inkskim-batch = "inkskim.__main__:batch"
+
+[tool.scikit-build]
+cmake.version = ">=3.21"
+wheel.packages = ["src/inkskim"]
+wheel.py-api = "py3"
+sdist.exclude = [".local", ".deps", ".venv*", "build", "dist", ".git", "**/__pycache__", "*.log"]
