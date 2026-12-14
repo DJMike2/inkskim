@@ -1,5 +1,6 @@
 //========================================================================
 // Modified by InkSkim on 2026-12-12 for single-threaded PDF previews.
+// Modified by InkSkim on 2026-12-13 to bound compile-time command indexing.
 // Object.cc
 //
 // Copyright 1996-2003 Glyph & Cog, LLC
@@ -151,32 +152,27 @@ constexpr size_t constLength(const char *s)
 struct CmdIndex
 {
     static constexpr unsigned bits = 9;
-    unsigned multiplier = 0;
+    // The multiplier was selected for internedCmds. Verify it in one pass
+    // instead of repeating the search on each compiler.
+    static constexpr unsigned multiplier = 0x77b24517u;
     unsigned char slots[1u << bits] = {};
+    bool unique = true;
 
-    constexpr unsigned slot(unsigned key) const { return (key * multiplier) >> (32 - bits); }
+    static constexpr unsigned slot(unsigned key) { return (key * multiplier) >> (32 - bits); }
 
     constexpr CmdIndex()
     {
-        // Search for a multiplier that gives every entry its own slot.
-        for (unsigned m = 0x9E3779B1u;; m += 0x61C88646u) {
-            multiplier = m;
-            for (auto &entry : slots) {
-                entry = 0;
+        for (unsigned i = 0; i < internedCount; ++i) {
+            unsigned char &entry = slots[slot(cmdKey(internedCmds[i], constLength(internedCmds[i])))];
+            if (entry != 0) {
+                unique = false;
             }
-            bool clash = false;
-            for (unsigned i = 0; i < internedCount && !clash; ++i) {
-                unsigned char &entry = slots[slot(cmdKey(internedCmds[i], constLength(internedCmds[i])))];
-                clash = entry != 0;
-                entry = static_cast<unsigned char>(i + 1);
-            }
-            if (!clash) {
-                break;
-            }
+            entry = static_cast<unsigned char>(i + 1);
         }
     }
 };
 constexpr CmdIndex cmdIndex;
+static_assert(cmdIndex.unique, "Choose a collision-free multiplier for internedCmds");
 
 struct CmdLengths
 {

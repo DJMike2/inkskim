@@ -23,7 +23,7 @@ if(INKSKIM_BUNDLED_POPPLER)
         deflate/lib/deflate_decompress.c deflate/lib/zlib_decompress.c
         deflate/lib/adler32.c deflate/lib/utils.c
         deflate/lib/x86/cpu_features.c deflate/lib/arm/cpu_features.c)
-    set_target_properties(inkskim-deflate PROPERTIES C_STANDARD 99 C_VISIBILITY_PRESET hidden)
+    set_target_properties(inkskim-deflate PROPERTIES C_STANDARD 11 C_STANDARD_REQUIRED ON C_VISIBILITY_PRESET hidden)
     target_include_directories(inkskim-deflate PUBLIC deflate)
     if(INKSKIM_PORTABLE)
         list(REMOVE_ITEM POPPLER_SOURCES poppler/poppler/DCTStream.cc poppler/poppler/JPEG2000Stream.cc
