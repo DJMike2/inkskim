@@ -2,7 +2,10 @@
 
 December 12–13, 2026 · Ubuntu 24.04 x86-64 · Intel Core i7-14700HX · GCC 13.3
 
-## Current source check
+The profiles below predate the portable wheels. For installation builds see
+the [wheel measurements](parallel.md#portable-wheel).
+
+## Linux source check before portability
 
 **97/97 byte matches · 8 drawing-only results · 1 diagnostic · 0 fallbacks**
 
@@ -63,7 +66,7 @@ attribute a speed improvement to the cleanup.
 | Positioned reads | 40,386 | 2 | >99.99% |
 
 The system call counts and Callgrind warning were the same as in the
-[current run](#current-source-check).
+[Linux run](#linux-source-check-before-portability).
 
 [Paired samples and build fingerprints](data/audit-20261213.json) ·
 [Callgrind](data/audit-callgrind-20261213.out.gz) ·

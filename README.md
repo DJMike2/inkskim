@@ -12,27 +12,26 @@ print(inkskim.read("paper.pdf"))
 
 ## Install
 
-InkSkim requires Linux and Python 3.10 or newer. The source package builds
-the native worker locally. On Ubuntu 24.04, install the build dependencies
-and the optional `pdftotext` fallback first.
+Use **Python 3.10+** on Windows, macOS or Linux. The wheels include the
+C++ reader and PDF engine. No compiler, separate Poppler installation or
+Python runtime dependencies are needed for native previews.
+
+| Platform | Wheel architectures |
+| --- | --- |
+| Windows | x64, ARM64 |
+| macOS 11+ | Intel, Apple silicon |
+| Linux with glibc 2.28+ | x86-64, ARM64 |
+
+Once the release is on PyPI, install with
 
 ```sh
-sudo apt-get install build-essential cmake python3-venv poppler-utils \
-  libjpeg-dev libopenjp2-7-dev liblcms2-dev libfontconfig-dev libfreetype-dev zlib1g-dev
-python3 -m venv .venv
-. .venv/bin/activate
+python -m pip install inkskim
 ```
 
-From a checkout of this repository, run
-
-```sh
-CMAKE_BUILD_PARALLEL_LEVEL=2 python -m pip install .
-inkskim tests/fixtures/plain.pdf
-```
-
-The default build passed the test suite on Ubuntu 24.04 x86-64 with CPython
-3.10 through 3.14. See the [build guide](https://github.com/DJMike2/inkskim/blob/main/docs/build.md) for alternative
-builds, local headers and shared library requirements.
+For a pre-release build, download the matching wheel from
+[GitHub Actions](https://github.com/DJMike2/inkskim/actions/workflows/wheels.yml),
+unzip the artifact and run `python -m pip install path/to/file.whl`.
+To build from a checkout, see the [build guide](https://github.com/DJMike2/inkskim/blob/main/docs/build.md).
 
 ## Read a folder
 
@@ -62,7 +61,7 @@ A single PDF stays on one worker.
 
 ```sh
 inkskim paper.pdf
-inkskim --workers 4 --json papers/*.pdf
+inkskim --workers 4 --json paper.pdf notes.pdf
 inkskim --no-fallback --timeout 8 paper.pdf
 ```
 
@@ -72,20 +71,22 @@ record per input, including failures. Other languages can use the
 
 ## Performance
 
-All **97 previews** in a private test collection matched the first
-36,000 bytes from `pdftotext -f 1 -l 3 -nopgbrk`. The Python API took
-the following median times over 16 batches per setting.
+The **Linux x64 wheel** matched all **97 PDFs** in a private test
+collection, up to the 36,000-byte cap. The reference was
+`pdftotext -f 1 -l 3 -nopgbrk`. Each row shows the median of 16 batches
+on an Intel Core i7-14700HX running Ubuntu 24.04.
 
 | Workers | 97 PDFs | Sampled peak memory |
 | ---: | ---: | ---: |
-| 1 | 841 ms | 30.8 MiB |
-| 2 | 494 ms | 42.7 MiB |
-| 4 | 309 ms | 51.7 MiB |
-| 8 | 227 ms | 64.6 MiB |
+| 1 | 910 ms | 32.5 MiB |
+| 2 | 516 ms | 40.8 MiB |
+| 4 | 324 ms | 49.1 MiB |
+| 8 | 230 ms | 62.4 MiB |
 
-Eight workers gave **3.7×** the throughput of one on this workload.
-Timings varied between sessions. The [parallel benchmark](https://github.com/DJMike2/inkskim/blob/main/benchmarks/parallel.md)
-includes all samples, CPU costs and instructions for testing your own files.
+Eight workers gave **3.95×** the throughput of one on this collection.
+Other machines, operating systems and PDFs can give different results.
+The [parallel benchmark](https://github.com/DJMike2/inkskim/blob/main/benchmarks/parallel.md)
+includes the previous package, CPU costs and instructions for testing your own files.
 
 [Eight-reader comparison](https://github.com/DJMike2/inkskim/blob/main/benchmarks/competition.md) ·
 [Native profiling](https://github.com/DJMike2/inkskim/blob/main/benchmarks/bundled.md) ·
@@ -98,8 +99,12 @@ includes all samples, CPU costs and instructions for testing your own files.
 - The client can retry rejected PDFs with the system `pdftotext`.
   Set `fallback=False` to require the bundled worker. A preview with
   `has_warnings=True` may be incomplete.
-- Use completed files. A file that shrinks while mapped can terminate
-  the worker. Set `INKSKIM_DISABLE_MMAP=1` to use offset reads.
+- Some East Asian fonts need external character maps. Set
+  `INKSKIM_POPPLER_DATA` to the directory containing Poppler’s `cMap` and
+  `cidToUnicode` folders if these are missing.
+- Use completed files. On Linux and macOS, a file that shrinks while
+  mapped can terminate the worker. Set `INKSKIM_DISABLE_MMAP=1` to use
+  positioned reads. Windows already uses them.
   Concurrent edits can still produce incomplete text.
 - Files open read-only. The worker runs with the caller's permissions
   and has no built-in sandbox.

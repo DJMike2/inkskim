@@ -181,9 +181,10 @@ def verify_competitors(stem, build, reader, expected, rounds):
     print("Reader comparison verified", len(readers), "readers ×", rounds, "rounds")
 
 
-def verify_scaling(stem, worker_sha256):
+def verify_scaling(stem, worker_sha256=None):
     run = json.loads((DATA / f"{stem}-20261213.json").read_text())
-    check(run["worker_sha256"], worker_sha256, "parallel worker")
+    if worker_sha256 is not None:
+        check(run["worker_sha256"], worker_sha256, "parallel worker")
     check((run["files"], run["bytes"], run["matched_per_run"]), (97, 119_839_954, 97), "parallel parity")
     check((run["warnings"], run["drawings_only"]), (1, 8), "parallel diagnostics")
     counts = [1, 2, 4, 8]
@@ -260,12 +261,18 @@ def verify_checkout(current, check_current):
         (97, 97, [1, 4]),
         "package parity",
     )
+    portable = verify_scaling("portable")
+    paired = portable["paired"]
+    check(paired["previous_worker_sha256"], package["worker_sha256"], "previous Linux worker")
+    check(paired["previous_client_sha256"], package["client_sha256"], "previous Linux client")
+    check(paired["matched_per_run"], 97, "portable preview parity")
+    verify_order(paired, ["1-previous", "1-portable", "8-previous", "8-portable"], 2, "portable")
     client_hashes = {
         p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in (ROOT / "src/inkskim").glob("*.py")
     }
     matches = (
-        hashlib.sha256(native_manifest()).hexdigest() == package["manifest_sha256"]
-        and client_hashes == current["client_sha256"]
+        hashlib.sha256(native_manifest()).hexdigest() == portable["manifest_sha256"]
+        and client_hashes == portable["client_sha256"]
     )
     if check_current:
         check(matches, True, "working tree matches latest measured sources")

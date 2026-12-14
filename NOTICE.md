@@ -29,12 +29,16 @@ excluded from this package.
 
 ## Changes to third-party code
 
-- **Poppler** — December 12–13, 2026. The [compiled subset](native/poppler/sources.txt)
+- **Poppler** — December 12–13, 2026. The [source list](native/poppler/sources.txt)
+  is selected by the [build configuration](native/CMakeLists.txt). The engine
   uses single-threaded lifetimes, mapped reads, buffered token parsing,
   lazy object decoding, font reuse and text-only drawing shortcuts.
   It also makes array size checks explicit for annotations and object
-  streams and uses an unsigned table count. Changed files carry individual
-  notices. See the
+  streams and uses an unsigned table count. The portable build selects
+  Poppler’s built-in JPEG and JPEG 2000 decoders, including the original
+  `JPXStream.cc` and `JPXStream.h` from the same source package. It omits
+  color management, form font embedding and zlib output compression.
+  Changed files carry individual notices. See the
   [engine guide](docs/engine.md) and [Ubuntu copyright record](licenses/Poppler-ubuntu.txt).
 - **libdeflate** — December 12–13, 2026. The [decoder](native/deflate/README.md)
   adds incremental DEFLATE decoding. The private header lists only the

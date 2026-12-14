@@ -63,9 +63,12 @@ texts = inkskim.read_many(files, workers=2, fallback=False)
 
 - Use any positive integer. Zero, negatives, booleans and non-integers
   raise `ValueError`. There is no fixed ceiling or CPU-count clamp.
-- One worker uses the sequential path without a thread pool. Larger
-  counts set a maximum. Threads and native processes start on demand.
-  A single document is never split across workers.
+- One worker handles files sequentially. Larger counts set a maximum.
+  Threads and native processes start on demand. A single document is
+  never split across workers.
+- On Windows each process has one Python helper thread for pipe I/O.
+  This lets the caller stop a stalled child when the deadline expires.
+  The number of PDFs processed concurrently still follows `workers`.
 - Each worker owns a native process and its own restart and fallback
   state. A failure in one worker leaves the others available.
 - The timeout applies separately to each file once its worker begins
@@ -120,6 +123,12 @@ with inkskim.Reader(timeout=8, workers=4) as reader:
 page while retaining other text. A warning can also accompany a correct
 preview. Some omissions produce no diagnostic.
 
+Native previews use UTF-8 and LF line endings on every platform.
+For PDFs with external character maps, set `INKSKIM_POPPLER_DATA`
+to a Poppler data directory before starting a worker. It should contain
+`cMap` and `cidToUnicode`. Without the matching maps, some East Asian
+text may be missing or misdecoded.
+
 The client preserves text formatting. The limit covers the first
 `MAX_PAGES` (3) pages together. Text after page three is always omitted.
 
@@ -129,7 +138,8 @@ Applications that need text from scans can use an empty result to trigger OCR.
 
 ## Files that can change
 
-Wait for downloads to finish. By default the bundled worker maps files.
+Wait for downloads to finish. Windows uses positioned reads. On Linux
+and macOS the bundled worker maps regular files by default.
 Shrinking a mapped PDF during extraction can terminate the worker.
 
 ```sh
@@ -156,7 +166,9 @@ a consistent snapshot during edits. Downloads in progress are not detected.
 
 The native and fallback attempts share a time budget after file validation.
 The fallback command comes from PATH and uses
-`pdftotext -f 1 -l 3 -nopgbrk ABSOLUTE_PATH -`. There is no password prompt.
+`pdftotext -f 1 -l 3 -nopgbrk -eol unix ABSOLUTE_PATH -`.
+There is no password prompt. The wheels do not include this optional
+command. If it is missing, an attempted fallback raises `ReaderError`.
 
 For typed errors, call `reader.extract` directly.
 
@@ -194,7 +206,8 @@ Use `inkskim-batch` or the executable returned by `inkskim.native_path()`.
 The raw worker processes one request at a time without retries. The parallel
 setting belongs to the Python client and the `inkskim` CLI.
 
-1. Write an absolute path in filesystem bytes followed by NUL. Flush.
+1. Write an absolute path followed by NUL. Use UTF-8 on Windows and
+   filesystem bytes on Linux and macOS. Flush after each request.
 2. Read a header through LF and consume its complete payload.
 3. Send the next request or close stdin to exit.
 

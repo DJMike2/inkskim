@@ -14,7 +14,7 @@ CPU speed varied, so compare measurements within one series.
 | --- | --- |
 | [Eight PDF readers](competition.md) | Python extraction, text agreement, CPU time and a repeat with the rebuilt package. |
 | [Parallel batch performance](parallel.md) | The same Python client with 1, 2, 4 or 8 independent workers. |
-| [Current bundled worker](bundled.md) | Native startup, path transfer, 97 previews and shutdown. Separate Python measurements cover normal operation and recovery after a worker exit. |
+| [Bundled worker history](bundled.md) | Native startup, path transfer, 97 previews and shutdown. Separate Python measurements cover normal operation and recovery after a worker exit. |
 | [System-library experiments](internals.md) | Native batches with older workers, replacement libraries and a separate lexer experiment. |
 | [0.1.0 through Python](#inkskim-010-through-python) | Python dispatch, worker processes, hashing and cleanup. |
 | [Application history](history.md) | Preparation of all 275 files, including non-PDF inputs and application caching. |
@@ -135,7 +135,11 @@ generated trace files can include absolute executable paths.
 
 The verifier checks recorded arithmetic, traces and historical source
 fingerprints. Add `--check-current` to require the latest measured native
-sources and Python package. The [package check](data/package-20261213.json)
+sources and Python package. The [portable wheel run](data/portable-20261213.json)
+records the hosted Linux x64 wheel, its native executable and Python
+sources. It also compares that wheel with the previous Linux package.
+
+The earlier [package check](data/package-20261213.json)
 covers the GitHub links added to `pyproject.toml` after profiling. Its
 worker and Python files matched the measured build byte for byte.
 Both one and four workers matched the reference on all 97 PDFs.

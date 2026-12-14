@@ -2,7 +2,7 @@
 
 ## 0.1.0
 
-First public source package. The early development builds used the same
+First public package. The early development builds used the same
 version number. The [benchmark reports](benchmarks/README.md) distinguish
 them by source and executable fingerprints.
 
@@ -18,13 +18,22 @@ them by source and executable fingerprints.
 - Expose the native [PDF1 protocol](docs/api.md#pdf1-wire-protocol)
   through `inkskim-batch`.
 
+### Installation
+
+- Build Windows, macOS and manylinux wheels for x64 and ARM64.
+- Read Windows paths as Unicode and keep line endings and byte counts
+  consistent across platforms.
+- Use built-in image decoders by default. The portable worker needs no
+  separate Poppler installation. External character maps can be supplied
+  with `INKSKIM_POPPLER_DATA`.
+
 ### Native engine
 
 - Bundle a reduced Poppler 24.02.0 engine with the libdeflate 1.27 decoder.
   Support a [system Poppler build](docs/build.md) with libdeflate or zlib.
-- Read mapped files, parse packed objects on demand and reuse fonts and
-  image resources within a document. Use `INKSKIM_DISABLE_MMAP=1` for
-  positioned reads.
+- Parse packed objects on demand and reuse fonts and image resources.
+  Windows uses positioned reads. Linux and macOS map files by default
+  and support `INKSKIM_DISABLE_MMAP=1` for positioned reads.
 - Accelerate drawing and ink scans with AVX2 on supported CPUs. Retain
   scalar implementations for other processors.
 - Limit fast stream expansion and release unused allocator slabs between

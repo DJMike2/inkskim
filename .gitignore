@@ -41,6 +41,14 @@ dist/
 *.a
 *.so
 *.so.*
+*.exe
+*.obj
+*.pdb
+*.lib
+*.dylib
+*.dSYM/
+.vs/
+Thumbs.db
 __pycache__/
 *.py[cod]
 .pytest_cache/

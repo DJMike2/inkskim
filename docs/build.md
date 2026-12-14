@@ -4,17 +4,31 @@
 
 ## Supported configuration
 
-The client requires Linux and Python 3.10 or newer. The worker uses C++17.
-Local checks ran on Ubuntu 24.04 x86-64 with GCC 13.3 and CMake 3.28.
+InkSkim requires Python 3.10 or newer. The
+[wheel workflow](../.github/workflows/wheels.yml) builds a separate native
+executable for each platform. Each wheel works across Python versions
+because the client speaks PDF1 over pipes and uses no CPython extension.
 
-- The default wheel passed all 54 tests on CPython 3.10, 3.11, 3.12,
-  3.13 and 3.14.
-- The four native build configurations passed the suite on CPython 3.12.
-  The [parallel benchmark](../benchmarks/parallel.md) used the same version.
+| Target | Architectures | Compiler for source builds |
+| --- | --- | --- |
+| Windows | x64 and ARM64 | Visual Studio Build Tools with Desktop development with C++ and a Windows SDK |
+| macOS 11+ | Intel and Apple silicon | Apple Clang from Xcode Command Line Tools |
+| Linux with glibc 2.28+ | x86-64 and AArch64 | GCC or Clang with C11 and C++17 support |
 
-The default worker includes the reduced Poppler 24.02.0 engine in
-`native/poppler` and the libdeflate 1.27 decoder in `native/deflate`. It links
-to the installed libjpeg, OpenJPEG, lcms2, fontconfig, FreeType and zlib.
+Wheels include the Poppler 24.02.0 subset and libdeflate 1.27.
+The portable configuration uses Poppler’s JPEG and JPEG 2000 decoders.
+It omits color management, system font discovery through fontconfig,
+embedding new form fonts and zlib output compression. Extraction still
+reads embedded fonts. Some PDFs need [external character maps](api.md).
+
+A source build requires a C and C++ compiler. The Python build frontend
+provides CMake 3.21+ and a build tool when needed. For a standalone C++
+build, install CMake separately.
+
+### Optional Linux builds
+
+Set `-DINKSKIM_PORTABLE=OFF` to use the previous bundled configuration
+with installed libjpeg, OpenJPEG, lcms2, fontconfig, FreeType and zlib.
 
 With `-DINKSKIM_BUNDLED_POPPLER=OFF` it is built against the installed Poppler
 24.02.0 (`libpoppler.so.134`) and its private headers instead, with libdeflate
@@ -28,7 +42,7 @@ processes during link-time optimization.
 On thermally limited machines, restrict the build to two available cores with
 `taskset`, or disable LTO with `-DINKSKIM_LTO=OFF`.
 
-Install the system-wide development packages on Ubuntu 24.04 with
+For **all** optional builds and reference tests on Ubuntu 24.04, run
 
 ```sh
 sudo apt-get install build-essential cmake python3-venv poppler-utils \
@@ -36,7 +50,7 @@ sudo apt-get install build-essential cmake python3-venv poppler-utils \
   libpoppler-private-dev libdeflate-dev
 ```
 
-The default worker needs the first two lines of packages.
+For the default build on Ubuntu, `build-essential` and `python3-venv` suffice.
 `libpoppler-private-dev` supplies headers for the system build and the lexer
 reference test. The installed libdeflate decoder needs `libdeflate-dev`.
 The bundled decoder uses its own headers.
@@ -44,12 +58,17 @@ The bundled decoder uses its own headers.
 | CMake option | Default | Effect |
 | --- | --- | --- |
 | `INKSKIM_BUNDLED_POPPLER` | `ON` | Build the engine from `native/poppler` and `native/deflate`. `OFF` links to the installed Poppler. |
+| `INKSKIM_PORTABLE` | `ON` | Use built-in codecs in the bundled engine. `OFF` needs the external development libraries listed above. |
 | `INKSKIM_LTO` | `ON` | Optimize the worker and the bundled engine as one program. |
 | `INKSKIM_ALLOCATOR` | `ON` | Serve small allocations from `native/alloc.cpp`. Used with glibc 2.32 or newer on x86-64 and AArch64, and never under AddressSanitizer. |
 | `USE_LIBDEFLATE` | `ON` | Use libdeflate for bounded streams with system Poppler. `OFF` selects zlib in that build. |
 | `INKSKIM_TEST_TOOLS` | `OFF` | Build file, lexer and decoder checks with the bundled engine. Requires installed Poppler private headers for the reference lexer. |
 
-The allocator replaces allocation functions across the native executable and the
+The manylinux builds target glibc 2.28 and use the system allocator,
+as do Windows and macOS. A local build on a supported glibc 2.32+ host
+can use the custom allocator.
+
+When enabled, the allocator replaces allocation functions across the native executable and the
 libraries loaded in its process. Python runs in a separate process. To isolate
 both the engine and allocator, pass both `-DINKSKIM_BUNDLED_POPPLER=OFF` and
 `-DINKSKIM_ALLOCATOR=OFF`.
@@ -76,23 +95,26 @@ separate source archive, also export the prefix as shown below.
 
 ### Python package
 
+From the repository root, create a virtual environment and activate it
+with `. .venv/bin/activate` on Linux or macOS, or
+`.venv\Scripts\Activate.ps1` in Windows PowerShell.
+
 ```sh
-python3 -m venv .venv
-. .venv/bin/activate
+python -m venv .venv
+# Activate the environment here.
 python -m pip install .
-python -m unittest discover -s tests -v
-python benchmarks/verify.py
+python -m unittest discover -s tests -p test_portable.py -v
 inkskim tests/fixtures/plain.pdf
 ```
 
-There are no Python runtime dependencies. pip uses scikit-build-core to build
-the worker and installs it under `inkskim/bin`. Installing a wheel requires
-matching shared libraries.
+The portable tests exercise the installed worker with no external PDF
+tools. On Linux, run `python -m unittest discover -s tests -v` for the
+full suite and `python benchmarks/verify.py` for the recorded measurements.
 
-On the tested platform these are libjpeg 8, OpenJPEG 7, lcms2 2, fontconfig 1,
-FreeType 6 and zlib 1. The system build uses Poppler 134 and either libdeflate 0
-or zlib 1. `poppler-utils` supplies `pdftotext` for fallback, reference tests
-and benchmark comparisons.
+There are no Python runtime dependencies. The worker lives under
+`inkskim/bin`. The optional fallback looks up `pdftotext` on PATH.
+On Ubuntu, `poppler-utils` supplies that command for fallback, reference
+tests and benchmark comparisons.
 
 To test the system builds in the active virtual environment, run
 
@@ -136,8 +158,10 @@ not take PDF names as command-line arguments. Use a fresh build directory for
 each set of options. The CMake status messages identify the selected engine and
 decoder.
 
-Inspect the dynamic dependencies with `ldd
-build/standalone/bin/pdftotext-batch`.
+With a Visual Studio generator, add `--config Release` to both the build
+and install commands. The Windows executable is `pdftotext-batch.exe`.
+The pipe example above uses a Unix shell. Inspect dynamic dependencies
+with `ldd` on Linux, `otool -L` on macOS or `dumpbin /dependents` on Windows.
 
 ### Sanitizer build
 
@@ -211,16 +235,20 @@ the wheel's Python files, executable bit, license expression and notices.
 It rejects extra files, including attachments in the metadata directory.
 Keep scratch files under the ignored `.local/` directory.
 
-For PyPI, select only the verified `inkskim-<version>.tar.gz` source archive.
-The local `linux_x86_64` wheel depends on system libraries and is intended
-for matching Linux installations. PyPI's [platform tag checks](https://github.com/pypi/warehouse/blob/main/warehouse/utils/wheel.py)
-exclude that tag. A portable wheel requires a separate compatible build.
+For PyPI, collect the source archive and all six tested wheels from the
+same commit. The [wheel workflow](../.github/workflows/wheels.yml) builds
+the Linux wheels inside manylinux containers and checks compatibility
+with auditwheel. It installs each wheel on a matching runner and runs
+the portable tests. It never uploads to PyPI.
 
-Keep checksums, local wheels, development headers and private inputs out
-of the upload. Packaging and CI do not upload releases.
+Place the extracted wheels and one matching source archive in a clean
+directory. Run `python tools/check_dist.py DIRECTORY` and
+`python -m twine check --strict DIRECTORY/*.whl DIRECTORY/*.tar.gz`.
+Keep checksums, local `linux_x86_64` builds and private inputs out of
+the upload.
 
-The repository's CI recipe repeats package checks on Ubuntu 24.04 with the
-default, allocator-off and both system decoder configurations.
+The [Linux suite](../.github/workflows/ci.yml) covers the default,
+allocator-off, external codec and both system Poppler configurations.
 
 In addition to the [twelve fixtures](#regenerate-the-test-pdfs), tests
 generate fonts in compressed object streams, nested drawings,

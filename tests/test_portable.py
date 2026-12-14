@@ -30,18 +30,22 @@ class WheelTests(unittest.TestCase):
         path = self.root / "Résumé 漢 🚀.pdf"
         path.write_bytes(UNICODE.read_bytes())
         for workers in (1, 2):
-            results = read_batch([path, FIXTURES / "corrupt.pdf", PLAIN, path],
-                                 fallback=False, workers=workers)
+            results = read_batch(
+                [path, FIXTURES / "corrupt.pdf", PLAIN, path], fallback=False, workers=workers
+            )
             self.assertEqual(results[0].preview.data, TEXT.encode())
             self.assertIsNotNone(results[1].error)
-            self.assertEqual(results[2].preview.text,
-                             "First page: April\n\nSecond page: May\n\nThird page: June\n\n")
+            self.assertEqual(
+                results[2].preview.text, "First page: April\n\nSecond page: May\n\nThird page: June\n\n"
+            )
             self.assertEqual(results[3], results[0])
 
     def test_protocol_bytes(self):
         request = b"relative.pdf\0" + os.fsencode(UNICODE) + b"\0"
-        reply = subprocess.check_output([native_path()], input=request, timeout=10)
-        self.assertEqual(reply, b"PDF1 error\nPDF1 9\n" + TEXT.encode())
+        launcher = [sys.executable, "-c", "from inkskim.__main__ import batch; batch()"]
+        for command in ([native_path()], launcher):
+            reply = subprocess.check_output(command, input=request, timeout=10)
+            self.assertEqual(reply, b"PDF1 error\nPDF1 9\n" + TEXT.encode())
 
     def test_full_pipe_and_paths(self):
         commands = b"BT /F1 0.4 Tf 1 478 Td 0.6 TL\n" + (b"(" + b"A" * 100 + b") Tj T*\n") * 600
@@ -62,16 +66,28 @@ class WheelTests(unittest.TestCase):
             return launch([sys.executable, "-c", "import time; time.sleep(30)"], **kwargs)
 
         with Reader(timeout=0.25, fallback=False) as reader:
-            with patch("inkskim._reader.subprocess.Popen", side_effect=sleeper):
-                with self.assertRaises(TimeoutError):
-                    reader.read(PLAIN)
+            with (
+                patch("inkskim._reader.subprocess.Popen", side_effect=sleeper),
+                self.assertRaises(TimeoutError),
+            ):
+                reader.read(PLAIN)
             reader.timeout = 10
             self.assertEqual(reader.read(UNICODE), TEXT)
 
     def test_cli(self):
         output = subprocess.check_output(
-            [sys.executable, "-m", "inkskim", "--no-fallback", "--json", "--threads", "2",
-             UNICODE, PLAIN], timeout=20
+            [
+                sys.executable,
+                "-m",
+                "inkskim",
+                "--no-fallback",
+                "--json",
+                "--threads",
+                "2",
+                UNICODE,
+                PLAIN,
+            ],
+            timeout=20,
         )
         items = [json.loads(row) for row in output.splitlines()]
         self.assertEqual([item["text"] for item in items], [TEXT, read(PLAIN, fallback=False)])

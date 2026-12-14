@@ -7,7 +7,9 @@
 The diagram shows one worker. A default batch keeps one native process
 open. With `workers > 1`, the Python client assigns whole files to a
 thread pool. Each thread owns an independent reader, subprocess and pipes.
-The client collects finished results in input order.
+The client collects finished results in input order. Unix clients poll the
+output pipe directly. On Windows, each worker uses a Python thread for
+blocking pipe I/O so the calling thread can enforce the timeout.
 
 This separation keeps Poppler's global state, stream buffers and allocator
 local to each single-threaded process. It also lets one reader recover
@@ -61,8 +63,7 @@ A private copy of the catalog omits `OutputIntents` so that
 Poppler does not set up a print or display profile for every page. This
 change is local to the open in-memory document. There is no save operation.
 
-The text device uses the defaults corresponding to the reference command,
-including no page-break characters. Pages are processed at 72 dpi with the media
+The text device emits LF line endings and omits page-break characters. Pages are processed at 72 dpi with the media
 box, zero extra rotation, and printing disabled. The callback appends only the
 bytes that fit in the output cap.
 
@@ -86,7 +87,8 @@ These checks also decide which streams can return `PDF1 paths`.
 
 ### Bundled engine
 
-The default build opens regular files through a read-only private mapping. That
+Windows reads at explicit offsets. On Linux and macOS the default build
+opens regular files through a read-only private mapping. That
 mapping does not preserve the file if another process truncates it. Use
 completed files or set `INKSKIM_DISABLE_MMAP=1` before launching the worker to
 use positioned reads throughout.
@@ -108,8 +110,9 @@ entire expansion. The 4 MiB window applies per fast decoder. Multiple streams
 and parsed objects can coexist.
 
 Between requests the worker frees pooled Flate buffers larger than 256 KiB. It
-can retain two buffers each at 64 and 256 KiB. It caches up to eight ICC
-profiles of up to 256 KiB each and their transforms across documents.
+can retain two buffers each at 64 and 256 KiB. The optional `INKSKIM_PORTABLE=OFF`
+build caches up to eight ICC profiles of up to 256 KiB each and their
+transforms across documents.
 
 The ink compactor accepts members up to 1 MiB and reuses string storage. Font
 references belong to one document.

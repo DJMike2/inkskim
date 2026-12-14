@@ -1,8 +1,40 @@
 # Parallel PDF previews
 
-**97 PDFs in 227.0 ms with 8 workers · 3.70× the default throughput**
+**97 PDFs in 230.2 ms with 8 workers · 3.95× the default throughput**
 
 December 13, 2026 · Ubuntu 24.04 x86-64 · Intel Core i7-14700HX · Python 3.12.3
+
+## Portable wheel
+
+The [hosted build](https://github.com/DJMike2/inkskim/actions/runs/49200312941)
+produced six wheels. These timings used the x86-64 manylinux wheel on
+Ubuntu. All 64 timed batches reproduced the same 97 reference previews,
+one warning and eight drawing-only results with fallback disabled.
+
+| Workers | Median | Range | Time saved | PDFs/s | CPU time | Peak PSS |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **1** | 910.19 ms | 593.59–1016.12 ms | — | 107 | 902.16 ms | 32.5 MiB |
+| **2** | 516.00 ms | 331.97–562.11 ms | 43.3% | 188 | 1009.85 ms | 40.8 MiB |
+| **4** | 324.14 ms | 278.19–353.20 ms | 64.4% | 299 | 1116.15 ms | 49.1 MiB |
+| **8** | 230.21 ms | 158.08–237.66 ms | 74.7% | 421 | 1242.68 ms | 62.4 MiB |
+
+A separate same-session test rotated the previous package and the
+manylinux wheel at one and eight workers. Each combination ran 16 times
+after warm-up. All previews, flags and positions matched.
+
+| Workers | Previous Linux build | Portable wheel | Change in median time |
+| ---: | ---: | ---: | ---: |
+| 1 | 876.52 ms | 778.07 ms | −11.2% |
+| 8 | 221.98 ms | 229.57 ms | +3.4% |
+
+The ranges overlap. Compiler, allocator and decoder configuration all
+changed. The comparison cannot isolate their individual costs. The other
+five wheels ran generated fixtures on their respective operating systems.
+Only Linux x64 ran this private corpus.
+
+[Wheel measurements and fingerprints](data/portable-20261213.json)
+
+## Previous Linux package
 
 The Python client processed the same 97 completed files with 1, 2, 4
 and 8 workers. All **64 timed batches** matched the reference bytes and
@@ -21,10 +53,10 @@ the serial reader's input order, eight drawing-only results and one warning.
 
 - **1** stays sequential and uses the least memory. Adding workers cannot
   split a single document.
-- **2** cut elapsed time by 41.2% on this folder.
+- **2** cut elapsed time by 43.3% on this folder with the portable wheel.
 - **4** is a good starting point for folders on a multicore machine.
-- **8** saved another 81.7 ms over four on this batch. The sampled peak
-  grew by 12.9 MiB, and total CPU time rose by 139.6 ms.
+- **8** saved another 93.9 ms over four with the portable wheel. The sampled
+  peak grew by 13.3 MiB, and total CPU time rose by 126.5 ms.
 
 These are examples. The [batch API](../docs/api.md#parallel-batches)
 accepts any positive integer. Choose a count that fits your available

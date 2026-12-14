@@ -73,18 +73,20 @@ def check_source(source):
         extras = (
             members.keys()
             - required
-            - {"PKG-INFO", ".gitattributes", ".gitignore", ".github/workflows/ci.yml",
-               ".github/workflows/wheels.yml"}
+            - {
+                "PKG-INFO",
+                ".gitattributes",
+                ".gitignore",
+                ".github/workflows/ci.yml",
+                ".github/workflows/wheels.yml",
+            }
         )
         if extras:
             raise ValueError(f"Unexpected source files: {sorted(extras)}")
-        for name in members:
+        for name, member in members.items():
             if name.lower().endswith(".pdf") and name not in FIXTURES:
                 raise ValueError(f"Unexpected PDF in release: {name}")
-            if (
-                name != "PKG-INFO"
-                and archive.extractfile(members[name]).read() != (ROOT / name).read_bytes()
-            ):
+            if name != "PKG-INFO" and archive.extractfile(member).read() != (ROOT / name).read_bytes():
                 raise ValueError(f"Source differs from checkout: {name}")
         return {name: archive.extractfile(members[name]).read() for name in NOTICES}
 
@@ -97,8 +99,13 @@ def check_wheel(wheel, originals):
             raise ValueError("Duplicate wheel entries")
         # auditwheel adds explicit ZIP directory entries. Accept just the
         # parents of real files and reject extra or nonempty directories.
-        parents = {parent.as_posix() + "/" for name in names if not name.endswith("/")
-                   for parent in Path(name).parents if parent != Path(".")}
+        parents = {
+            parent.as_posix() + "/"
+            for name in names
+            if not name.endswith("/")
+            for parent in Path(name).parents
+            if parent != Path(".")
+        }
         for entry in archive.infolist():
             if entry.is_dir() and (entry.filename not in parents or entry.file_size):
                 raise ValueError(f"Unexpected wheel directory: {entry.filename}")
@@ -109,10 +116,9 @@ def check_wheel(wheel, originals):
         package = {p for p in names if ".dist-info/" not in p}
         windows = wheel.name.rsplit("-", 1)[-1].startswith("win")
         binary = "inkskim/bin/pdftotext-batch" + (".exe" if windows else "")
-        expected = {
-            "inkskim/" + p
-            for p in ("__init__.py", "__main__.py", "_reader.py", "py.typed")
-        } | {binary}
+        expected = {"inkskim/" + p for p in ("__init__.py", "__main__.py", "_reader.py", "py.typed")} | {
+            binary
+        }
         if package != expected:
             raise ValueError(f"Unexpected wheel contents: {package ^ expected}")
         info = metadata.rsplit("/", 1)[0]
