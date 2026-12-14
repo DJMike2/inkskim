@@ -5,6 +5,7 @@
 #include <cstdint>
 #include <cstdlib>
 #include <cstring>
+#include <dlfcn.h>
 #include <malloc.h>
 #include <unistd.h>
 #include <vector>
@@ -12,6 +13,12 @@
 void inkskim_release_memory(size_t keep);
 
 int main() {
+    // Check that malloc actually resolves to this executable's replacement.
+    Dl_info executable{}, allocator{};
+    assert(dladdr(reinterpret_cast<void *>(&inkskim_release_memory), &executable));
+    assert(dladdr(dlsym(RTLD_DEFAULT, "malloc"), &allocator));
+    assert(allocator.dli_fbase == executable.dli_fbase);
+
     volatile size_t too_large = SIZE_MAX;
     errno = 0;
     assert(pvalloc(too_large) == nullptr && errno == ENOMEM);
