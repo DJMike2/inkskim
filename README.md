@@ -22,13 +22,11 @@ Python runtime dependencies are needed for native previews.
 | macOS 11+ | Intel, Apple silicon |
 | Linux with glibc 2.28+ | x86-64, ARM64 |
 
-Once the release is on PyPI, install with
-
 ```sh
 python -m pip install inkskim
 ```
 
-For a pre-release build, download the matching wheel from
+For a development build, download the matching wheel from
 [GitHub Actions](https://github.com/DJMike2/inkskim/actions/workflows/wheels.yml),
 unzip the artifact and run `python -m pip install path/to/file.whl`.
 To build from a checkout, see the [build guide](https://github.com/DJMike2/inkskim/blob/main/docs/build.md).

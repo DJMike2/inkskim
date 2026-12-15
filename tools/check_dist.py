@@ -79,6 +79,7 @@ def check_source(source):
                 ".gitattributes",
                 ".gitignore",
                 ".github/workflows/ci.yml",
+                ".github/workflows/publish.yml",
                 ".github/workflows/wheels.yml",
             }
         )

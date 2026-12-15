@@ -237,17 +237,18 @@ the wheel's Python files, executable bit, license expression and notices.
 It rejects extra files, including attachments in the metadata directory.
 Keep scratch files under the ignored `.local/` directory.
 
-For PyPI, collect the source archive and all six tested wheels from the
-same commit. The [wheel workflow](../.github/workflows/wheels.yml) builds
-the Linux wheels inside manylinux containers and checks compatibility
-with auditwheel. It installs each wheel on a matching runner and runs
-the portable tests. It never uploads to PyPI.
+### Publish to PyPI
 
-Place the extracted wheels and one matching source archive in a clean
-directory. Run `python tools/check_dist.py DIRECTORY` and
-`python -m twine check --strict DIRECTORY/*.whl DIRECTORY/*.tar.gz`.
-Keep checksums, local `linux_x86_64` builds and private inputs out of
-the upload.
+Push a tag matching the version in `pyproject.toml`, such as `v0.1.0`.
+The [release workflow](../.github/workflows/publish.yml) calls the
+[wheel workflow](../.github/workflows/wheels.yml) for that tag. Each runner
+installs and tests its wheel. Linux builds run in manylinux containers
+and use auditwheel.
+
+Before upload, the workflow checks the tag, all six wheels and the source
+archive with `tools/check_dist.py` and `twine check --strict`. Only the final
+job uses the `pypi` environment and PyPI trusted publishing. Branch builds
+and pull requests do not publish.
 
 The [Linux suite](../.github/workflows/ci.yml) covers the default,
 allocator-off, external codec and both system Poppler configurations.
