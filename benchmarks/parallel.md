@@ -1,4 +1,6 @@
-# Parallel PDF previews
+# Parallel PDF previews before release
+
+For the published wheel, see [current measurements](https://djmike2.github.io/inkskim/performance/).
 
 **97 PDFs in 230.2 ms with 8 workers · 3.95× the default throughput**
 

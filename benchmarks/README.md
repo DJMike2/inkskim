@@ -2,13 +2,40 @@
 
 **97 PDFs · 119,839,954 bytes · 3 files with extensive handwriting**
 
-Ubuntu 24.04 x86-64 · Intel Core i7-14700HX · December 12–13, 2026
+Ubuntu 24.04 x86-64 · Intel Core i7-14700HX · December 12–15, 2026
 
 These tests preview the first three pages through 36,000 UTF-8 bytes.
 The folder was private. The archive excludes the PDFs, names and text.
 CPU speed varied, so compare measurements within one series.
 
-## Choose a comparison
+## Published 0.1.0 wheel
+
+The [Linux x64 wheel on PyPI](https://pypi.org/project/inkskim/0.1.0/)
+matched all 97 reference previews in 64 timed batches. The eight-worker
+median was **232 ms**, or **418 previews/s**. One worker took **951 ms**.
+See [worker counts and test conditions](https://djmike2.github.io/inkskim/performance/).
+
+A separate single-CPU test alternated four rounds of the Python reader
+and one `pdftotext` process per file. The medians were **477 ms** and
+**6.41 s** respectively. Both include startup, extraction, hashing and
+shutdown. Reusing a process contributes to the difference.
+
+| Single native process | [Early prototype](#fresh-wheel-profile) | PyPI wheel |
+| --- | ---: | ---: |
+| User-space instructions | 5,734,319,393 | 2,407,320,732 |
+| Recorded calls | 122,682,913 | 30,885,158 |
+| Positioned reads (`pread64`) | 40,386 | 2 |
+
+The [Callgrind trace](data/pypi-callgrind-20261215.out.gz) includes shared
+libraries and excludes Python. Callgrind reported a program-break warning.
+An independent replay under instrumentation matched the same 97 previews.
+The [strace summary](data/pypi-strace-20261215.txt) records 824 system calls,
+including 134 memory mappings. Mapped pages can still require disk reads.
+
+[December 15 samples, run order and wheel fingerprints](data/pypi-20261215.json) ·
+[Reproduce the measurements](#repeat-on-your-own-inputs)
+
+## Earlier experiments
 
 | Report | What the timer includes |
 | --- | --- |
@@ -23,6 +50,9 @@ The [archive guide](archive/README.md)
 identifies the source snapshots and the target for each experimental patch.
 
 ## InkSkim 0.1.0 through Python
+
+The December 12 build used the same version number during development.
+The [published wheel](#published-010-wheel) came later.
 
 On December 12, 2026, the installed Python package with native fallback disabled
 matched the installed Poppler 24.02.0 command through the byte cap on all
@@ -116,17 +146,19 @@ remaining unresolved addresses are grouped by library.
 From the repository root after installation, run
 
 ```sh
+python benchmarks/scaling.py ./papers --workers 1 2 4 8 --cycles 2
 python benchmarks/compare.py --rounds 4 ./papers
 python benchmarks/compare.py --rounds 4 --trace build/profile ./papers
 python benchmarks/verify.py
 ```
 
-Use the first command for ordinary timing. The second command adds separate
-Callgrind and strace runs after timing. Install `valgrind` and `strace` for that
+The first command measures worker scaling. The second compares the two
+readers on the same files. The third adds separate Callgrind and strace
+runs after timing. Install `valgrind` and `strace` for that
 option and give it a new output directory.
 
 To reproduce the original affinity when logical CPU 8 is available, prefix the
-first command with `taskset -c 8`. You can also pass individual paths. Directory
+comparison commands with `taskset -c 8`. You can also pass individual paths. Directory
 scanning is nonrecursive. Use PDFs readable by both engines without passwords.
 No fallback is allowed.
 
@@ -134,8 +166,9 @@ The script prints aggregate JSON without names, document hashes or text. Locally
 generated trace files can include absolute executable paths.
 
 The verifier checks recorded arithmetic, traces and historical source
-fingerprints. Add `--check-current` to require the latest measured native
-sources and Python package. The [portable wheel run](data/portable-20261213.json)
+fingerprints. Add `--check-current` to require the latest measured CMake,
+native and Python sources. The release version and URLs are tracked
+separately from the engine. The [portable wheel run](data/portable-20261213.json)
 records the hosted Linux x64 wheel, its native executable and Python
 sources. It also compares that wheel with the previous Linux package.
 

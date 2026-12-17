@@ -1,120 +1,63 @@
 # InkSkim
 
-InkSkim reads the first three pages of a PDF and returns up to 36,000 UTF-8
-bytes of text. It includes a Python API, a command-line tool and a C++ worker
-that stays open across files in a batch.
+Fast PDF text previews for Python and the command line. Read the first **three pages**
+of each file, up to **36,000 UTF-8 bytes**, with one reusable reader.
 
-```python
-import inkskim
+[Quickstart](https://djmike2.github.io/inkskim/) · [Python API](https://djmike2.github.io/inkskim/api/) · [Command line](https://djmike2.github.io/inkskim/cli/) · [Performance](https://djmike2.github.io/inkskim/performance/)
 
-print(inkskim.read("paper.pdf"))
-```
+## 8 readers · 97 PDFs · 1 logical CPU
+
+| Reader | Median (s) | Range (s) | CPU (s) | ms/PDF | PDFs/s | Time vs InkSkim |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| **InkSkim** | **0.933** | **0.221–0.956** | **0.930** | **9.62** | **104.00** | **1.00×** |
+| PyMuPDF | 2.888 | 1.361–5.669 | 2.887 | 29.77 | 33.59 | 3.10× |
+| pypdfium2 | 2.988 | 0.710–2.995 | 2.987 | 30.80 | 32.46 | 3.20× |
+| pypdf | 6.781 | 6.713–28.004 | 6.780 | 69.91 | 14.30 | 7.27× |
+| pdftotext | 10.759 | 2.684–12.377 | 10.566 | 110.92 | 9.02 | 11.53× |
+| pdf_oxide | 12.521 | 2.989–12.522 | 12.518 | 129.09 | 7.75 | 13.42× |
+| pdfminer.six | 36.800 | 24.895–106.837 | 36.794 | 379.38 | 2.64 | 39.45× |
+| pdfplumber | 149.093 | 127.057–151.315 | 149.046 | 1537.04 | 0.65 | 159.85× |
+
+InkSkim was fastest in all three rounds and matched `pdftotext` byte for byte
+on **97/97 previews**, including 10 without text. We tested a development
+build on a private collection using Ubuntu 24.04 and an Intel Core i7-14700HX.
+The timings include one `pdftotext` process per file. Results vary with the PDFs.
+[Method, versions and repeat results](https://github.com/DJMike2/inkskim/blob/main/benchmarks/competition.md)
+
+### On the published Linux wheel
+
+- **232 ms for 97 PDFs** with eight workers, or **418 previews/s**.
+  One worker took 951 ms. Each figure is the median of 16 batches.
+- **2.41 billion instructions** and **30.9 million calls** for one native
+  batch, down **58%** and **75%** from the early prototype in Callgrind.
+
+[0.1.0 test conditions and raw data](https://github.com/DJMike2/inkskim/tree/main/benchmarks)
 
 ## Install
-
-Use **Python 3.10+** on Windows, macOS or Linux. The wheels include the
-C++ reader and PDF engine. No compiler, separate Poppler installation or
-Python runtime dependencies are needed for native previews.
-
-| Platform | Wheel architectures |
-| --- | --- |
-| Windows | x64, ARM64 |
-| macOS 11+ | Intel, Apple silicon |
-| Linux with glibc 2.28+ | x86-64, ARM64 |
 
 ```sh
 python -m pip install inkskim
 ```
 
-For a development build, download the matching wheel from
-[GitHub Actions](https://github.com/DJMike2/inkskim/actions/workflows/wheels.yml),
-unzip the artifact and run `python -m pip install path/to/file.whl`.
-To build from a checkout, see the [build guide](https://github.com/DJMike2/inkskim/blob/main/docs/build.md).
+Python 3.10+ · Windows, macOS 11+ and Linux (glibc 2.28+) · x64 and ARM64.
+The wheels include the PDF engine. Image-only scans need separate OCR.
 
-## Read a folder
+## Read one PDF or a folder
 
 ```python
 from pathlib import Path
 import inkskim
 
-paths = sorted(Path("papers").glob("*.pdf"))
-for item in inkskim.read_batch(paths, workers=4):
+print(inkskim.read("report.pdf"))
+
+for item in inkskim.read_batch(Path("papers").glob("*.pdf"), workers=4):
     if item.preview is None:
         print(item.path, item.error)
-        continue
-    if item.preview.has_warnings:
-        print(item.path, "Check this preview for missing text")
-    print(item.path, item.preview.text[:100])
+    else:
+        print(item.path, item.preview.text[:120])
 ```
 
-- `read_batch` returns one result per input in order, including failures.
-- `read_many` returns a list of strings and raises the first file error.
-- `Reader.extract_many` streams results and lets you reuse workers across batches.
+A batch reuses workers and preserves input order. Each PDF stays on one worker.
+For a terminal preview, run `inkskim report.pdf`.
 
-One worker is the default. Set `workers` to any positive integer to process
-multiple files concurrently. Each active worker uses a separate process.
-A single PDF stays on one worker.
-
-## Command line
-
-```sh
-inkskim paper.pdf
-inkskim --workers 4 --json paper.pdf notes.pdf
-inkskim --no-fallback --timeout 8 paper.pdf
-```
-
-Plain output separates previews with a form feed. JSON mode writes one
-record per input, including failures. Other languages can use the
-[PDF1 protocol](https://github.com/DJMike2/inkskim/blob/main/docs/api.md#pdf1-wire-protocol) through `inkskim-batch`.
-
-## Performance
-
-The **Linux x64 wheel** matched all **97 PDFs** in a private test
-collection, up to the 36,000-byte cap. The reference was
-`pdftotext -f 1 -l 3 -nopgbrk`. Each row shows the median of 16 batches
-on an Intel Core i7-14700HX running Ubuntu 24.04. These timings predate
-the built-in character tables. The updated worker matched all 97 previews
-with and without system maps.
-
-| Workers | 97 PDFs | Sampled peak memory |
-| ---: | ---: | ---: |
-| 1 | 910 ms | 32.5 MiB |
-| 2 | 516 ms | 40.8 MiB |
-| 4 | 324 ms | 49.1 MiB |
-| 8 | 230 ms | 62.4 MiB |
-
-Eight workers gave **3.95×** the throughput of one on this collection.
-Other machines, operating systems and PDFs can give different results.
-The [parallel benchmark](https://github.com/DJMike2/inkskim/blob/main/benchmarks/parallel.md)
-includes the previous package, CPU costs and instructions for testing your own files.
-
-[Eight-reader comparison](https://github.com/DJMike2/inkskim/blob/main/benchmarks/competition.md) ·
-[Native profiling](https://github.com/DJMike2/inkskim/blob/main/benchmarks/bundled.md) ·
-[Benchmark history](https://github.com/DJMike2/inkskim/blob/main/benchmarks/README.md)
-
-## Limits
-
-- InkSkim extracts embedded text. It skips visual styling, images and
-  drawing geometry. There is no OCR, so scans may return empty text.
-- The client can retry rejected PDFs with the system `pdftotext`.
-  Set `fallback=False` to require the bundled worker. A preview with
-  `has_warnings=True` may be incomplete.
-- The worker includes four common Chinese, Japanese and Korean character
-  tables. Some fonts need additional CMaps. For those, point
-  `INKSKIM_POPPLER_DATA` at a Poppler data directory.
-- Use completed files. On Linux and macOS, a file that shrinks while
-  mapped can terminate the worker. Set `INKSKIM_DISABLE_MMAP=1` to use
-  positioned reads. Windows already uses them.
-  Concurrent edits can still produce incomplete text.
-- Files open read-only. The worker runs with the caller's permissions
-  and has no built-in sandbox.
-
-See the [API reference](https://github.com/DJMike2/inkskim/blob/main/docs/api.md) for recovery and timeout behavior
-and the [engine guide](https://github.com/DJMike2/inkskim/blob/main/docs/engine.md) for implementation details.
-
-## License
-
-The bundled work is available under [GPL v2](https://github.com/DJMike2/inkskim/blob/main/LICENSE) or
-[GPL v3](https://github.com/DJMike2/inkskim/blob/main/native/poppler/COPYING3) and includes MIT-licensed components.
-Keep the [notices](https://github.com/DJMike2/inkskim/blob/main/NOTICE.md) and provide matching source when distributing
-a build. See the [release checklist](https://github.com/DJMike2/inkskim/blob/main/docs/build.md#release-checks).
+[Documentation](https://djmike2.github.io/inkskim/) · [Troubleshooting](https://djmike2.github.io/inkskim/troubleshooting/) · [Source](https://github.com/DJMike2/inkskim) · [License and notices](https://github.com/DJMike2/inkskim/blob/main/NOTICE.md)

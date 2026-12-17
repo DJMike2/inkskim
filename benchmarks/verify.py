@@ -113,7 +113,8 @@ def verify_decoder_replay():
 
 
 def native_manifest():
-    files = [ROOT / "CMakeLists.txt", ROOT / "pyproject.toml"]
+    # Keep release metadata independent of the C++ sources and build scripts.
+    files = [ROOT / "CMakeLists.txt"]
     files.extend(p for p in (ROOT / "native").rglob("*") if p.is_file())
     return "".join(
         f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.relative_to(ROOT)}\n" for p in sorted(files)
@@ -181,10 +182,7 @@ def verify_competitors(stem, build, reader, expected, rounds):
     print("Reader comparison verified", len(readers), "readers ×", rounds, "rounds")
 
 
-def verify_scaling(stem, worker_sha256=None):
-    run = json.loads((DATA / f"{stem}-20261213.json").read_text())
-    if worker_sha256 is not None:
-        check(run["worker_sha256"], worker_sha256, "parallel worker")
+def verify_timings(run, stem):
     check((run["files"], run["bytes"], run["matched_per_run"]), (97, 119_839_954, 97), "parallel parity")
     check((run["warnings"], run["drawings_only"]), (1, 8), "parallel diagnostics")
     counts = [1, 2, 4, 8]
@@ -193,7 +191,14 @@ def verify_scaling(stem, worker_sha256=None):
     for count, values in run["cpu_seconds"].items():
         check(len(values), len(run["order"]), count + " worker samples")
         check(median(values), run["median_cpu_seconds"][count], count + " worker CPU median")
-    for count in counts:
+
+
+def verify_scaling(stem, worker_sha256=None):
+    run = json.loads((DATA / f"{stem}-20261213.json").read_text())
+    if worker_sha256 is not None:
+        check(run["worker_sha256"], worker_sha256, "parallel worker")
+    verify_timings(run, stem)
+    for count in (1, 2, 4, 8):
         peaks = [row["pss_kib"] for row in run["memory"] if row["workers"] == count]
         check(len(peaks), 5, "memory samples")
         check(median(peaks), run["median_peak_pss_kib"][str(count)], "median peak PSS")
@@ -279,12 +284,31 @@ def verify_checkout(current, check_current):
         ],
         "standalone parity",
     )
+    release = json.loads((DATA / "pypi-20261215.json").read_text())
+    check(release["manifest_sha256"], standalone["manifest_sha256"], "published source manifest")
+    check(release["scaling"]["client_sha256"], standalone["client_sha256"], "published Python files")
+    verify_timings(release["scaling"], "PyPI")
+    verify_comparison(release["serial"])
+    check(release["serial"]["files"], release["scaling"]["files"], "PyPI corpus size")
+    calls, instructions = profile("pypi-callgrind", "20261215")
+    check(calls["TOTAL"], release["callgrind"]["calls"], "PyPI calls")
+    check(instructions["TOTAL"], release["callgrind"]["instructions"], "PyPI instructions")
+    trace = (DATA / "pypi-strace-20261215.txt").read_text().splitlines()
+    counts = {
+        fields[-1]: int(fields[3])
+        for fields in map(str.split, trace)
+        if fields and fields[-1] in {"total", "mmap", "pread64"}
+    }
+    check(counts.pop("total"), release["strace"]["syscalls"], "PyPI system calls")
+    for name in ("mmap", "pread64"):
+        check(counts[name], release["strace"][name], "PyPI " + name)
+
     client_hashes = {
         p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in (ROOT / "src/inkskim").glob("*.py")
     }
     matches = (
-        hashlib.sha256(native_manifest()).hexdigest() == standalone["manifest_sha256"]
-        and client_hashes == portable["client_sha256"]
+        hashlib.sha256(native_manifest()).hexdigest() == release["native_sha256"]
+        and client_hashes == release["scaling"]["client_sha256"]
     )
     if check_current:
         check(matches, True, "working tree matches latest measured sources")
@@ -299,8 +323,7 @@ def verify_archived_sources():
             check(hashlib.sha256((snapshot / path).read_bytes()).hexdigest(), digest, f"{label} {path}")
 
 
-def verify_first_release():
-    measurements = json.loads((DATA / "python-20261212.json").read_text())
+def verify_comparison(measurements):
     times = measurements["elapsed_seconds"]
     medians = {name: median(seq) for name, seq in times.items()}
     check(medians, measurements["median_seconds"], "medians")
@@ -369,7 +392,7 @@ def main():
     )
     args = parser.parse_args()
     verify_archived_sources()
-    verify_first_release()
+    verify_comparison(json.loads((DATA / "python-20261212.json").read_text()))
     verify_preparation()
     verify_preparation_profiles()
     verify_function_profiles()

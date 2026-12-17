@@ -43,7 +43,7 @@ def check_paths(paths):
 
 def required_sources():
     """Include new engine files, examples and measurements as the tree evolves."""
-    yield from ("CMakeLists.txt", "pyproject.toml", "README.md", "CHANGELOG.md", *NOTICES)
+    yield from ("CMakeLists.txt", "pyproject.toml", "mkdocs.yml", "README.md", "CHANGELOG.md", *NOTICES)
     yield from FIXTURES
     for line in (ROOT / "native/poppler/sources.txt").read_text().splitlines():
         if line.strip():
@@ -79,6 +79,7 @@ def check_source(source):
                 ".gitattributes",
                 ".gitignore",
                 ".github/workflows/ci.yml",
+                ".github/workflows/docs.yml",
                 ".github/workflows/publish.yml",
                 ".github/workflows/wheels.yml",
             }

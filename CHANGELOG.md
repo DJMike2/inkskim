@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.1
+
+- Link to the new [documentation site](https://djmike2.github.io/inkskim/)
+  from PyPI and GitHub. Start with a sample PDF, then try folder previews,
+  the command line or troubleshooting.
+- Report timings and native profiles from the published Linux x64 wheel.
+  The Python API and PDF engine are unchanged.
+
 ## 0.1.0
 
 First public package. The early development builds used the same
@@ -15,7 +23,7 @@ them by source and executable fingerprints.
   `--threads` for parallel batches.
 - Report parser warnings and drawing-only pages. Recover from worker
   failures and optionally fall back to the system `pdftotext`.
-- Expose the native [PDF1 protocol](docs/api.md#pdf1-wire-protocol)
+- Expose the native [PDF1 protocol](docs/protocol.md)
   through `inkskim-batch`.
 
 ### Installation

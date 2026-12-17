@@ -2,10 +2,13 @@
 
 [Dependencies](#supported-configuration) · [Python](#python-package) · [C++](#c-alone) · [Sanitizers](#sanitizer-build) · [Release](#release-checks)
 
+Installing InkSkim? Start with the [quickstart](index.md). This guide is
+for building from source and contributing to the project.
+
 ## Supported configuration
 
 InkSkim requires Python 3.10 or newer. The
-[wheel workflow](../.github/workflows/wheels.yml) builds a separate native
+[wheel workflow](https://github.com/DJMike2/inkskim/blob/main/.github/workflows/wheels.yml) builds a separate native
 executable for each platform. Each wheel works across Python versions
 because the client speaks PDF1 over pipes and uses no CPython extension.
 
@@ -21,7 +24,7 @@ It omits color management, system font discovery through fontconfig,
 embedding new form fonts and zlib output compression. Extraction still
 reads embedded fonts. CMake compiles four CID-to-Unicode tables from
 `native/poppler-data` into the executable. Some PDFs still need
-[external character maps](api.md).
+[external character maps](troubleshooting.md#missing-or-incorrect-characters).
 
 A source build requires a C and C++ compiler. The Python build frontend
 provides CMake 3.21+ and a build tool when needed. For a standalone C++
@@ -95,7 +98,7 @@ repositories must offer those exact versions.
 The root CMake project automatically checks this location. For builds from a
 separate source archive, also export the prefix as shown below.
 
-### Python package
+## Python package
 
 From the repository root, create a virtual environment and activate it
 with `. .venv/bin/activate` on Linux or macOS, or
@@ -146,7 +149,7 @@ values, so compare behavior when reviewing regenerated files. These PDFs
 cover the page limit, Unicode, empty and malformed input, and four
 encryption variants with and without an opening password.
 
-### C++ alone
+## C++ alone
 
 ```sh
 cmake -S . -B build/native -DCMAKE_BUILD_TYPE=Release
@@ -155,7 +158,7 @@ cmake --install build/native --prefix "$PWD/build/standalone"
 printf '%s\0' "$PWD/tests/fixtures/plain.pdf" | build/standalone/bin/pdftotext-batch
 ```
 
-The executable reads the [binary protocol](api.md#pdf1-wire-protocol). It does
+The executable reads the [binary protocol](protocol.md). It does
 not take PDF names as command-line arguments. Use a fresh build directory for
 each set of options. The CMake status messages identify the selected engine and
 decoder.
@@ -165,9 +168,9 @@ and install commands. The Windows executable is `pdftotext-batch.exe`.
 The pipe example above uses a Unix shell. Inspect dynamic dependencies
 with `ldd` on Linux, `otool -L` on macOS or `dumpbin /dependents` on Windows.
 
-### Sanitizer build
+## Sanitizer build
 
-Run the [CI sanitizer script](../tools/test_sanitized.sh) from the root.
+Run the [CI sanitizer script](https://github.com/DJMike2/inkskim/blob/main/tools/test_sanitized.sh) from the root.
 The optional argument sets the build directory. The script uses the
 installed Poppler lexer as a reference, so install its private headers
 or use the local header setup first.
@@ -206,9 +209,22 @@ To compare a fresh reference, pass `--reference PATH` to
 
 The wheel excludes all test executables.
 
+## Preview the documentation
+
+From the repository root, run these commands in a virtual environment.
+
+```sh
+python -m pip install mkdocs==1.6.1 mkdocs-material==9.8.2
+python -m mkdocs serve
+```
+
+Open the local address printed by MkDocs. Run `python -m mkdocs build`
+to check links and build the static site. Changes to the guides on
+`main` deploy to GitHub Pages independently of package releases.
+
 ## Release checks
 
-Read the [redistribution notes](../NOTICE.md#redistributing-a-build). Keep
+Read the [redistribution notes](https://github.com/DJMike2/inkskim/blob/main/NOTICE.md#redistributing-a-build). Keep
 the source archive and wheel together. Verify the GPL choice and MIT
 notices in the wheel metadata before publication.
 
@@ -240,8 +256,8 @@ Keep scratch files under the ignored `.local/` directory.
 ### Publish to PyPI
 
 Push a tag matching the version in `pyproject.toml`, such as `v0.1.0`.
-The [release workflow](../.github/workflows/publish.yml) calls the
-[wheel workflow](../.github/workflows/wheels.yml) for that tag. Each runner
+The [release workflow](https://github.com/DJMike2/inkskim/blob/main/.github/workflows/publish.yml) calls the
+[wheel workflow](https://github.com/DJMike2/inkskim/blob/main/.github/workflows/wheels.yml) for that tag. Each runner
 installs and tests its wheel. Linux builds run in manylinux containers
 and use auditwheel.
 
@@ -250,7 +266,7 @@ archive with `tools/check_dist.py` and `twine check --strict`. Only the final
 job uses the `pypi` environment and PyPI trusted publishing. Branch builds
 and pull requests do not publish.
 
-The [Linux suite](../.github/workflows/ci.yml) covers the default,
+The [Linux suite](https://github.com/DJMike2/inkskim/blob/main/.github/workflows/ci.yml) covers the default,
 allocator-off, external codec and both system Poppler configurations.
 
 In addition to the [twelve fixtures](#regenerate-the-test-pdfs), tests

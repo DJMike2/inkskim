@@ -3,8 +3,8 @@
 [First profiles](#what-the-first-profiles-established) · [Page interpretation](#looking-beneath-page-interpretation) · [Instruction counts](#what-instruction-counting-changed) · [Sources](#source-trail)
 
 This investigation began in a file organizer. Terms such as “final reader”
-refer to the third optimization pass. The [system-library experiments](../benchmarks/internals.md)
-and [bundled worker results](../benchmarks/bundled.md) came later.
+refer to the third optimization pass. The [system-library experiments](https://github.com/DJMike2/inkskim/blob/main/benchmarks/internals.md)
+and [bundled worker results](https://github.com/DJMike2/inkskim/blob/main/benchmarks/bundled.md) came later.
 
 ## Why a preview reader exists
 
@@ -65,7 +65,7 @@ page loading, 0.36 s to annotation creation, 0.23 s to regular stream expansion,
 0.19 s to annotation callbacks and 1.59 s to display in a roughly 3.03 s run.
 
 These are approximate diagnostic values. The controlled figures in [the
-history](../benchmarks/history.md) should guide comparisons.
+history](https://github.com/DJMike2/inkskim/blob/main/benchmarks/history.md) should guide comparisons.
 
 - The installed Poppler file stream refilled a 256-byte buffer repeatedly.
   Directly reading declared compressed ranges reduced system calls. An
@@ -100,8 +100,8 @@ Callgrind allowed the 94-file and three-file workloads to be separated. Debug
 symbols for the installed Ubuntu Poppler package were used to identify stripped
 routines.
 
-See the [function table](../benchmarks/data/pdf-functions-20261212.csv) and
-[prototype totals](../benchmarks/data/instruction-trials-20261212.csv).
+See the [function table](https://github.com/DJMike2/inkskim/blob/main/benchmarks/data/pdf-functions-20261212.csv) and
+[prototype totals](https://github.com/DJMike2/inkskim/blob/main/benchmarks/data/instruction-trials-20261212.csv).
 
 1. **Color management.** Little CMS spent about two billion self instructions
    reversing tone curves for the 94-file profile. Poppler looked up catalog
@@ -144,7 +144,7 @@ compare actual output bytes.
 
 ## Inside Poppler
 
-The [next investigation](../benchmarks/internals.md) traces repeated XObject
+The [next investigation](https://github.com/DJMike2/inkskim/blob/main/benchmarks/internals.md) traces repeated XObject
 lookups, character-map decoding and the lexer's byte-level lookahead. It
 separates changes that work with the system libraries from changes that
 require rebuilding Poppler. The original measurements above describe 0.1.0.

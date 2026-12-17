@@ -4,7 +4,7 @@
 
 December 12, 2026 · Ubuntu 24.04 · Poppler 24.02.0
 
-[All timings in run order](data/preparation-20261212.csv) · [Reader design](../docs/discovery.md) · [Current InkSkim results](bundled.md)
+[All timings in run order](data/preparation-20261212.csv) · [Reader design](../docs/discovery.md) · [Published wheel](README.md#published-010-wheel)
 
 ## What the timer covered
 

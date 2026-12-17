@@ -40,7 +40,7 @@ document cache, database, model or organizer dependency.
 
 ## Document lifecycle
 
-[The executable](../native/pdftotext-batch.cpp) initializes Poppler's
+[The executable](https://github.com/DJMike2/inkskim/blob/main/native/pdftotext-batch.cpp) initializes Poppler's
 `GlobalParams` once per process. Each request gets a new file, `PDFDoc`,
 text output device and string. The worker rejects documents it cannot open,
 encrypted files and documents without pages.
@@ -51,7 +51,7 @@ index before extracting pages. The bundled engine uses its own stream
 decoder during both opening and page extraction. The client leaves
 password and permission handling to the system tool.
 
-When the client requests [diagnostics](api.md#pdf1-wire-protocol), the worker
+When the client requests [diagnostics](protocol.md), the worker
 installs a Poppler error callback at the start of each request. The first
 diagnostic sets a flag and removes the callback for that file. Later diagnostics
 stay quiet.
@@ -75,7 +75,7 @@ contract, wire clients and tests. They are intentionally fixed in this release.
 
 ### Shared page checks
 
-[FlateBuffers](../native/flate.h) handles both page contents and ink
+[FlateBuffers](https://github.com/DJMike2/inkskim/blob/main/native/flate.h) handles both page contents and ink
 appearances. For the preview shortcut the stream must be file-backed
 and declare a single `/FlateDecode` filter, an integer length equal to the
 byte range and no `F`, `DecodeParms` or `DP`.
@@ -96,13 +96,13 @@ use positioned reads throughout.
 Any value, including an empty value, disables mapping. Neither method provides a
 consistent snapshot during edits.
 
-The [decoder](../native/poppler/poppler/Stream.cc) tries the bundled libdeflate
+The [decoder](https://github.com/DJMike2/inkskim/blob/main/native/poppler/poppler/Stream.cc) tries the bundled libdeflate
 for contiguous Flate input. It grows a working window from 64 KiB to 4 MiB and
 reuses past block boundaries.
 
 If a block cannot make progress in that space, the original incremental inflater
 resumes at the requested byte. Unsupported inputs also take the original path.
-[Object streams](../native/poppler/poppler/XRef.cc) with a complete view use
+[Object streams](https://github.com/DJMike2/inkskim/blob/main/native/poppler/poppler/XRef.cc) with a complete view use
 lazy member parsing.
 
 Otherwise Poppler reads the header and members sequentially, without copying the
@@ -119,7 +119,7 @@ references belong to one document.
 
 ### Installed Poppler build
 
-[ReaderStream](../native/flate.h) intercepts eligible resource requests
+[ReaderStream](https://github.com/DJMike2/inkskim/blob/main/native/flate.h) intercepts eligible resource requests
 in the system build. It reads a validated range in one positioned read.
 An object buffer stays separate from the active page, so a nested font or
 annotation request cannot overwrite commands that are still being parsed.
@@ -158,7 +158,7 @@ or newer.
 
 ## Worker memory in both builds
 
-The [optional allocator](../native/alloc.cpp) serves small requests up to 16 KiB
+The [optional allocator](https://github.com/DJMike2/inkskim/blob/main/native/alloc.cpp) serves small requests up to 16 KiB
 in 64 KiB slabs. It can reserve up to 8 GiB of virtual address space for these
 slabs, committing pages on use.
 
@@ -184,7 +184,7 @@ an image substitution.
 
 ## Drawing commands
 
-[DrawingCheck and compact_paths](../native/paths.h) implement conservative
+[DrawingCheck and compact_paths](https://github.com/DJMike2/inkskim/blob/main/native/paths.h) implement conservative
 shortcuts specific to plain text output. The whole-page check is limited
 to unannotated pages with a single, successfully decoded, nonempty stream.
 
@@ -215,7 +215,7 @@ image.
   display to Poppler. Otherwise a drawing-only appearance can be skipped.
   An unfamiliar appearance or one containing text remains eligible for display.
 
-[AsciiSet](../native/fastscan.h) checks a run of allowed bytes for both
+[AsciiSet](https://github.com/DJMike2/inkskim/blob/main/native/fastscan.h) checks a run of allowed bytes for both
 drawing commands and numeric ink arrays. On GCC or Clang x86 builds, CPU
 feature detection enables AVX2 for runs of at least 64 bytes. Two table
 lookups test the low and high nibbles of each byte in a 32-byte block.
@@ -230,7 +230,7 @@ printing, redaction, accessibility tagging or archival conversion.
 
 ## Handwriting stored in object streams
 
-[The object compactor](../native/ink.h) targets large compressed dictionaries.
+[The object compactor](https://github.com/DJMike2/inkskim/blob/main/native/ink.h) targets large compressed dictionaries.
 Poppler can load a whole object stream to find a resource, including long
 lists of numeric points that never contribute text.
 
